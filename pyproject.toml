@@ -1,19 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name = "one-for-map-matching"
+name = "hmm-mm"
 version = "0.1.0"
-description = "A Python pipeline for road-network conversion, HMM map matching, and result export."
+description = "Offline hidden Markov map matching on directed road networks"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = [
-  "pandas>=2.1.0",
-  "geopandas>=0.14.0",
-  "shapely>=2.0.0",
-  "pyarrow>=12.0.0",
-  "geojson>=3.0.0",
-  "networkx>=3.0",
-  "gotrackit>=0.3.5",
-  "fiona>=1.9.0",
-]
+license = "MIT"
+dependencies = ["shapely>=2.0,<3"]
+
+[project.optional-dependencies]
+dev = ["matplotlib>=3.7,<4", "pytest>=8,<10", "ruff>=0.9,<1"]
+
+[project.scripts]
+hmm-mm = "hmm_mm.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B"]

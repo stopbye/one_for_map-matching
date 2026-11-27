@@ -1,0 +1,40 @@
+[
+  {
+    "name": "Avenue turn",
+    "seed": 724,
+    "duration_s": 120,
+    "start_m": 9,
+    "end_m": 111,
+    "edges": [
+      "E0_1",
+      "E1_1",
+      "E2_1",
+      "E3_1",
+      "E4_1",
+      "N5_1",
+      "N5_2",
+      "W4_3",
+      "W3_3",
+      "W2_3"
+    ]
+  },
+  {
+    "name": "Frontage exit",
+    "seed": 173,
+    "duration_s": 120,
+    "start_m": 11,
+    "end_m": 82,
+    "edges": [
+      "F0",
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "N6_1",
+      "W5_2",
+      "W4_2",
+      "S4_1"
+    ]
+  }
+]
