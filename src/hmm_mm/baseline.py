@@ -9,4 +9,4 @@ def nearest(graph, fixes, cfg=DEFAULT_CONFIG):
     for fix in fixes:
         candidates = graph.candidates(fix.x, fix.y, cfg.radius)
         states.append(candidates[0] if candidates else None)
-    return reconstruct(states, set(), fixes, Router(graph), cfg.limit)
+    return reconstruct(states, set(), fixes, Router(graph), cfg.limit, cfg.leg_limit)

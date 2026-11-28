@@ -1,6 +1,33 @@
 # hmm-mm
 
+[![CI](https://github.com/stopbye/one_for_map-matching/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/stopbye/one_for_map-matching/actions/workflows/ci.yml)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776ab)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 An offline Python map matcher that infers a vehicle's route from noisy GPS fixes on a directed road network using a hand-written hidden Markov model.
+
+## Seattle case study
+
+Two observations taken ten seconds apart moved **2.23 m**. The HMM found a legal **83.45 m** route by travelling to the end of the road and coming back. Sharing one estimated position across a cluster of low-motion fixes removes that reversal. The published reference sequence uses only the forward direction here.
+
+![GPS jitter near a junction, with both inferred routes](docs/assets/seattle_case.png)
+
+| Sampling interval | GPS fixes | Nearest neighbor | hmm-mm | GoTrackIt |
+|---|---:|---:|---:|---:|
+| 1 s | 7,531 | 143.286% | **1.759%** | 2.243% |
+| 10 s | 756 | 60.637% | 0.164% | **0.111%** |
+| 30 s | 254 | 41.867% | **1.998%** | 4.578% |
+
+Lower is better. Each percentage is missing plus extra directed edge length after aligning the two edge sequences in order, divided by the 80.06 km reference edge length. These are three samplings of one drive used during development. At 10 s, all methods returned a match for every fix. GoTrackIt recovered the route with 88.85 m missing and zero extra edge length. Our HMM missed the same length and added 42.18 m. [Protocol and results](docs/seattle.md) · [Machine-readable comparisons](docs/assets/seattle_comparison.json)
+
+To reproduce the real-data comparison in a virtual environment, run the following commands from the checkout. The first run downloads three checksum-verified files from Microsoft Research. Subsequent runs use the local cache.
+
+```sh
+python -m pip install -e ".[seattle]"
+python benchmarks/seattle.py --suite
+```
+
+## Synthetic noise and sampling experiments
 
 | Noisy avenue turn | Parallel frontage entrance | Noise × sampling interval |
 |:---:|:---:|:---:|
@@ -10,9 +37,9 @@ An offline Python map matcher that infers a vehicle's route from noisy GPS fixes
 
 | Method | RMF ↓ | Edge accuracy ↑ | Matched length ↑ | Points/s ↑ | ms/track ↓ | HMM speedup |
 |---|---:|---:|---:|---:|---:|---:|
-| NN | 1.324 | 54.3% | 69.9% | 34,891 | 1.02 | — |
-| HMM naive | 1.091 | 65.1% | 76.9% | 4,557 | 7.79 | 1.00x |
-| HMM cached | 1.091 | 65.1% | 76.9% | 10,823 | 3.28 | 2.38x |
+| NN | 0.799 | 54.3% | 62.8% | 32,145 | 1.10 | — |
+| HMM naive | 0.308 | 74.7% | 83.1% | 7,530 | 4.71 | 1.00x |
+| HMM cached | 0.308 | 74.7% | 83.1% | 11,609 | 3.06 | 1.54x |
 
 <!-- benchmark:end -->
 
@@ -26,13 +53,26 @@ From the repository root, use Python 3.10+ and install the development dependenc
 python -m pip install -e ".[dev]"
 ```
 
-With dependencies installed, the test suite and full benchmark ran offline in 3.71 seconds combined on the reference Windows machine (Python 3.13.12, Shapely 2.1.2, Matplotlib 3.10.8). The complete benchmark renders all three figures and prints the table above.
+With dependencies installed, the tests and benchmark run offline. The benchmark renders all three figures and prints the table above.
 
 ```sh
 ruff check .
 python -m pytest
 python benchmarks/run_benchmark.py
 hmm-mm data/sample/network.geojson data/sample/track.csv -o match.json
+```
+
+As a Python library:
+
+```python
+from hmm_mm import Config, Fix, RoadGraph, match
+
+graph = RoadGraph.load("data/sample/network.geojson")
+fixes = [
+    Fix(0.0, *graph.plane.project(-99.999793, 40.000985)),
+    Fix(10.0, *graph.plane.project(-99.998536, 40.000906)),
+]
+result = match(graph, fixes, Config(sigma=15.0))
 ```
 
 For a fresh air-gapped machine, build a wheelhouse once on a connected machine with matching OS, architecture and Python, then transfer the wheels and the repository.
@@ -45,22 +85,28 @@ python -m pip install --no-index --find-links wheelhouse "hmm-mm[dev]"
 
 ## Model and engineering
 
-For observation $z_t$ and projected candidate $c$, let $d_\\perp$ be their metric distance. The optional wrapped course difference $\\Delta\\theta$ is measured in degrees. The emission score is
+For observation $z_t$ and projected candidate $c$, let $d_z$ be the metric distance from the raw fix to the candidate snap. The optional wrapped course difference $\Delta\theta$ is measured in degrees. The emission score is
 
 $$
-\\log p(z_t\\mid c)=-\\log(\\sqrt{2\\pi}\\sigma_z)-\\frac{d_\\perp^2}{2\\sigma_z^2}-\\frac{(\\Delta\\theta)^2}{2\\sigma_\\theta^2}.
+\log p(z_t\mid c)=-\log(\sqrt{2\pi}\sigma_z)-\frac{d_z^2}{2\sigma_z^2}-\frac{(\Delta\theta)^2}{2\sigma_\theta^2}.
 $$
 
-The heading term applies when the centered GPS displacement exceeds $2\\sigma_z$. Disable it with `--no-heading`. For calibration, `estimate_sigma` scales the median absolute perpendicular residual about zero by $1/0.67449$. The benchmark supplies the injected noise scale to the HMM.
+The heading term applies when the centered displacement between the estimated positions exceeds $2\sigma_z$. Disable it with `--no-heading`. For calibration, `estimate_sigma` scales the median absolute perpendicular residual about zero by $1/0.67449$. The benchmark supplies the injected noise scale to the HMM.
 
-For consecutive fixes, let $d_g$ be their straight-line displacement and $d_r$ the shortest legal distance between projections. The transition score is
+For dense tracks, the HMM estimates each position from its measured fix and up to four neighboring pairs within a four-second half-window. Each pair interpolates to the central timestamp, which preserves constant velocity under irregular sampling. Each pair gets weight two and the central fix gets weight one. Track ends and fixes without a pair keep their measured positions. An empty candidate layer stops the window, and corrections larger than twice the GPS noise scale are discarded. Set `--smooth-window-s 0` to disable this interpolation.
+
+A separate stop rule groups at least three consecutive fixes within half a noise scale of the first fix, spanning at least five seconds, with gaps of at most 30 seconds. Zero motion or a net displacement below 85% of the accumulated GPS displacement qualifies the cluster. Its median position anchors the snaps while the output retains each timestamp and GPS residual. Slow, straight motion passes through this rule. `--no-stop-anchor` disables it.
+
+Only roads within the raw fix's search radius enter the HMM. The position estimate sets the snap on each road. If a snap would exceed the raw radius, the algorithm uses the raw fix's closest projection on that road. The output distance and emission score both use the raw fix-to-snap residual.
+
+For consecutive fixes, let $d_g$ be the straight-line displacement between their estimated positions and $d_r$ the shortest legal distance between projections. The transition score is
 
 $$
-\\log p(c_t\\mid c_{t-1})=-\\log\\beta-\\frac{|d_r-d_g|}{\\beta}.
+\log p(c_t\mid c_{t-1})=-\log\beta-\frac{|d_r-d_g|}{\beta}.
 $$
 
 - **Geometry.** WGS84 or GCJ-02 input is normalized and projected into a local equirectangular plane centered at the first road vertex. A Shapely STRtree radius query retrieves nearby LineStrings. Segment projection gives the precise snap, distance, local tangent bearing and offset scaled to the declared edge length. This local plane targets city-sized networks.
-- **Routing.** Dijkstra follows explicit node IDs. A geometric crossing alone creates no junction. Partial first and last edges contribute to each route. Moving backward on a one-way edge requires a legal directed loop. The distance budget is the smaller of an absolute maximum and a chord-scaled limit with slack. A bounded LRU stores node-pair paths and the radius of failed searches. A later search with a larger radius can still succeed.
+- **Routing.** Dijkstra follows explicit node IDs. A geometric crossing alone creates no junction. Partial first and last edges contribute to each route. Moving backward on a one-way edge requires a legal directed loop. The route budget is the minimum of the absolute maximum, the chord-scaled budget with slack, and elapsed seconds times `--max-speed-mps` (default 55.6) plus two GPS noise scales. A bounded LRU stores node-pair paths and the radius of failed searches. A later search with a larger radius can still succeed.
 - **Decoding.** Log-Viterbi retains predecessor indices and backtracks each continuous segment. A fix outside the search radius receives a null match. A layer with candidates but no feasible transition starts a new segment. Both cases are visible in the output. The NN baseline chooses each projection independently. Both decoders use the same route reconstruction and break rules for evaluation.
 
 The distance model and route mismatch definition follow Newson and Krumm, *Hidden Markov Map Matching Through Noise and Sparseness* (ACM SIGSPATIAL 2009). [Paper](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/12/map-matching-ACM-GIS-camera-ready.pdf)
@@ -69,28 +115,30 @@ The distance model and route mismatch definition follow Newson and Krumm, *Hidde
 
 The bundled road network has 88 directed edges, including paired directions, a one-way top street, a frontage road connected only at its ends, and a flyover crossing the grid on separate nodes. All coordinates and tracks are synthetic. Two hand-specified, 120-second truth routes are independent of the shortest-path solver. Each drives at constant along-route speed from a specified first offset to a specified last offset.
 
-Each route has its own fixed seed. Independent Gaussian noise is applied to the east and north coordinates at 1 Hz and the same noisy series is subsampled at 1, 10, 30 and 60 seconds. Noise standard deviations are 5, 15 and 30 metres. The full grid contains 24 tracks per method. Filtering is off. Each timing is the median of three complete matches; throughput is total points divided by summed median times. The script checks that naive and cached HMM produce identical states, segment boundaries and routed intervals for every track.
+Each route has its own fixed seed. Independent Gaussian noise is applied to the east and north coordinates at 1 Hz and the same noisy series is subsampled at 1, 10, 30 and 60 seconds. Noise standard deviations are 5, 15 and 30 metres. The full grid contains 24 tracks per method. Dwell and spike removal are off. The HMM uses its default four-second smoothing half-window. Each timing is the median of three complete matches; throughput is total points divided by summed median times. The script checks that naive and cached HMM produce identical states, segment boundaries and routed intervals for every track.
 
 $$
-\\mathrm{RMF}=\\frac{d_-+d_+}{d_{\\mathrm{true}}}
+\mathrm{RMF}=\frac{d_-+d_+}{d_{\mathrm{true}}}
 $$
 
 Here $d_-$ is omitted truth length and $d_+$ is excess predicted length. An interval sweep computes overlap on each directed edge, counting traversal multiplicity and fractional endpoints. Repeated excess traversals can push RMF above one. Gaps add no predicted distance. Edge accuracy is the share of all fixes with the correct directed edge. Matched length ratio is overlap divided by truth length. The route metric measures directed length coverage and does not distinguish permutations that have identical edge coverage.
 
-At 10 s and 30 s the HMM recovers the frontage route well. With dense noisy fixes, projected offsets can reverse between observations; enforcing one-way travel can introduce loops or breaks. At 60 s, only three fixes cover each two-minute drive and distinct legal paths fit the same observations. The curves include those failures. Dotted NN connectors in the avenue figure join consecutive projections across breaks for visualization and contribute zero routed distance. The hard-case figure isolates the frontage entrance and shows the effect of turning the heading term on for the same fixes.
+At 1 s, mean HMM RMF is 0.007, 0.056 and 0.668 at the three increasing noise levels. At 10 s and 30 s the HMM recovers the frontage route well. At 60 s, only three fixes cover each two-minute drive and distinct legal paths fit the same observations. The curves include those failures. Dotted NN connectors in the avenue figure join consecutive projections across breaks for visualization and contribute zero routed distance. The hard-case figure isolates the frontage entrance and shows the effect of turning the heading term on for the same fixes.
 
 ## Input and output
 
 | Input | Format |
 |---|---|
 | Network | Link GeoJSON FeatureCollection with LineString features, or CSV with WKT in `polyline` or `geometry`. Every row supplies `from_node` and `to_node`. |
-| Edge identity and scale | Optional `link_id` or `edge_id`. Missing IDs become `link_1`, `link_2`, etc. Positive `length` is in metres, otherwise geometric length is used. |
+| Edge identity and scale | Optional `link_id` or `edge_id`. Missing IDs become `link_1`, `link_2`, etc. A supplied `length` must be positive and in metres. Omit it to use geometric length. |
 | Direction | Vertices run from start to end. Supply a separate edge for reverse travel. Legacy `start_point` and `end_point` fields may be present. |
 | GPS | A single track CSV with strictly increasing numeric `time` in seconds and `lon,lat` in degrees. Select `--network-crs` and `--gps-crs` independently. |
 | JSON output | One row per retained fix with timestamp, segment ID, directed edge, offset, distance, snapped WGS84 lon/lat and directed route intervals since the previous fix. |
 
 Use `--dwell-m` to merge consecutive nearby fixes into their first representative and `--spike-mps` to remove isolated speed spikes with a plausible direct bypass. Both default to zero. `--method nn` selects nearest neighbor and `--naive` runs HMM with unbounded, uncached node searches. Both HMM modes enforce the same final transition limits. Use `--output-dir` on the benchmark to keep a separate measurement run.
 
+Each output row includes `break_reason`. A continuous leg has a null reason. The other values identify the first fix (`start`), an empty candidate layer (`no_candidate`), resumption (`after_gap`), or a failed connection. `speed_limit` means the selected projections can connect under the spatial budget when the travel-time cap is lifted. `no_route_within_budget` also covers disconnected roads.
+
 ## 中文摘要
 
-本项目在米制有向路网上手写 HMM 地图匹配。内置合成路网、两条真值路径和固定种子，可离线复现定位噪声与稀疏采样实验。结果保留每个采样点的匹配状态、断链位置和实际推断的路段；三张图及所有指标均由同一个 benchmark 生成。
+输入 GPS 和有向路网，输出逐点匹配、实际推断的路段区间和断链原因。西雅图案例演示了两个相距 2.23 米的定位点如何产生 83.45 米的虚假折返，以及停留点处理怎样消除这段折返。真实路线对照与可控噪声实验分别衡量有序路段恢复和部分路段的距离误差。

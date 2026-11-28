@@ -44,6 +44,28 @@ def test_heading_prefers_forward_and_mad_is_robust():
     assert match(g,[]).states == []
 
 
+@pytest.mark.parametrize("decoder", [match, nearest])
+def test_route_budget_depends_on_elapsed_time(decoder):
+    graph = RoadGraph([Edge("road", "a", "b", LineString([(0, 0), (1000, 0)]), 1000)])
+    origin = Fix(0, 100, 0)
+    fast = decoder(graph, [origin, Fix(1, 600, 0)])
+    assert fast.segments == [0, 1] and fast.legs[1] == ()
+    assert fast.break_reasons == ["start", "speed_limit"]
+    valid = decoder(graph, [origin, Fix(60, 600, 0)])
+    assert valid.route == [Span("road", 100, 600)]
+    assert valid.break_reasons == ["start", None]
+
+
+def test_stop_anchor_preserves_timestamps_and_slow_forward_motion():
+    graph = parallel()
+    stopped = [Fix(i*10, x, 0) for i, x in enumerate((20, 40, 42, 39, 41, 70))]
+    result = match(graph, stopped, Config(radius=5))
+    assert [c.offset for c in result.states] == pytest.approx([20, 40.5, 40.5, 40.5, 40.5, 70])
+    assert result.segments == [0] * len(stopped)
+    slow = [Fix(i*3, 20+i, 0) for i in range(7)]
+    assert [c.offset for c in match(graph, slow).states] == pytest.approx([p.x for p in slow])
+
+
 def test_rmf_counts_partial_edges_and_repeated_traversals():
     truth = [Span("out",0,10), Span("out",0,6)]
     result = Match([None],[None],[(Span("out",4,10),Span("other",0,3))])
@@ -69,3 +91,41 @@ def test_empty_layers_preserve_all_observations():
     assert result.states == [None, None]
     assert result.segments == [None, None]
     assert result.route == []
+
+
+def test_dense_one_way_jitter_keeps_one_legal_route():
+    graph = parallel()
+    fixes = [Fix(t, x, 0) for t, x in enumerate([10, 22, 19, 35, 47, 55, 68])]
+    cfg = Config(radius=9, sigma=6)
+    raw = match(graph, fixes, Config(radius=9, sigma=6, smooth_window_s=0))
+    assert raw.segments == [0, 0, 1, 1, 1, 1, 1]
+    result = match(graph, fixes, cfg)
+    assert result == match(graph, fixes, cfg, optimized=False)
+    assert result.segments == [0] * len(fixes)
+    assert sum(s.end-s.start for s in result.route) == pytest.approx(58)
+    for fix, c in zip(fixes, result.states, strict=True):
+        assert c.edge == "low"
+        assert c.distance == pytest.approx(abs(fix.x-c.x))
+        assert c.distance <= cfg.radius
+
+
+def test_dense_smoothing_respects_missing_fixes_and_raw_search_radius():
+    graph = parallel()
+    cfg = Config(radius=2, sigma=15)
+    # The center estimate would move outside the raw radius. Fall back to its raw snap.
+    fixes = [Fix(0, 5, 0), Fix(1, 15, 0), Fix(2, 55, 0)]
+    result = match(graph, fixes, cfg)
+    assert result.states[1].offset == pytest.approx(15)
+    gap = [Fix(3, 70, 5), Fix(4, 75, 0)]
+    combined = match(graph, fixes + gap, cfg)
+    assert combined.states[:3] == result.states
+    assert combined.segments == [0, 0, 0, None, 1]
+
+
+def test_nonuniform_constant_velocity_and_sparse_samples_keep_offsets():
+    graph = parallel()
+    times = [0, 0.5, 2, 3, 5]
+    fixes = [Fix(t, 10 + 4*t, 0) for t in times]
+    assert [c.offset for c in match(graph, fixes).states] == pytest.approx([f.x for f in fixes])
+    sparse = [Fix(t*10, x, 0) for t, x in enumerate([10, 30, 25, 60])]
+    assert match(graph, sparse) == match(graph, sparse, Config(smooth_window_s=0))

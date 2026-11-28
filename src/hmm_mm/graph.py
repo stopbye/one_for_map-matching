@@ -63,22 +63,26 @@ class RoadGraph:
             self.adj[edge.start].append(edge)
         self._tree = STRtree([e.line for e in ordered])
 
-    def candidates(self, x, y, radius):
+    def nearby_edges(self, x, y, radius):
         if not math.isfinite(radius) or radius <= 0:
             raise ValueError("Candidate radius must be finite and positive")
-        result = []
-        for index in self._tree.query(Point(x, y), predicate="dwithin", distance=radius):
-            edge = self._edges[index]
-            segments, geom_length = self._segments[edge.id]
-            best = None
-            for sx, sy, ux, uy, size, along, angle in segments:
-                t = min(size, max(0.0, (x-sx)*ux + (y-sy)*uy))
-                px, py = sx+t*ux, sy+t*uy
-                dist = math.hypot(x-px, y-py)
-                if best is None or dist < best.distance:
-                    offset = min(edge.length, (along+t)/geom_length * edge.length)
-                    best = Candidate(edge.id, px, py, offset, dist, angle)
-            result.append(best)
+        indices = self._tree.query(Point(x, y), predicate="dwithin", distance=radius)
+        return [self._edges[index] for index in indices]
+
+    def project(self, edge, x, y):
+        segments, geom_length = self._segments[edge.id]
+        best = None
+        for sx, sy, ux, uy, size, along, angle in segments:
+            t = min(size, max(0.0, (x-sx)*ux + (y-sy)*uy))
+            px, py = sx+t*ux, sy+t*uy
+            dist = math.hypot(x-px, y-py)
+            if best is None or dist < best.distance:
+                offset = min(edge.length, (along+t)/geom_length * edge.length)
+                best = Candidate(edge.id, px, py, offset, dist, angle)
+        return best
+
+    def candidates(self, x, y, radius):
+        result = [self.project(e, x, y) for e in self.nearby_edges(x, y, radius)]
         return sorted(result, key=lambda c: (c.distance, c.edge))
 
     @classmethod

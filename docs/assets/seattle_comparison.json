@@ -1,0 +1,366 @@
+[
+  {
+    "source": "https://www.microsoft.com/en-us/research/wp-content/uploads/2017/07/",
+    "input_sha256": {
+      "gps_data.txt": "d68a05a15564d961c0a0a4f2e905362e9dd86772ece98cc0b6835cf41d705bf6",
+      "ground_truth_route.txt": "539c380d20e11d71bbf4ad14d54e0377fd583ed545546fdfc9a910e3f7ea1ef9",
+      "road_network.zip": "6e561e0bb347f463244718cc60a1ae6720de3eaad88bd12d0474d7707d71ccaa"
+    },
+    "raw_points": 7531,
+    "points": 756,
+    "interval_s": 10,
+    "directed_edges": 31991,
+    "truth_edges": 576,
+    "reference_m": 80056.42278545769,
+    "seam_joins": 257,
+    "reference_jumps": 0,
+    "hmm_settings": {
+      "radius": 75.0,
+      "sigma": 15.0,
+      "beta": 12.0,
+      "heading_sigma": 45.0,
+      "detour_factor": 4.0,
+      "detour_slack": 75.0,
+      "max_route": 2500.0,
+      "smooth_window_s": 4.0,
+      "max_speed_mps": 55.6,
+      "anchor_stops": true
+    },
+    "gotrackit": {
+      "gps_buffer": 75.0,
+      "dense_gps": false,
+      "dup_threshold": 0.0,
+      "use_sub_net": false,
+      "version": "0.3.26",
+      "agents_with_warnings": 0
+    },
+    "methods": {
+      "Nearest": {
+        "missing_m": 7396.636654871021,
+        "extra_m": 41146.81008352879,
+        "ordered_error": 0.6063654239022253,
+        "predicted_edges": 837,
+        "matched_fixes": 756,
+        "node_jumps": 85,
+        "break_reasons": {
+          "start": 1,
+          "no_route_within_budget": 134,
+          "speed_limit": 14
+        }
+      },
+      "HMM": {
+        "missing_m": 88.85136519477237,
+        "extra_m": 42.17852031489019,
+        "ordered_error": 0.0016367192156562889,
+        "predicted_edges": 575,
+        "matched_fixes": 756,
+        "node_jumps": 0,
+        "break_reasons": {
+          "start": 1
+        }
+      },
+      "GoTrackIt": {
+        "missing_m": 88.85136519477237,
+        "extra_m": 0.0,
+        "ordered_error": 0.0011098592980213985,
+        "predicted_edges": 573,
+        "matched_fixes": 756,
+        "node_jumps": 0
+      }
+    },
+    "without_stop_anchor": {
+      "missing_m": 88.85136519477237,
+      "extra_m": 396.1835725979472,
+      "ordered_error": 0.006058663638925752,
+      "predicted_edges": 579
+    },
+    "environment": {
+      "shapely": "2.2.0",
+      "pandas": "2.3.3",
+      "geopandas": "1.2.0",
+      "numpy": "2.4.3",
+      "matplotlib": "3.10.8",
+      "python": "3.13.12"
+    },
+    "example": {
+      "start_utc": "2009-01-17T21:18:51",
+      "end_utc": "2009-01-17T21:19:01",
+      "gps_chord_m": 2.2309099108695025,
+      "without_anchor_m": 83.45387687142846,
+      "with_anchor_m": 0.0,
+      "without_anchor_spans": [
+        [
+          "884148003732+",
+          54.818110277909916,
+          97.65776886204621
+        ],
+        [
+          "884148003732-",
+          0.0,
+          40.61421828729217
+        ]
+      ],
+      "with_anchor_spans": [
+        [
+          "884148003732+",
+          56.424867653432216,
+          56.424867653432216
+        ]
+      ]
+    }
+  },
+  {
+    "source": "https://www.microsoft.com/en-us/research/wp-content/uploads/2017/07/",
+    "input_sha256": {
+      "gps_data.txt": "d68a05a15564d961c0a0a4f2e905362e9dd86772ece98cc0b6835cf41d705bf6",
+      "ground_truth_route.txt": "539c380d20e11d71bbf4ad14d54e0377fd583ed545546fdfc9a910e3f7ea1ef9",
+      "road_network.zip": "6e561e0bb347f463244718cc60a1ae6720de3eaad88bd12d0474d7707d71ccaa"
+    },
+    "raw_points": 7531,
+    "points": 7531,
+    "interval_s": 1,
+    "directed_edges": 32027,
+    "truth_edges": 576,
+    "reference_m": 80056.42278545769,
+    "seam_joins": 257,
+    "reference_jumps": 0,
+    "hmm_settings": {
+      "radius": 75.0,
+      "sigma": 15.0,
+      "beta": 12.0,
+      "heading_sigma": 45.0,
+      "detour_factor": 4.0,
+      "detour_slack": 75.0,
+      "max_route": 2500.0,
+      "smooth_window_s": 4.0,
+      "max_speed_mps": 55.6,
+      "anchor_stops": true
+    },
+    "gotrackit": {
+      "gps_buffer": 75.0,
+      "dense_gps": false,
+      "dup_threshold": 0.0,
+      "use_sub_net": false,
+      "version": "0.3.26",
+      "agents_with_warnings": 1
+    },
+    "methods": {
+      "Nearest": {
+        "missing_m": 14945.279390889831,
+        "extra_m": 99764.6953313082,
+        "ordered_error": 1.4328641067264274,
+        "predicted_edges": 1150,
+        "matched_fixes": 7531,
+        "node_jumps": 423,
+        "break_reasons": {
+          "start": 1,
+          "no_route_within_budget": 2093,
+          "speed_limit": 121
+        }
+      },
+      "HMM": {
+        "missing_m": 373.6872006521444,
+        "extra_m": 1034.6806982456328,
+        "ordered_error": 0.01759219123082787,
+        "predicted_edges": 577,
+        "matched_fixes": 7531,
+        "node_jumps": 2,
+        "break_reasons": {
+          "start": 1,
+          "no_route_within_budget": 2
+        }
+      },
+      "GoTrackIt": {
+        "missing_m": 570.3350003721425,
+        "extra_m": 1225.0314648704225,
+        "ordered_error": 0.022426263912065463,
+        "predicted_edges": 574,
+        "matched_fixes": 7531,
+        "node_jumps": 1
+      }
+    },
+    "without_stop_anchor": {
+      "missing_m": 452.67092634146684,
+      "extra_m": 2208.1919920777,
+      "ordered_error": 0.03323734468563482,
+      "predicted_edges": 600
+    },
+    "environment": {
+      "shapely": "2.2.0",
+      "pandas": "2.3.3",
+      "geopandas": "1.2.0",
+      "numpy": "2.4.3",
+      "matplotlib": "3.10.8",
+      "python": "3.13.12"
+    }
+  },
+  {
+    "source": "https://www.microsoft.com/en-us/research/wp-content/uploads/2017/07/",
+    "input_sha256": {
+      "gps_data.txt": "d68a05a15564d961c0a0a4f2e905362e9dd86772ece98cc0b6835cf41d705bf6",
+      "ground_truth_route.txt": "539c380d20e11d71bbf4ad14d54e0377fd583ed545546fdfc9a910e3f7ea1ef9",
+      "road_network.zip": "6e561e0bb347f463244718cc60a1ae6720de3eaad88bd12d0474d7707d71ccaa"
+    },
+    "raw_points": 7531,
+    "points": 254,
+    "interval_s": 30,
+    "directed_edges": 31746,
+    "truth_edges": 576,
+    "reference_m": 80056.42278545769,
+    "seam_joins": 257,
+    "reference_jumps": 0,
+    "hmm_settings": {
+      "radius": 75.0,
+      "sigma": 15.0,
+      "beta": 12.0,
+      "heading_sigma": 45.0,
+      "detour_factor": 4.0,
+      "detour_slack": 75.0,
+      "max_route": 2500.0,
+      "smooth_window_s": 4.0,
+      "max_speed_mps": 55.6,
+      "anchor_stops": true
+    },
+    "gotrackit": {
+      "gps_buffer": 75.0,
+      "dense_gps": false,
+      "dup_threshold": 0.0,
+      "use_sub_net": false,
+      "version": "0.3.26",
+      "agents_with_warnings": 0
+    },
+    "methods": {
+      "Nearest": {
+        "missing_m": 5306.219617339724,
+        "extra_m": 28211.04998191283,
+        "ordered_error": 0.41867058798111817,
+        "predicted_edges": 705,
+        "matched_fixes": 254,
+        "node_jumps": 13,
+        "break_reasons": {
+          "start": 1,
+          "no_route_within_budget": 22,
+          "speed_limit": 1
+        }
+      },
+      "HMM": {
+        "missing_m": 889.9991775431263,
+        "extra_m": 709.764523167978,
+        "ordered_error": 0.0199829525858068,
+        "predicted_edges": 581,
+        "matched_fixes": 254,
+        "node_jumps": 0,
+        "break_reasons": {
+          "start": 1
+        }
+      },
+      "GoTrackIt": {
+        "missing_m": 2038.0804058453068,
+        "extra_m": 1627.1098029269924,
+        "ordered_error": 0.04578258784550743,
+        "predicted_edges": 573,
+        "matched_fixes": 254,
+        "node_jumps": 0
+      }
+    },
+    "without_stop_anchor": {
+      "missing_m": 889.9991775431263,
+      "extra_m": 709.764523167978,
+      "ordered_error": 0.0199829525858068,
+      "predicted_edges": 581
+    },
+    "environment": {
+      "shapely": "2.2.0",
+      "pandas": "2.3.3",
+      "geopandas": "1.2.0",
+      "numpy": "2.4.3",
+      "matplotlib": "3.10.8",
+      "python": "3.13.12"
+    }
+  },
+  {
+    "source": "https://www.microsoft.com/en-us/research/wp-content/uploads/2017/07/",
+    "input_sha256": {
+      "gps_data.txt": "d68a05a15564d961c0a0a4f2e905362e9dd86772ece98cc0b6835cf41d705bf6",
+      "ground_truth_route.txt": "539c380d20e11d71bbf4ad14d54e0377fd583ed545546fdfc9a910e3f7ea1ef9",
+      "road_network.zip": "6e561e0bb347f463244718cc60a1ae6720de3eaad88bd12d0474d7707d71ccaa"
+    },
+    "raw_points": 7531,
+    "points": 756,
+    "interval_s": 10,
+    "directed_edges": 31991,
+    "truth_edges": 576,
+    "reference_m": 80056.42278545769,
+    "seam_joins": 0,
+    "reference_jumps": 14,
+    "hmm_settings": {
+      "radius": 75.0,
+      "sigma": 15.0,
+      "beta": 12.0,
+      "heading_sigma": 45.0,
+      "detour_factor": 4.0,
+      "detour_slack": 75.0,
+      "max_route": 2500.0,
+      "smooth_window_s": 4.0,
+      "max_speed_mps": 55.6,
+      "anchor_stops": true
+    },
+    "gotrackit": {
+      "gps_buffer": 75.0,
+      "dense_gps": false,
+      "dup_threshold": 0.0,
+      "use_sub_net": false,
+      "version": "0.3.26",
+      "agents_with_warnings": 1
+    },
+    "methods": {
+      "Nearest": {
+        "missing_m": 8318.353393369965,
+        "extra_m": 40756.48660355271,
+        "ordered_error": 0.6130031581405753,
+        "predicted_edges": 820,
+        "matched_fixes": 756,
+        "node_jumps": 98,
+        "break_reasons": {
+          "start": 1,
+          "no_route_within_budget": 147,
+          "speed_limit": 14
+        }
+      },
+      "HMM": {
+        "missing_m": 1229.9242621290468,
+        "extra_m": 42.17852031484654,
+        "ordered_error": 0.015890077749951274,
+        "predicted_edges": 555,
+        "matched_fixes": 756,
+        "node_jumps": 14,
+        "break_reasons": {
+          "start": 1,
+          "no_route_within_budget": 14
+        }
+      },
+      "GoTrackIt": {
+        "missing_m": 1205.4532267198956,
+        "extra_m": 53.47141346751596,
+        "ordered_error": 0.01572546706915933,
+        "predicted_edges": 559,
+        "matched_fixes": 756,
+        "node_jumps": 14
+      }
+    },
+    "without_stop_anchor": {
+      "missing_m": 1229.9242621290468,
+      "extra_m": 396.18357259790355,
+      "ordered_error": 0.020312022173220735,
+      "predicted_edges": 559
+    },
+    "environment": {
+      "shapely": "2.2.0",
+      "pandas": "2.3.3",
+      "geopandas": "1.2.0",
+      "numpy": "2.4.3",
+      "matplotlib": "3.10.8",
+      "python": "3.13.12"
+    }
+  }
+]

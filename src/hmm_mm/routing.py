@@ -3,7 +3,7 @@
 import heapq
 import math
 from collections import OrderedDict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 @dataclass(frozen=True, slots=True)
@@ -90,27 +90,40 @@ class Match:
     states: list
     segments: list
     legs: list  # One tuple of routed spans per arrival fix, empty at a break.
+    break_reasons: list = field(default_factory=list)
 
     @property
     def route(self):
         return [span for leg in self.legs for span in leg]
 
 
-def reconstruct(states, starts, fixes, router, limit_for):
-    segments, legs = [], []
+def reconstruct(states, starts, fixes, router, limit_for, leg_limit=None):
+    segments, legs, reasons = [], [], []
     segment = -1
     for i, state in enumerate(states):
         parts = ()
+        reason = None
         if state is None:
             segments.append(None)
+            reason = "no_candidate"
         else:
-            new = i in starts or i == 0 or states[i-1] is None
-            if not new:
-                limit = limit_for(fixes[i-1].distance(fixes[i]))
+            if i == 0 or states[i-1] is None:
+                reason = "start" if i == 0 else "after_gap"
+            else:
+                before, after = fixes[i-1], fixes[i]
+                spatial = limit_for(before.distance(after))
+                limit = leg_limit(before, after) if leg_limit else spatial
                 distance, parts = router.connect(states[i-1], state, limit, spans=True)
-                new = not math.isfinite(distance)
-            if new:
+                if not math.isfinite(distance):
+                    reason = "no_route_within_budget"
+                    # Attribute a break to time only when relaxing that constraint restores a route.
+                    if limit < spatial and math.isfinite(router.connect(states[i-1], state, spatial)[0]):
+                        reason = "speed_limit"
+                elif i in starts:
+                    reason, parts = "restart", ()
+            if reason:
                 segment += 1
             segments.append(segment)
         legs.append(parts)
-    return Match(states, segments, legs)
+        reasons.append(reason)
+    return Match(states, segments, legs, reasons)

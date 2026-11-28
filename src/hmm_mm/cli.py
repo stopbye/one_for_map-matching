@@ -24,6 +24,10 @@ def main(argv=None):
     parser.add_argument("--beta", type=float, default=12.0)
     parser.add_argument("--radius", type=float, default=75.0)
     parser.add_argument("--no-heading", action="store_true")
+    parser.add_argument("--max-speed-mps", type=float, default=Config.max_speed_mps)
+    parser.add_argument("--no-stop-anchor", action="store_true")
+    parser.add_argument("--smooth-window-s", type=float, default=Config.smooth_window_s,
+                        help="HMM smoothing half-window in seconds (default: 4, 0 disables)")
     parser.add_argument("--naive", action="store_true")
     parser.add_argument("--dwell-m", type=float, default=0.0)
     parser.add_argument("--spike-mps", type=float, default=0.0)
@@ -36,15 +40,18 @@ def main(argv=None):
             points.append(Fix(float(row["time"]), *graph.plane.project(lon, lat)))
     fixes = clean_track(points, args.dwell_m, args.spike_mps)
     cfg = Config(radius=args.radius, beta=args.beta, sigma=args.sigma,
-                 heading_sigma=None if args.no_heading else 45.0)
+                 heading_sigma=None if args.no_heading else 45.0, smooth_window_s=args.smooth_window_s,
+                 max_speed_mps=args.max_speed_mps, anchor_stops=not args.no_stop_anchor)
     result = (nearest(graph, fixes, cfg) if args.method == "nn"
               else match(graph, fixes, cfg, optimized=not args.naive))
     rows = []
-    for fix, c, segment, leg in zip(fixes, result.states, result.segments, result.legs, strict=True):
+    for fix, c, segment, leg, reason in zip(
+        fixes, result.states, result.segments, result.legs, result.break_reasons, strict=True
+    ):
         rows.append(dict(time=fix.time, segment=segment, edge=c.edge if c else None,
                          offset_m=c.offset if c else None, distance_m=c.distance if c else None,
                          wgs84=graph.plane.inverse(c.x, c.y) if c else None,
-                         route=[(s.edge, s.start, s.end) for s in leg]))
+                         break_reason=reason, route=[(s.edge, s.start, s.end) for s in leg]))
     content = json.dumps(rows, indent=2, allow_nan=False) + "\n"
     if args.output:
         args.output.write_text(content, encoding="utf-8")
