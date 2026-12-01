@@ -52,7 +52,7 @@ Across 100 records we evaluated 24,860 sampled fixes and 2,674.27 km of referenc
 | HMM, stop anchor off | 1.20% | 6.00% | 2.69% | 1,372 |
 | HMM, default | **1.09%** | **5.97%** | **2.39%** | 1,372 |
 
-The default HMM beat nearest on 99 trips and tied on one. It produced a single continuous segment with every fix matched on 85 trips. Four trips had ordered error above 10%. Records 0–2 were previously inspected. On the remaining 97 the median error was 1.09% and pooled error was 2.44%. Seattle remains a separate development case with an external GoTrackIt comparison. The 100-trip comparison uses nearest and anchor-off baselines.
+The default HMM beat nearest on 99 trips and tied on one. It produced a single continuous segment with every fix matched on 85 trips. Seven trips had full coverage, one segment and effectively zero missing-plus-extra distance (tolerance 0.00001 m). With an ordered-error threshold of 1%, 49 trips passed; at 5%, 84 passed; at 10%, 96 passed. An exact directed-edge sequence still leaves within-edge positions unverified. Records 0–2 were previously inspected. On the remaining 97 the median error was 1.09% and pooled error was 2.44%. Seattle remains a separate development case with an external GoTrackIt comparison. The 100-trip comparison uses nearest and anchor-off baselines.
 
 **Inspect the actual trips** on maps with independent layers for the road network, observed fixes, reference route and routed intervals. Background roads are thinned only for display.
 
