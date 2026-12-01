@@ -87,6 +87,14 @@ def _position(fixes, nearby, i, window, sigma):
     return Fix(fix.time, fix.x+dx, fix.y+dy)
 
 
+def _keeps_moving(cluster):
+    # A sampled bend can have a short endpoint chord even with uninterrupted progress.
+    steps = [(b.x-a.x, b.y-a.y) for a, b in pairwise(cluster) if a.distance(b) > 0]
+    return len(steps) >= 4 and all(
+        dx*ux + dy*uy > 0 for (dx, dy), (ux, uy) in pairwise(steps)
+    )
+
+
 def _anchor_stops(fixes, nearby, positions, radius):
     # Anchor a sustained cluster to one position; isolated pairs still carry motion.
     start = 0
@@ -100,7 +108,8 @@ def _anchor_stops(fixes, nearby, positions, radius):
             cluster = fixes[start:end]
             # Preserve slow, straight progress. Jitter typically reverses within the cluster.
             travel = sum(a.distance(b) for a, b in pairwise(cluster))
-            if travel == 0 or cluster[0].distance(cluster[-1]) < 0.85*travel:
+            short_chord = cluster[0].distance(cluster[-1]) < 0.85*travel
+            if travel == 0 or (short_chord and not _keeps_moving(cluster)):
                 x, y = median(f.x for f in cluster), median(f.y for f in cluster)
                 positions[start:end] = [Fix(f.time, x, y) for f in cluster]
         start = end

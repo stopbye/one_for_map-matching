@@ -6,6 +6,19 @@
 
 An offline Python map matcher that infers a vehicle's route from noisy GPS fixes on a directed road network using a hand-written hidden Markov model.
 
+**[Open the motion replay](https://stopbye.github.io/one_for_map-matching/)** · [Independent trips](#three-independent-trips) · [Seattle case study](#seattle-case-study)
+
+### Try the bundled GPS track
+
+From the checkout in a Python 3.10+ virtual environment:
+
+```sh
+python -m pip install -e .
+hmm-mm data/sample/network.geojson data/sample/track.csv -o match.json
+```
+
+In the second output row, the fix at 10 s snaps to edge `E0_1`, 17.92 m from the measurement. Its route interval advances from 17.93 to 121.83 m along that road. For an offline visual example, open `docs/index.html` from the checkout. The replay shows three controlled tracks and draws the decoder's routed intervals at each observation.
+
 ## Seattle case study
 
 Two observations taken ten seconds apart moved **2.23 m**. The HMM found a legal **83.45 m** route by travelling to the end of the road and coming back. Sharing one estimated position across a cluster of low-motion fixes removes that reversal. The published reference sequence uses only the forward direction here.
@@ -26,6 +39,18 @@ To reproduce the real-data comparison in a virtual environment, run the followin
 python -m pip install -e ".[seattle]"
 python benchmarks/seattle.py --suite
 ```
+
+## Three independent trips
+
+We fixed the matcher settings before evaluating the first three records (IDs 0–2) in [Kubicka et al.'s worldwide dataset](https://doi.org/10.5281/zenodo.57731). Each run takes every tenth observation plus the last fix on the supplied directed graph. The reference is hand-corrected. We compare ordered edge sequences using the same length-weighted metric as Seattle.
+
+| Record | Fixes | Nearest error | HMM error | HMM missing / extra | Unmatched fixes / segments |
+|---|---:|---:|---:|---:|---:|
+| 0 | 252 | 90.039% | 0.034% | 0.00 / 17.28 m | 0 / 1 |
+| 1 | 133 | 9.157% | 0.852% | 425.08 / 0.00 m | 0 / 1 |
+| 2 | 726 | 239.534% | 11.825% | 0.00 / 941.86 m | 33 / 4 |
+
+Record 2 has the largest excess distance and the publisher flags gaps and map/track congruence issues. These measurements alone cannot attribute the excess to a single cause. With stop anchoring disabled, record 0 gained 12.40 m of extra route and the other two ordered scores stayed the same. These three records form a small external check. Download the publisher's ZIP and run `python benchmarks/worldwide.py /path/to/map-matching-dataset.zip` after installation. [Per-trip results and archive checksum](docs/assets/worldwide.json)
 
 ## Synthetic noise and sampling experiments
 
@@ -95,7 +120,7 @@ The heading term applies when the centered displacement between the estimated po
 
 For dense tracks, the HMM estimates each position from its measured fix and up to four neighboring pairs within a four-second half-window. Each pair interpolates to the central timestamp, which preserves constant velocity under irregular sampling. Each pair gets weight two and the central fix gets weight one. Track ends and fixes without a pair keep their measured positions. An empty candidate layer stops the window, and corrections larger than twice the GPS noise scale are discarded. Set `--smooth-window-s 0` to disable this interpolation.
 
-A separate stop rule groups at least three consecutive fixes within half a noise scale of the first fix, spanning at least five seconds, with gaps of at most 30 seconds. Zero motion or a net displacement below 85% of the accumulated GPS displacement qualifies the cluster. Its median position anchors the snaps while the output retains each timestamp and GPS residual. Slow, straight motion passes through this rule. `--no-stop-anchor` disables it.
+A separate stop rule groups at least three consecutive fixes within half a noise scale of the first fix, spanning at least five seconds, with gaps of at most 30 seconds. Zero motion or a net displacement below 85% of the accumulated GPS displacement qualifies the cluster. Its median position anchors the snaps while the output retains each timestamp and GPS residual. Four or more nonzero steps with successive directions less than 90° apart provide evidence of continuing movement, preserving a sampled slow bend. A sufficiently smooth GPS drift can also pass this heuristic. In the controlled replay the 3.5 m radius bend retains 10.87 m of routed travel (previously 0.00 m at commit `0bdb86d`), the straight track retains 6.00 m, and the parked track accumulates 0.00 m. Run `python benchmarks/motion_replay.py` to rebuild the replay data. `--no-stop-anchor` disables it.
 
 Only roads within the raw fix's search radius enter the HMM. The position estimate sets the snap on each road. If a snap would exceed the raw radius, the algorithm uses the raw fix's closest projection on that road. The output distance and emission score both use the raw fix-to-snap residual.
 
@@ -142,3 +167,5 @@ Each output row includes `break_reason`. A continuous leg has a null reason. The
 ## 中文摘要
 
 输入 GPS 和有向路网，输出逐点匹配、实际推断的路段区间和断链原因。西雅图案例演示了两个相距 2.23 米的定位点如何产生 83.45 米的虚假折返，以及停留点处理怎样消除这段折返。真实路线对照与可控噪声实验分别衡量有序路段恢复和部分路段的距离误差。
+
+[交互回放](https://stopbye.github.io/one_for_map-matching/)可逐点查看慢弯、直线慢行和停车抖动。三条独立公开行程的有序路段误差分别为 0.034%、0.852% 和 11.825%。第三条出现 33 个未匹配点、4 个分段，详细结果保留在上方表格中。

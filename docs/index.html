@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion replay · hmm-mm</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4eb;color:#152d32;font:16px/1.5 "Source Sans 3",system-ui,sans-serif}main{max-width:920px;margin:auto;padding:clamp(18px,5vw,64px)}a{color:#00675e}header{border-bottom:2px solid;padding-bottom:18px}h1{font:normal clamp(38px,7vw,72px)/1.08 "Instrument Serif",Georgia,serif;margin:18px 0 12px}p{max-width:68ch}label{display:grid;gap:4px;font-weight:600}select,input{font:inherit;accent-color:#00675e}select{min-height:42px;background:white;color:inherit;border:1px solid #86918c;padding:6px}.controls,.stats{display:flex;gap:24px;flex-wrap:wrap;margin:18px 0}.controls label{flex:1;min-width:135px}.stats b{font:600 24px/1.4 "IBM Plex Mono",monospace;display:block}.stats span{font-size:14px}svg{width:100%;display:block;background:#102f35;border-radius:4px}.key{font-size:14px;display:flex;gap:16px;flex-wrap:wrap}.key b{font-size:20px}.gps{color:#8d5300}.match{color:#007663}footer{margin-top:30px;border-top:1px solid #bac4be;padding-top:14px}
+</style>
+<main>
+<header><a href="https://github.com/stopbye/one_for_map-matching">hmm-mm / GitHub</a>
+<h1>Stop or slow turn?</h1><p>Follow seven GPS observations through a directed road network. Switch methods to see how parking jitter and genuine movement affect the inferred distance.</p></header>
+<div class="controls"><label>Trajectory<select id="track"></select></label><label>Method<select id="method"></select></label></div>
+<svg id="map" viewBox="0 0 560 240" role="img" aria-label="Road, observed GPS fixes, reference position and inferred travel"></svg>
+<div class="key"><span>━ Road</span><span class="gps"><b>•</b> GPS</span><span>◇ Reference position</span><span class="match">━ Inferred route / ○ snap</span></div>
+<div class="stats"><span>Inferred travel<b id="distance"></b></span><span>Reference travel<b id="reference"></b></span></div>
+<label>Observation <output id="tick"></output><input id="frame" type="range" min="0" max="6" value="6"></label>
+<details><summary>Seattle junction · real GPS</summary><p>Two observations 2.23 m apart produced an 83.45 m reversal with anchoring off. The reference road sequence contains no reversal here. Exact motion between fixes is unknown.</p><img style="width:100%" src="assets/seattle_case.png" alt="Seattle junction with anchoring disabled and enabled"></details>
+<details><summary>Parallel frontage entrance · synthetic GPS</summary><p>Compare the first selected road at a parallel entrance with heading evidence enabled and disabled.</p><img style="width:100%" src="assets/hard_case_zoom.png" alt="Three predictions at the frontage entrance"></details>
+<footer>These are controlled tracks with known positions. <a href="https://github.com/stopbye/one_for_map-matching/blob/main/docs/seattle.md">Inspect the Seattle road test ↗</a></footer></main>
+<script src="assets/motion-cases.js"></script>
+<script>
+const el = id => document.getElementById(id);
+const map = el('map'), track = el('track'), method = el('method'), frame = el('frame');
+for (const [i,c] of cases.entries()) track.add(new Option(c.name,i));
+for (const key of Object.keys(cases[0].methods)) method.add(new Option(key,key));
+function paint(tag, attrs) {
+  const shape = document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for (const [key,value] of Object.entries(attrs)) shape.setAttribute(key,value);
+  map.append(shape);
+}
+function draw() {
+  const c = cases[track.value], i = Number(frame.value), rows = c.methods[method.value];
+  const xs = c.road.map(p=>p[0]), ys = c.road.map(p=>p[1]);
+  const left=Math.min(...xs), right=Math.max(...xs), top=Math.max(...ys), bottom=Math.min(...ys);
+  const scale=Math.min(480/Math.max(1,right-left),180/Math.max(1,top-bottom));
+  const xy=([x,y])=>[280+(x-(left+right)/2)*scale,120-(y-(top+bottom)/2)*scale];
+  function line(points, color, width) {
+    paint('polyline',{points:points.map(xy).join(' '),fill:'none',stroke:color,'stroke-width':width,'stroke-linecap':'round'});
+  }
+  map.replaceChildren();
+  line(c.road,'#59737a',12);
+  for (const row of rows.slice(0,i+1)) for (const path of row.paths) line(path,'#65dbb7',4);
+  for (const fix of c.gps.slice(0,i+1)) {
+    const [cx,cy]=xy(fix); paint('circle',{cx,cy,r:3.6,fill:'#ffcb75'});
+  }
+  const [x,y]=xy(c.truth[i]), [cx,cy]=xy(rows[i].snap);
+  paint('polygon',{points:[[x,y-10],[x+10,y],[x,y+10],[x-10,y]].join(' '),fill:'none',stroke:'#fff'});
+  paint('circle',{cx,cy,r:6,stroke:'#65dbb7','stroke-width':2,fill:'none'});
+  const truth=c.truth.slice(1,i+1).reduce((m,p,j)=>m+Math.hypot(p[0]-c.truth[j][0],p[1]-c.truth[j][1]),0);
+  el('distance').textContent=rows[i].meters.toFixed(2)+' m';
+  el('reference').textContent=truth.toFixed(2)+' m';
+  el('tick').textContent=(i+1)+' / '+c.gps.length+' · '+i+' s';
+}
+for (const control of [track,method,frame]) control.addEventListener('input',draw);
+draw();
+</script></html>

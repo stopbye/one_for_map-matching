@@ -1,0 +1,103 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.57731",
+  "sha256": "c2803ebb1575b350d66dfee93a5eb6e07553b9ef13c3e3e09bf13b417d1778b6",
+  "stride": 10,
+  "results": [
+    {
+      "record": 0,
+      "raw": 2503,
+      "fixes": 252,
+      "reference_m": 51322.40664442149,
+      "methods": {
+        "nearest": {
+          "missing_m": 12569.219025620827,
+          "extra_m": 33640.904475830386,
+          "ordered_error": 0.9003888656588173,
+          "predicted_edges": 267,
+          "unmatched": 0,
+          "segments": 79
+        },
+        "hmm": {
+          "missing_m": 0.0,
+          "extra_m": 17.278623295089346,
+          "ordered_error": 0.00033666822007785664,
+          "predicted_edges": 181,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 0.0,
+          "extra_m": 29.67814272994292,
+          "ordered_error": 0.0005782687264758033,
+          "predicted_edges": 182,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 1,
+      "raw": 1315,
+      "fixes": 133,
+      "reference_m": 49911.56421227127,
+      "methods": {
+        "nearest": {
+          "missing_m": 3039.2383570432867,
+          "extra_m": 1531.0913954967182,
+          "ordered_error": 0.09156855379452009,
+          "predicted_edges": 497,
+          "unmatched": 0,
+          "segments": 10
+        },
+        "hmm": {
+          "missing_m": 425.07695749874983,
+          "extra_m": 5.820766091346741e-11,
+          "ordered_error": 0.008516602599168761,
+          "predicted_edges": 524,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 425.07695749874983,
+          "extra_m": 5.820766091346741e-11,
+          "ordered_error": 0.008516602599168761,
+          "predicted_edges": 524,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 2,
+      "raw": 7243,
+      "fixes": 726,
+      "reference_m": 7965.0373751741745,
+      "methods": {
+        "nearest": {
+          "missing_m": 1197.9962449929499,
+          "extra_m": 17880.996423229804,
+          "ordered_error": 2.3953425162434403,
+          "predicted_edges": 777,
+          "unmatched": 33,
+          "segments": 142
+        },
+        "hmm": {
+          "missing_m": 0.0,
+          "extra_m": 941.8599525608588,
+          "ordered_error": 0.11824928223142993,
+          "predicted_edges": 351,
+          "unmatched": 33,
+          "segments": 4
+        },
+        "anchor_off": {
+          "missing_m": 0.0,
+          "extra_m": 941.8599525608588,
+          "ordered_error": 0.11824928223142993,
+          "predicted_edges": 351,
+          "unmatched": 33,
+          "segments": 4
+        }
+      }
+    }
+  ]
+}
