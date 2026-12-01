@@ -91,6 +91,7 @@ class Match:
     segments: list
     legs: list  # One tuple of routed spans per arrival fix, empty at a break.
     break_reasons: list = field(default_factory=list)
+    tied_edges: dict[int, list[str]] = field(default_factory=dict)
 
     @property
     def route(self):

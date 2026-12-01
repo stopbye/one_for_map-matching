@@ -20,7 +20,7 @@ from hmm_mm.preprocess import Fix, LocalPlane
 SHA256 = "c2803ebb1575b350d66dfee93a5eb6e07553b9ef13c3e3e09bf13b417d1778b6"
 
 
-def evaluate_record(archive, index, map_path=None):
+def read_record(archive, index):
     prefix = f"{index:08d}/{index:08d}"
 
     def rows(ext):
@@ -42,6 +42,11 @@ def evaluate_record(archive, index, map_path=None):
     if fixes[-1] != raw[-1]:
         fixes.append(raw[-1])
     truth = [r[0].decode() for r in rows("route")]
+    return graph, fixes, truth, len(raw)
+
+
+def evaluate_record(archive, index, map_path=None):
+    graph, fixes, truth, raw_count = read_record(archive, index)
     methods = {}
     for name, result in [("nearest", nearest(graph, fixes)), ("hmm", match(graph, fixes)),
                          ("anchor_off", match(graph, fixes, Config(anchor_stops=False)))]:
@@ -53,7 +58,7 @@ def evaluate_record(archive, index, map_path=None):
                    'Derived from <a href="https://doi.org/10.5281/zenodo.57731">Kubicka et al.</a> '
                    'and OpenStreetMap contributors. Adapted geometry and map data: '
                    '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.')
-    return dict(record=index, raw=len(raw), fixes=len(fixes), directed_edges=len(edges),
+    return dict(record=index, raw=raw_count, fixes=len(fixes), directed_edges=len(graph.edges),
                 reference_m=sum(graph.edges[e].length for e in truth), methods=methods)
 
 

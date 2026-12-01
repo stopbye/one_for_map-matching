@@ -146,11 +146,17 @@ def match(graph, fixes, cfg=DEFAULT_CONFIG, optimized=True):
         _anchor_stops(fixes, nearby, positions, cfg.sigma/2)
     states, starts = [None]*len(fixes), set()
     layers, scores = [], []
+    tied_edges = {}
 
     def finish():
         if layers:
             k = max(range(len(scores)), key=scores.__getitem__)
-            for i, candidates, parents in reversed(layers):
+            # Trace score ties through the whole segment: later ramp evidence can resolve a deck.
+            optimal = {j for j, score in enumerate(scores) if score == scores[k]}
+            for i, candidates, parents, ties in reversed(layers):
+                if len(optimal) > 1:
+                    tied_edges[i] = sorted(candidates[j].edge for j in optimal)
+                optimal = {p for j in optimal for p in ties.get(j, (parents[j],))}
                 states[i] = candidates[k]
                 k = parents[k]
             layers.clear()
@@ -165,6 +171,7 @@ def match(graph, fixes, cfg=DEFAULT_CONFIG, optimized=True):
         heading = _course(positions, nearby, i, cfg.sigma) if cfg.heading_sigma else None
         observations = [emission(c, cfg, heading) for c in current]
         parents = [-1]*len(current)
+        ties = {}
         next_scores = [-math.inf]*len(current)
         if layers:
             chord = positions[i-1].distance(position)
@@ -178,6 +185,9 @@ def match(graph, fixes, cfg=DEFAULT_CONFIG, optimized=True):
                     score = scores[k] - abs(distance-chord)/cfg.beta - log_beta
                     if score > next_scores[j]:
                         next_scores[j], parents[j] = score, k
+                        ties.pop(j, None)
+                    elif parents[j] >= 0 and score == next_scores[j]:
+                        ties.setdefault(j, [parents[j]]).append(k)
             if all(p == -1 for p in parents):
                 finish()
         if not layers:
@@ -186,6 +196,8 @@ def match(graph, fixes, cfg=DEFAULT_CONFIG, optimized=True):
         else:
             next_scores = [s+e for s, e in zip(next_scores, observations, strict=True)]
         scores = next_scores
-        layers.append((i, current, parents))
+        layers.append((i, current, parents, ties))
     finish()
-    return reconstruct(states, starts, fixes, router, cfg.limit, cfg.leg_limit)
+    result = reconstruct(states, starts, fixes, router, cfg.limit, cfg.leg_limit)
+    result.tied_edges = tied_edges
+    return result

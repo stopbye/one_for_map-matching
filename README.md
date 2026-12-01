@@ -6,7 +6,7 @@
 
 An offline Python map matcher that infers a vehicle's route from noisy GPS fixes on a directed road network using a hand-written hidden Markov model.
 
-**[Open the motion replay](https://stopbye.github.io/one_for_map-matching/)** · [100 full trips](#100-full-trips-on-directed-road-networks) · [Seattle case study](#seattle-case-study)
+**[Inspect a Shanghai flyover failure](https://stopbye.github.io/one_for_map-matching/shanghai-drive.html#fix=169)** · [中文实车验证报告](docs/urban-validation.md) · **[Open the motion replay](https://stopbye.github.io/one_for_map-matching/)** · [100 full trips](#100-full-trips-on-directed-road-networks) · [Seattle case study](#seattle-case-study)
 
 ### Try the bundled GPS track
 
@@ -14,10 +14,22 @@ From the checkout in a Python 3.10+ virtual environment:
 
 ```sh
 python -m pip install -e .
-hmm-mm data/sample/network.geojson data/sample/track.csv -o match.json
+hmm-mm data/sample/network.geojson data/sample/track.csv -o match.json --report trip.html
 ```
 
 In the second output row, the fix at 10 s snaps to edge `E0_1`, 17.92 m from the measurement. Its route interval advances from 17.93 to 121.83 m along that road. For an offline visual example, open `docs/index.html` from the checkout. The replay shows three controlled tracks and draws the decoder's routed intervals at each observation.
+
+## Elevated roads and tunnel outages
+
+| Test | Evidence | Default HMM | Nearest road |
+|---|---|---:|---:|
+| Shanghai flyovers and parallel surface roads | 9 drives, 8 camera-resolved windows and 1 uncertain | 7/8 correct levels | 4/8 |
+| Hong Kong Cross-Harbour Tunnel | One crossing, two receivers, 152–162 s GNSS outages | Connected through the named tunnel on both | Both disconnected |
+| Geometric crossings without shared nodes | 426 road-pair encounters across 57 trips with reference routes | 409/426 reference side only | 311/426 |
+
+The Shanghai dashcam labels were recorded by one AI reviewer before decoding. They score one selected observation per drive. The Hong Kong reference trajectory measures geometric error through the gap. The worldwide crossing test measures directed-road choice. [Methods, failure analysis and reproduction commands](docs/urban-validation.md)
+
+Open the generated `trip.html` to inspect your own matched intervals, interruptions and exact ties between optimal road choices. The report works offline with the same inputs as the JSON CLI.
 
 ## Seattle case study
 

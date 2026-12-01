@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trajectory inspection · hmm-mm</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2e9;color:#173537;font:16px/1.5 system-ui}main{max-width:1030px;margin:auto;padding:clamp(18px,4vw,50px)}h1{font:normal clamp(36px,6vw,64px)/1.05 Georgia,serif;margin:12px 0}a{color:#07655e}canvas{width:100%;height:48vh;background:#143339;display:block}button,select,input{font:inherit;accent-color:#086c60}nav label{min-width:0;max-width:100%}select{min-width:0}select,button{max-width:100%;padding:.35rem}label{display:inline-flex;align-items:center;gap:6px}nav,fieldset{margin:10px 0;padding:0;border:0;display:flex;flex-wrap:wrap;gap:12px}#time{width:100%}#details{overflow-wrap:anywhere}output{font-family:monospace}
+</style><main><a href="https://github.com/stopbye/one_for_map-matching">hmm-mm / GitHub</a>
+<h1>Trajectory inspection</h1><p id="summary"></p><canvas aria-label="Local road network with observed and inferred travel"></canvas>
+<fieldset aria-label="Visible map layers"><label><input type="checkbox" checked id="roads">Road network</label><label><input type="checkbox" checked id="path">Inferred travel · teal</label><label><input type="checkbox" checked id="points">GPS · amber</label></fieldset>
+<nav><label>Inspect <select id="event"></select></label><label><input id="zoom" type="checkbox">Focus on this interval</label></nav>
+<label for="time">Observation</label><input id="time" type="range" min="0" value="0"><output id="details"></output><p id="credit"></p></main>
+<script type="application/json" id="data">{"credit":"","roads":[[[0.0,120.0],[16.0,117.0],[114.0,117.0],[130.0,120.0]],[[130.0,120.0],[146.0,117.0],[244.0,117.0],[260.0,120.0]],[[260.0,120.0],[276.0,117.0],[374.0,117.0],[390.0,120.0]],[[390.0,120.0],[406.0,117.0],[504.0,117.0],[520.0,120.0]],[[520.0,120.0],[536.0,117.0],[634.0,117.0],[650.0,120.0]],[[520.0,240.0],[536.0,237.0],[634.0,237.0],[650.0,240.0]],[[650.0,120.0],[666.0,117.0],[764.0,117.0],[780.0,120.0]],[[650.0,240.0],[666.0,237.0],[764.0,237.0],[780.0,240.0]],[[0.0,120.0],[40.0,138.0],[90.0,138.0],[130.0,138.0]],[[130.0,138.0],[170.0,138.0],[220.0,138.0],[260.0,138.0]],[[260.0,138.0],[300.0,138.0],[350.0,138.0],[390.0,138.0]],[[390.0,138.0],[430.0,138.0],[480.0,138.0],[520.0,138.0]],[[520.0,138.0],[560.0,138.0],[610.0,138.0],[650.0,138.0]],[[650.0,138.0],[690.0,138.0],[740.0,138.0],[780.0,120.0]],[[300.0,-30.0],[330.0,110.0],[342.0,260.0],[370.0,400.0]],[[0.0,0.0],[2.0,18.0],[2.0,102.0],[0.0,120.0]],[[0.0,120.0],[2.0,138.0],[2.0,222.0],[0.0,240.0]],[[130.0,0.0],[132.0,18.0],[132.0,102.0],[130.0,120.0]],[[130.0,120.0],[132.0,138.0],[132.0,222.0],[130.0,240.0]],[[260.0,0.0],[262.0,18.0],[262.0,102.0],[260.0,120.0]],[[260.0,120.0],[262.0,138.0],[262.0,222.0],[260.0,240.0]],[[260.0,240.0],[262.0,258.0],[262.0,342.0],[260.0,360.0]],[[390.0,0.0],[392.0,18.0],[392.0,102.0],[390.0,120.0]],[[390.0,120.0],[392.0,138.0],[392.0,222.0],[390.0,240.0]],[[390.0,240.0],[392.0,258.0],[392.0,342.0],[390.0,360.0]],[[520.0,0.0],[522.0,18.0],[522.0,102.0],[520.0,120.0]],[[520.0,120.0],[522.0,138.0],[522.0,222.0],[520.0,240.0]],[[520.0,240.0],[522.0,258.0],[522.0,342.0],[520.0,360.0]],[[650.0,0.0],[652.0,18.0],[652.0,102.0],[650.0,120.0]],[[650.0,120.0],[652.0,138.0],[652.0,222.0],[650.0,240.0]],[[650.0,240.0],[652.0,258.0],[652.0,342.0],[650.0,360.0]],[[0.0,120.0],[-2.0,102.0],[-2.0,18.0],[0.0,0.0]],[[0.0,240.0],[-2.0,222.0],[-2.0,138.0],[0.0,120.0]],[[130.0,120.0],[128.0,102.0],[128.0,18.0],[130.0,0.0]],[[130.0,240.0],[128.0,222.0],[128.0,138.0],[130.0,120.0]],[[260.0,120.0],[258.0,102.0],[258.0,18.0],[260.0,0.0]],[[260.0,240.0],[258.0,222.0],[258.0,138.0],[260.0,120.0]],[[260.0,360.0],[258.0,342.0],[258.0,258.0],[260.0,240.0]],[[520.0,120.0],[518.0,102.0],[518.0,18.0],[520.0,0.0]],[[520.0,240.0],[518.0,222.0],[518.0,138.0],[520.0,120.0]],[[520.0,360.0],[518.0,342.0],[518.0,258.0],[520.0,240.0]],[[650.0,120.0],[648.0,102.0],[648.0,18.0],[650.0,0.0]],[[650.0,240.0],[648.0,222.0],[648.0,138.0],[650.0,120.0]],[[650.0,360.0],[648.0,342.0],[648.0,258.0],[650.0,240.0]],[[130.0,120.0],[114.0,123.0],[16.0,123.0],[0.0,120.0]],[[260.0,120.0],[244.0,123.0],[146.0,123.0],[130.0,120.0]],[[260.0,360.0],[244.0,363.0],[146.0,363.0],[130.0,360.0]],[[390.0,120.0],[374.0,123.0],[276.0,123.0],[260.0,120.0]],[[390.0,360.0],[374.0,363.0],[276.0,363.0],[260.0,360.0]],[[520.0,120.0],[504.0,123.0],[406.0,123.0],[390.0,120.0]],[[520.0,360.0],[504.0,363.0],[406.0,363.0],[390.0,360.0]],[[650.0,120.0],[634.0,123.0],[536.0,123.0],[520.0,120.0]],[[650.0,240.0],[634.0,243.0],[536.0,243.0],[520.0,240.0]],[[650.0,360.0],[634.0,363.0],[536.0,363.0],[520.0,360.0]],[[780.0,120.0],[764.0,123.0],[666.0,123.0],[650.0,120.0]],[[780.0,240.0],[764.0,243.0],[666.0,243.0],[650.0,240.0]],[[780.0,360.0],[764.0,363.0],[666.0,363.0],[650.0,360.0]]],"rows":[{"time":0.0,"gps":[17.649,109.57],"edge":"E0_1","snap":[17.649,117.0],"paths":[],"distance":0,"reason":"start","ties":[]},{"time":10.0,"gps":[124.724,100.78],"edge":"E0_1","snap":[121.421,118.392],"paths":[[[17.649,117.0],[114.0,117.0],[121.421,118.392]]],"distance":103.9,"reason":null,"ties":[],"elapsed":10.0},{"time":20.0,"gps":[208.983,100.484],"edge":"E1_1","snap":[208.983,117.0],"paths":[[[121.421,118.392],[130.0,120.0]],[[130.0,120.0],[146.0,117.0],[208.983,117.0]]],"distance":87.99,"reason":null,"ties":[],"elapsed":10.0},{"time":30.0,"gps":[302.388,150.728],"edge":"E2_1","snap":[302.388,117.0],"paths":[[[208.983,117.0],[244.0,117.0],[260.0,120.0]],[[260.0,120.0],[276.0,117.0],[302.388,117.0]]],"distance":93.96,"reason":null,"ties":[],"elapsed":10.0},{"time":40.0,"gps":[402.642,121.725],"edge":"E3_1","snap":[401.901,117.769],"paths":[[[302.388,117.0],[374.0,117.0],[390.0,120.0]],[[390.0,120.0],[401.901,117.769]]],"distance":100.0,"reason":null,"ties":[],"elapsed":10.0},{"time":50.0,"gps":[533.47,130.176],"edge":"E4_1","snap":[531.169,117.906],"paths":[[[401.901,117.769],[406.0,117.0],[504.0,117.0],[520.0,120.0]],[[520.0,120.0],[531.169,117.906]]],"distance":129.81,"reason":null,"ties":[],"elapsed":10.0},{"time":60.0,"gps":[639.189,101.039],"edge":"E4_1","snap":[636.122,117.398],"paths":[[[531.169,117.906],[536.0,117.0],[634.0,117.0],[636.122,117.398]]],"distance":105.07,"reason":null,"ties":[],"elapsed":10.0},{"time":70.0,"gps":[667.086,194.333],"edge":"N5_1","snap":[652.0,194.333],"paths":[[[636.122,117.398],[650.0,120.0]],[[650.0,120.0],[652.0,138.0],[652.0,194.333]]],"distance":88.56,"reason":null,"ties":[],"elapsed":10.0},{"time":80.0,"gps":[660.791,323.292],"edge":"N5_2","snap":[652.0,323.292],"paths":[[[652.0,194.333],[652.0,222.0],[650.0,240.0]],[[650.0,240.0],[652.0,258.0],[652.0,323.292]]],"distance":129.18,"reason":null,"ties":[],"elapsed":10.0},{"time":90.0,"gps":[606.221,370.571],"edge":"W4_3","snap":[606.221,363.0],"paths":[[[652.0,323.292],[652.0,342.0],[650.0,360.0]],[[650.0,360.0],[634.0,363.0],[606.221,363.0]]],"distance":80.88,"reason":null,"ties":[],"elapsed":10.0},{"time":100.0,"gps":[500.391,357.718],"edge":"W3_3","snap":[500.391,363.0],"paths":[[[606.221,363.0],[536.0,363.0],[520.0,360.0]],[[520.0,360.0],[504.0,363.0],[500.391,363.0]]],"distance":106.39,"reason":null,"ties":[],"elapsed":10.0},{"time":110.0,"gps":[407.109,374.917],"edge":"W3_3","snap":[407.109,363.0],"paths":[[[500.391,363.0],[407.109,363.0]]],"distance":93.28,"reason":null,"ties":[],"elapsed":10.0},{"time":120.0,"gps":[309.057,357.964],"edge":"W2_3","snap":[309.057,363.0],"paths":[[[407.109,363.0],[406.0,363.0],[390.0,360.0]],[[390.0,360.0],[374.0,363.0],[309.057,363.0]]],"distance":98.61,"reason":null,"ties":[],"elapsed":10.0}]}</script><script>
+const {credit,roads,rows}=JSON.parse(document.querySelector('#data').textContent);
+const el=id=>document.getElementById(id), canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d');
+const events=el('event'), time=el('time');
+function delta(i){return i ? rows[i].distance-Math.hypot(rows[i].gps[0]-rows[i-1].gps[0],rows[i].gps[1]-rows[i-1].gps[1]) : 0}
+const indices=rows.map((_,i)=>i).slice(1);
+function choice(label,i){events.add(new Option(label,i))}
+if(rows.length){
+ choice('First observation',0);
+ if(indices.length){
+  const largest=(arr,fn)=>arr.reduce((best,i)=>fn(i)>fn(best)?i:best);
+  choice('Longest interval',largest(indices,i=>rows[i].elapsed));
+  const connected=indices.filter(i=>!rows[i].reason);
+  if(connected.length)choice('Largest travel minus GPS displacement',largest(connected,i=>delta(i)));
+ }
+ for(const [label,fn] of [['First unmatched fix',r=>r.edge===null],['First interrupted leg',r=>r.reason&&r.reason!=='start'],['First tied road choice',r=>r.ties.length]]){
+  const i=rows.findIndex(fn);if(i>=0)choice(label,i);
+ }
+}
+time.max=Math.max(0,rows.length-1);time.disabled=!rows.length;
+el('summary').textContent=rows.length+' observations · '+rows.filter(r=>r.edge===null).length+' unmatched · '+rows.filter(r=>r.ties.length).length+' observations with equally scoring road choices';
+el('credit').textContent=credit;
+const indexParam=new URLSearchParams(location.hash.slice(1)).get('fix');
+if(indexParam!==null && /^\d+$/.test(indexParam) && Number(indexParam)<rows.length){
+ time.value=indexParam;events.selectedIndex=-1;el('zoom').checked=true;
+}
+function bounds(lines){
+ let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+ for(const line of lines)for(const [x,y] of line){minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y)}
+ return [minX,minY,maxX,maxY];
+}
+const full=bounds([rows.map(r=>r.gps),...rows.flatMap(r=>r.paths)]);
+function draw(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,dpr=window.devicePixelRatio||1;
+ canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ if(!rows.length){el('details').textContent='No retained observations';return}
+ const i=Number(time.value), r=rows[i];
+ const [a,b,c,d]=el('zoom').checked?bounds([[rows[Math.max(i-1,0)].gps,r.gps],...(r.snap?[[r.snap]]:[]),...r.paths]):full;
+ const scale=Math.min((w-32)/Math.max(c-a,40),(h-32)/Math.max(d-b,40));
+ const px=([x,y])=>[w/2+(x-(a+c)/2)*scale,h/2-(y-(b+d)/2)*scale];
+ function line(coords,color,width){ctx.beginPath();coords.forEach((p,j)=>{const [x,y]=px(p);if(j)ctx.lineTo(x,y);else ctx.moveTo(x,y)});ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
+ function dot(p,color,size){const [x,y]=px(p);ctx.beginPath();ctx.arc(x,y,size,0,2*Math.PI);ctx.fillStyle=color;ctx.fill()}
+ if(el('roads').checked)for(const rd of roads)line(rd,'#5c7679',1);
+ if(el('path').checked){for(const row of rows)for(const p of row.paths)line(p,'#58bba7',2);for(const p of r.paths)line(p,'#f5fff9',4)}
+ if(el('points').checked){for(const row of rows)dot(row.gps,row.edge===null?'#ff849c':'#e4af65',2);dot(r.gps,'#ffd17c',5)}
+ if(r.snap&&el('path').checked)dot(r.snap,'#80f0cb',4);
+ el('details').textContent='Fix '+(i+1)+' / '+rows.length+' · t='+r.time+' s · Δt '+(r.elapsed||0)+' s · inferred '+r.distance+' m · '+(r.edge??'unmatched')+(r.reason?' · '+r.reason:'')+(r.ties.length?' · equally scoring roads: '+r.ties.join(', '):'');
+}
+events.onchange=()=>{time.value=events.value;el('zoom').checked=true;draw()};
+time.oninput=()=>{events.selectedIndex=-1;draw()};for(const id of ['zoom','roads','path','points'])el(id).oninput=draw;
+new ResizeObserver(draw).observe(canvas);draw();
+</script></html>

@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trajectory inspection · hmm-mm</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2e9;color:#173537;font:16px/1.5 system-ui}main{max-width:1030px;margin:auto;padding:clamp(18px,4vw,50px)}h1{font:normal clamp(36px,6vw,64px)/1.05 Georgia,serif;margin:12px 0}a{color:#07655e}canvas{width:100%;height:48vh;background:#143339;display:block}button,select,input{font:inherit;accent-color:#086c60}nav label{min-width:0;max-width:100%}select{min-width:0}select,button{max-width:100%;padding:.35rem}label{display:inline-flex;align-items:center;gap:6px}nav,fieldset{margin:10px 0;padding:0;border:0;display:flex;flex-wrap:wrap;gap:12px}#time{width:100%}#details{overflow-wrap:anywhere}output{font-family:monospace}
+</style><main><a href="https://github.com/stopbye/one_for_map-matching">hmm-mm / GitHub</a>
+<h1>Trajectory inspection</h1><p id="summary"></p><canvas aria-label="Local road network with observed and inferred travel"></canvas>
+<fieldset aria-label="Visible map layers"><label><input type="checkbox" checked id="roads">Road network</label><label><input type="checkbox" checked id="path">Inferred travel · teal</label><label><input type="checkbox" checked id="points">GPS · amber</label></fieldset>
+<nav><label>Inspect <select id="event"></select></label><label><input id="zoom" type="checkbox">Focus on this interval</label></nav>
+<label for="time">Observation</label><input id="time" type="range" min="0" value="0"><output id="details"></output><p id="credit"></p></main>
+<script type="application/json" id="data">{{DATA}}</script><script>
+const {credit,roads,rows}=JSON.parse(document.querySelector('#data').textContent);
+const el=id=>document.getElementById(id), canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d');
+const events=el('event'), time=el('time');
+function delta(i){return i ? rows[i].distance-Math.hypot(rows[i].gps[0]-rows[i-1].gps[0],rows[i].gps[1]-rows[i-1].gps[1]) : 0}
+const indices=rows.map((_,i)=>i).slice(1);
+function choice(label,i){events.add(new Option(label,i))}
+if(rows.length){
+ choice('First observation',0);
+ if(indices.length){
+  const largest=(arr,fn)=>arr.reduce((best,i)=>fn(i)>fn(best)?i:best);
+  choice('Longest interval',largest(indices,i=>rows[i].elapsed));
+  const connected=indices.filter(i=>!rows[i].reason);
+  if(connected.length)choice('Largest travel minus GPS displacement',largest(connected,i=>delta(i)));
+ }
+ for(const [label,fn] of [['First unmatched fix',r=>r.edge===null],['First interrupted leg',r=>r.reason&&r.reason!=='start'],['First tied road choice',r=>r.ties.length]]){
+  const i=rows.findIndex(fn);if(i>=0)choice(label,i);
+ }
+}
+time.max=Math.max(0,rows.length-1);time.disabled=!rows.length;
+el('summary').textContent=rows.length+' observations · '+rows.filter(r=>r.edge===null).length+' unmatched · '+rows.filter(r=>r.ties.length).length+' observations with equally scoring road choices';
+el('credit').textContent=credit;
+const indexParam=new URLSearchParams(location.hash.slice(1)).get('fix');
+if(indexParam!==null && /^\d+$/.test(indexParam) && Number(indexParam)<rows.length){
+ time.value=indexParam;events.selectedIndex=-1;el('zoom').checked=true;
+}
+function bounds(lines){
+ let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+ for(const line of lines)for(const [x,y] of line){minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y)}
+ return [minX,minY,maxX,maxY];
+}
+const full=bounds([rows.map(r=>r.gps),...rows.flatMap(r=>r.paths)]);
+function draw(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,dpr=window.devicePixelRatio||1;
+ canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ if(!rows.length){el('details').textContent='No retained observations';return}
+ const i=Number(time.value), r=rows[i];
+ const [a,b,c,d]=el('zoom').checked?bounds([[rows[Math.max(i-1,0)].gps,r.gps],...(r.snap?[[r.snap]]:[]),...r.paths]):full;
+ const scale=Math.min((w-32)/Math.max(c-a,40),(h-32)/Math.max(d-b,40));
+ const px=([x,y])=>[w/2+(x-(a+c)/2)*scale,h/2-(y-(b+d)/2)*scale];
+ function line(coords,color,width){ctx.beginPath();coords.forEach((p,j)=>{const [x,y]=px(p);if(j)ctx.lineTo(x,y);else ctx.moveTo(x,y)});ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
+ function dot(p,color,size){const [x,y]=px(p);ctx.beginPath();ctx.arc(x,y,size,0,2*Math.PI);ctx.fillStyle=color;ctx.fill()}
+ if(el('roads').checked)for(const rd of roads)line(rd,'#5c7679',1);
+ if(el('path').checked){for(const row of rows)for(const p of row.paths)line(p,'#58bba7',2);for(const p of r.paths)line(p,'#f5fff9',4)}
+ if(el('points').checked){for(const row of rows)dot(row.gps,row.edge===null?'#ff849c':'#e4af65',2);dot(r.gps,'#ffd17c',5)}
+ if(r.snap&&el('path').checked)dot(r.snap,'#80f0cb',4);
+ el('details').textContent='Fix '+(i+1)+' / '+rows.length+' · t='+r.time+' s · Δt '+(r.elapsed||0)+' s · inferred '+r.distance+' m · '+(r.edge??'unmatched')+(r.reason?' · '+r.reason:'')+(r.ties.length?' · equally scoring roads: '+r.ties.join(', '):'');
+}
+events.onchange=()=>{time.value=events.value;el('zoom').checked=true;draw()};
+time.oninput=()=>{events.selectedIndex=-1;draw()};for(const id of ['zoom','roads','path','points'])el(id).oninput=draw;
+new ResizeObserver(draw).observe(canvas);draw();
+</script></html>

@@ -1,0 +1,66 @@
+{
+  "map_url": "https://download.geofabrik.de/asia/china/hong-kong/hong-kong-250101.osm.pbf",
+  "directed_edges": 4539,
+  "receivers": {
+    "ublox.f9p": {
+      "nearest": {
+        "gap_s": 152.0,
+        "start_utc_s": 26565.0,
+        "end_utc_s": 26717.0,
+        "reference_fixes": 153,
+        "reference_m": 1753.62,
+        "inferred_m": 0,
+        "tunnel_m": 0.0,
+        "tunnel_names": [],
+        "break_reason": "no_route_within_budget",
+        "reference_to_route_p95_m": null,
+        "hausdorff_m": null
+      },
+      "hmm": {
+        "gap_s": 152.0,
+        "start_utc_s": 26565.0,
+        "end_utc_s": 26717.0,
+        "reference_fixes": 153,
+        "reference_m": 1753.62,
+        "inferred_m": 1782.15,
+        "tunnel_m": 1782.15,
+        "tunnel_names": [
+          "Cross-Harbour Tunnel"
+        ],
+        "break_reason": null,
+        "reference_to_route_p95_m": 10.81,
+        "hausdorff_m": 74.85
+      }
+    },
+    "xiaomi.mi8": {
+      "nearest": {
+        "gap_s": 162.0,
+        "start_utc_s": 26560.0,
+        "end_utc_s": 26722.0,
+        "reference_fixes": 163,
+        "reference_m": 1867.89,
+        "inferred_m": 0,
+        "tunnel_m": 0.0,
+        "tunnel_names": [],
+        "break_reason": "no_route_within_budget",
+        "reference_to_route_p95_m": null,
+        "hausdorff_m": null
+      },
+      "hmm": {
+        "gap_s": 162.0,
+        "start_utc_s": 26560.0,
+        "end_utc_s": 26722.0,
+        "reference_fixes": 163,
+        "reference_m": 1867.89,
+        "inferred_m": 1867.88,
+        "tunnel_m": 1790.15,
+        "tunnel_names": [
+          "Cross-Harbour Tunnel"
+        ],
+        "break_reason": null,
+        "reference_to_route_p95_m": 10.77,
+        "hausdorff_m": 10.83
+      }
+    }
+  }
+}

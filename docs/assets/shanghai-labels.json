@@ -1,0 +1,38 @@
+{
+  "bos_5b5c4993fd443569_1556428388000": {
+    "level": "upper",
+    "evidence": "Continuous barriers and noise screens, alongside upper residential floors."
+  },
+  "bos_5b5c4993fd443569_1556428745000": {
+    "level": "upper",
+    "evidence": "Adjacent roofline below the open-sided divided carriageway."
+  },
+  "oss_537e73456b78e2ad_1600123336000": {
+    "level": "upper",
+    "evidence": "Open parapet with rooftops below the carriageway on the right."
+  },
+  "oss_391552148724252672_1608957829000": {
+    "level": "surface",
+    "evidence": "Viaduct deck and piers above the vehicle next to street trees and traffic lights."
+  },
+  "oss_391552148724252672_1608959499000": {
+    "level": "upper",
+    "evidence": "Continuous elevated carriageway and screens alongside upper apartment floors."
+  },
+  "oss_387279750306988032_1610075422070": {
+    "level": "uncertain",
+    "evidence": "Barriers and tree crowns alone do not distinguish a bridge deck from an embankment."
+  },
+  "oss_387279750306988032_1610075836154": {
+    "level": "upper",
+    "evidence": "Roadway alongside rooftops, parapets and an elevated expressway exit."
+  },
+  "oss_2824570441492992000_1627419919000": {
+    "level": "surface",
+    "evidence": "Vehicle stopped at a signalised intersection below elevated structures."
+  },
+  "oss_2824570441492992000_1624170421359": {
+    "level": "surface",
+    "evidence": "Vehicle at street traffic lights beneath the concrete viaduct and piers."
+  }
+}

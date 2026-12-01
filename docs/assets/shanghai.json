@@ -1,0 +1,218 @@
+[
+  {
+    "route": "route1",
+    "fixes": 393,
+    "images": [
+      "bos_5b5c4993fd443569_1556428355000",
+      "bos_5b5c4993fd443569_1556428388000",
+      "bos_5b5c4993fd443569_1556428420000"
+    ],
+    "observation_indices": [
+      213,
+      246,
+      278
+    ],
+    "window_points": 66,
+    "label": "upper",
+    "nearest_by_level_m": {
+      "upper": 4.26,
+      "surface": 5.32
+    },
+    "hmm": "upper",
+    "hmm_edge": "71721+",
+    "nearest": "upper",
+    "nearest_edge": "71721+"
+  },
+  {
+    "route": "route2",
+    "fixes": 1058,
+    "images": [
+      "bos_5b5c4993fd443569_1556428605000",
+      "bos_5b5c4993fd443569_1556428745000",
+      "bos_5b5c4993fd443569_1556428883000"
+    ],
+    "observation_indices": [
+      31,
+      169,
+      306
+    ],
+    "window_points": 276,
+    "label": "upper",
+    "nearest_by_level_m": {
+      "upper": 7.55,
+      "surface": 1.97
+    },
+    "hmm": "surface",
+    "hmm_edge": "55438+",
+    "nearest": "surface",
+    "nearest_edge": "59035+"
+  },
+  {
+    "route": "route3",
+    "fixes": 166,
+    "images": [
+      "oss_537e73456b78e2ad_1600123318712",
+      "oss_537e73456b78e2ad_1600123336000",
+      "oss_537e73456b78e2ad_1600123351702"
+    ],
+    "observation_indices": [
+      37,
+      47,
+      57
+    ],
+    "window_points": 21,
+    "label": "upper",
+    "nearest_by_level_m": {
+      "upper": 2.84,
+      "surface": 2.5
+    },
+    "hmm": "upper",
+    "hmm_edge": "80786+",
+    "nearest": "surface",
+    "nearest_edge": "80719+"
+  },
+  {
+    "route": "route4",
+    "fixes": 610,
+    "images": [
+      "oss_391552148724252672_1608957729000",
+      "oss_391552148724252672_1608957829000",
+      "oss_391552148724252672_1608957929000"
+    ],
+    "observation_indices": [
+      44,
+      124,
+      204
+    ],
+    "window_points": 161,
+    "label": "surface",
+    "nearest_by_level_m": {
+      "upper": 10.94,
+      "surface": 0.13
+    },
+    "hmm": "surface",
+    "hmm_edge": "77165+",
+    "nearest": "surface",
+    "nearest_edge": "77165+"
+  },
+  {
+    "route": "route5",
+    "fixes": 648,
+    "images": [
+      "oss_391552148724252672_1608959385000",
+      "oss_391552148724252672_1608959499000",
+      "oss_391552148724252672_1608959614000"
+    ],
+    "observation_indices": [
+      145,
+      235,
+      324
+    ],
+    "window_points": 180,
+    "label": "upper",
+    "nearest_by_level_m": {
+      "upper": 1.72,
+      "surface": 3.52
+    },
+    "hmm": "upper",
+    "hmm_edge": "71721+",
+    "nearest": "upper",
+    "nearest_edge": "71721+"
+  },
+  {
+    "route": "route6",
+    "fixes": 595,
+    "images": [
+      "oss_387279750306988032_1610075418472",
+      "oss_387279750306988032_1610075422070",
+      "oss_387279750306988032_1610075424070"
+    ],
+    "observation_indices": [
+      541,
+      544,
+      546
+    ],
+    "window_points": 6,
+    "label": "uncertain",
+    "nearest_by_level_m": {
+      "upper": 1.08,
+      "surface": 13.09
+    },
+    "hmm": "upper",
+    "hmm_edge": "41661+",
+    "nearest": "upper",
+    "nearest_edge": "41661+"
+  },
+  {
+    "route": "route7",
+    "fixes": 742,
+    "images": [
+      "oss_387279750306988032_1610075704346",
+      "oss_387279750306988032_1610075836154",
+      "oss_387279750306988032_1610075967554"
+    ],
+    "observation_indices": [
+      227,
+      357,
+      487
+    ],
+    "window_points": 261,
+    "label": "upper",
+    "nearest_by_level_m": {
+      "upper": 3.04,
+      "surface": 2.35
+    },
+    "hmm": "upper",
+    "hmm_edge": "58782+",
+    "nearest": "surface",
+    "nearest_edge": "59838+"
+  },
+  {
+    "route": "route8",
+    "fixes": 3695,
+    "images": [
+      "oss_2824570441492992000_1627419848000",
+      "oss_2824570441492992000_1627419919000",
+      "oss_2824570441492992000_1627419990000"
+    ],
+    "observation_indices": [
+      193,
+      262,
+      331
+    ],
+    "window_points": 139,
+    "label": "surface",
+    "nearest_by_level_m": {
+      "upper": 12.84,
+      "surface": 1.14
+    },
+    "hmm": "surface",
+    "hmm_edge": "59151+",
+    "nearest": "surface",
+    "nearest_edge": "59151+"
+  },
+  {
+    "route": "route9",
+    "fixes": 362,
+    "images": [
+      "oss_2824570441492992000_1624170381271",
+      "oss_2824570441492992000_1624170421359",
+      "oss_2824570441492992000_1624170460359"
+    ],
+    "observation_indices": [
+      140,
+      180,
+      219
+    ],
+    "window_points": 80,
+    "label": "surface",
+    "nearest_by_level_m": {
+      "upper": 1.97,
+      "surface": 5.01
+    },
+    "hmm": "surface",
+    "hmm_edge": "63027+",
+    "nearest": "upper",
+    "nearest_edge": "63213+"
+  }
+]
