@@ -6,7 +6,7 @@
 
 An offline Python map matcher that infers a vehicle's route from noisy GPS fixes on a directed road network using a hand-written hidden Markov model.
 
-**[Open the motion replay](https://stopbye.github.io/one_for_map-matching/)** · [Independent trips](#three-independent-trips) · [Seattle case study](#seattle-case-study)
+**[Open the motion replay](https://stopbye.github.io/one_for_map-matching/)** · [100 full trips](#100-full-trips-on-directed-road-networks) · [Seattle case study](#seattle-case-study)
 
 ### Try the bundled GPS track
 
@@ -40,17 +40,37 @@ python -m pip install -e ".[seattle]"
 python benchmarks/seattle.py --suite
 ```
 
-## Three independent trips
+## 100 full trips on directed road networks
 
-We fixed the matcher settings before evaluating the first three records (IDs 0–2) in [Kubicka et al.'s worldwide dataset](https://doi.org/10.5281/zenodo.57731). Each run takes every tenth observation plus the last fix on the supplied directed graph. The reference is hand-corrected. We compare ordered edge sequences using the same length-weighted metric as Seattle.
+We ran every record in [Kubicka et al.'s worldwide dataset](https://doi.org/10.5281/zenodo.57731) with frozen defaults. For each trip the matcher receives its supplied directed graph and every tenth GPS observation plus the last fix. It decodes the full trajectory, including travel between fixes. Only after decoding do we compare the inferred directed-edge sequence against the hand-corrected route. Reference labels are never used to select roads. Each graph contains 649 to 307,388 nonzero-length directed edges. These are dataset-supplied trip networks; vehicle type is unverified.
 
-| Record | Fixes | Nearest error | HMM error | HMM missing / extra | Unmatched fixes / segments |
-|---|---:|---:|---:|---:|---:|
-| 0 | 252 | 90.039% | 0.034% | 0.00 / 17.28 m | 0 / 1 |
-| 1 | 133 | 9.157% | 0.852% | 425.08 / 0.00 m | 0 / 1 |
-| 2 | 726 | 239.534% | 11.825% | 0.00 / 941.86 m | 33 / 4 |
+Across 100 records we evaluated 24,860 sampled fixes and 2,674.27 km of reference routes. The error is missing plus extra directed-edge length after order-sensitive alignment, divided by reference length. The median gives each trip one vote. P90 is the 90th ordered value. The pooled result gives each reference metre equal weight.
 
-Record 2 has the largest excess distance and the publisher flags gaps and map/track congruence issues. These measurements alone cannot attribute the excess to a single cause. With stop anchoring disabled, record 0 gained 12.40 m of extra route and the other two ordered scores stayed the same. These three records form a small external check. Download the publisher's ZIP and run `python benchmarks/worldwide.py /path/to/map-matching-dataset.zip` after installation. [Per-trip results and archive checksum](docs/assets/worldwide.json)
+| Matcher | Median trip error | P90 trip error | Pooled length error | Unmatched fixes |
+|---|---:|---:|---:|---:|
+| Nearest projection | 51.59% | 122.20% | 58.73% | 1,372 |
+| HMM, stop anchor off | 1.20% | 6.00% | 2.69% | 1,372 |
+| HMM, default | **1.09%** | **5.97%** | **2.39%** | 1,372 |
+
+The default HMM beat nearest on 99 trips and tied on one. It produced a single continuous segment with every fix matched on 85 trips. Four trips had ordered error above 10%. Records 0–2 were previously inspected. On the remaining 97 the median error was 1.09% and pooled error was 2.44%. Seattle remains a separate development case with an external GoTrackIt comparison. The 100-trip comparison uses nearest and anchor-off baselines.
+
+**Inspect the actual trips** on maps with independent layers for the road network, observed fixes, reference route and routed intervals. Background roads are thinned only for display.
+
+| Trip | Why inspect it | Main observation |
+|---|---|---|
+| [20 · near the median](https://stopbye.github.io/one_for_map-matching/trip-20.html) | Typical ordered error | 1.08% error over 40.04 km, with one unmatched fix. |
+| [43 · largest ordered error](https://stopbye.github.io/one_for_map-matching/trip-43.html) | Wrong-road travel and omissions | 7.51 km missing and 6.64 km extra over 59.23 km. |
+| [54 · most unmatched fixes](https://stopbye.github.io/one_for_map-matching/trip-54.html) | Coverage and continuity | 1,297 of 1,933 fixes unmatched, 54 segments; route error alone is 5.97%. |
+| [2 · previous external example](https://stopbye.github.io/one_for_map-matching/worldwide-trip.html) | Reproduce the earlier example | 941.86 m extra, 33 unmatched fixes. |
+
+To reproduce, install the project, download the ZIP from Zenodo and run the commands below. The loader verifies the archive checksum. Each trip uses the input time values as supplied. Every tenth observation need not represent ten seconds. GPS coverage and whole-edge route agreement measure different outcomes; there are no per-fix road labels in this evaluation.
+
+```sh
+python benchmarks/worldwide.py map-matching-dataset.zip > worldwide.json
+python benchmarks/worldwide.py map-matching-dataset.zip --record 43 --map trip-43.html
+```
+
+[All trip results and archive checksum](docs/assets/worldwide.json)
 
 ## Synthetic noise and sampling experiments
 
@@ -168,4 +188,4 @@ Each output row includes `break_reason`. A continuous leg has a null reason. The
 
 输入 GPS 和有向路网，输出逐点匹配、实际推断的路段区间和断链原因。西雅图案例演示了两个相距 2.23 米的定位点如何产生 83.45 米的虚假折返，以及停留点处理怎样消除这段折返。真实路线对照与可控噪声实验分别衡量有序路段恢复和部分路段的距离误差。
 
-[交互回放](https://stopbye.github.io/one_for_map-matching/)可逐点查看慢弯、直线慢行和停车抖动。三条独立公开行程的有序路段误差分别为 0.034%、0.852% 和 11.825%。第三条出现 33 个未匹配点、4 个分段，详细结果保留在上方表格中。
+[交互回放](https://stopbye.github.io/one_for_map-matching/)可逐点查看慢弯、直线慢行和停车抖动。完整路网验证覆盖 100 条公开轨迹，逐行程有序路段误差中位数 1.09%，按里程汇总为 2.39%。页面提供典型行程、最大路线误差与未匹配点最多的整程对照地图。

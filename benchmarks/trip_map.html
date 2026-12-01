@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} · hmm-mm</title>
+<style>
+*{box-sizing:border-box}body{max-width:1080px;margin:auto;padding:clamp(16px,4vw,40px);font:16px/1.5 system-ui;color:#19363a;background:#f5f3eb}a{color:#006b64}h1{font:clamp(28px,5vw,52px)/1.1 Georgia,serif}nav,fieldset{display:flex;flex-wrap:wrap;gap:.7rem;border:0;padding:.6rem 0}button{font:inherit;padding:5px 10px;cursor:pointer}svg{width:100%;height:52vh;background:#132e35;touch-action:none;cursor:grab}path{fill:none;vector-effect:non-scaling-stroke}#roads{stroke:#576d71;stroke-width:1}#truth{stroke:#93dbc8;stroke-width:6}#matched{stroke:white;stroke-width:2}#extra{stroke:#ff7368;stroke-width:3}#gps{fill:#ffc465}#unmatched{fill:#ff4a91;stroke:#ff4a91}circle{vector-effect:non-scaling-stroke}footer{font-size:.85rem}
+</style><main><a href="https://github.com/stopbye/one_for_map-matching">hmm-mm / GitHub</a><h1>{{title}}</h1>
+<p>{{evidence}}</p><fieldset aria-label="Map layers"></fieldset>
+<svg id="plot" viewBox="{{bounds}}" role="img" aria-label="GPS observations, directed road network, reference route and decoded route">{{layers}}</svg>
+<nav aria-label="Map controls"><button id="focus">Inspect off-reference road</button><button id="plus">Zoom in</button><button id="minus">Zoom out</button><button id="reset">Whole trip</button></nav>
+<p>Drag to pan. Red marks predicted travel on directed roads absent from the reference. Repeated and out-of-order travel on reference roads also counts toward the ordered error metric.</p>
+<footer>{{credit}}</footer></main><script>
+const svg=document.querySelector('svg'), home=svg.getAttribute('viewBox').split(' ').map(Number);
+let box=home.slice(), drag;
+function draw(){svg.setAttribute('viewBox',box.join(' '))}
+function zoom(f){box=[box[0]+box[2]*(1-f)/2,box[1]+box[3]*(1-f)/2,box[2]*f,box[3]*f];draw()}
+for(const [id,text] of Object.entries({roads:'Roads',truth:'Reference · green',matched:'HMM · white',extra:'Off-reference · red',gps:'GPS · amber',unmatched:'Unmatched · pink'})){
+ const label=document.createElement('label'), input=document.createElement('input');
+ input.type='checkbox';input.checked=true;input.onchange=()=>document.getElementById(id).style.display=input.checked?'':'none';
+ label.append(input,text);document.querySelector('fieldset').append(label);
+}
+document.querySelector('#plus').onclick=()=>zoom(.5);document.querySelector('#minus').onclick=()=>zoom(2);
+document.querySelector('#reset').onclick=()=>{box=home.slice();draw()};
+const focus=document.querySelector('#focus'), target='{{focus}}';
+focus.disabled=!target;focus.onclick=()=>{const [x,y]=target.split(',').map(Number);box=[x-50,y-50,100,100];draw()};
+svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
+svg.onpointermove=e=>{if(!drag)return;const s=svg.getScreenCTM().a;box[0]-=(e.clientX-drag[0])/s;box[1]-=(e.clientY-drag[1])/s;drag=[e.clientX,e.clientY];draw()};
+svg.onpointerup=svg.onpointercancel=()=>drag=null;
+</script></html>

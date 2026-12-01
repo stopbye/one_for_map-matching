@@ -7,6 +7,7 @@
       "record": 0,
       "raw": 2503,
       "fixes": 252,
+      "directed_edges": 18196,
       "reference_m": 51322.40664442149,
       "methods": {
         "nearest": {
@@ -39,6 +40,7 @@
       "record": 1,
       "raw": 1315,
       "fixes": 133,
+      "directed_edges": 165782,
       "reference_m": 49911.56421227127,
       "methods": {
         "nearest": {
@@ -71,6 +73,7 @@
       "record": 2,
       "raw": 7243,
       "fixes": 726,
+      "directed_edges": 16139,
       "reference_m": 7965.0373751741745,
       "methods": {
         "nearest": {
@@ -98,6 +101,3233 @@
           "segments": 4
         }
       }
+    },
+    {
+      "record": 3,
+      "raw": 821,
+      "fixes": 83,
+      "directed_edges": 18024,
+      "reference_m": 5002.910092331816,
+      "methods": {
+        "nearest": {
+          "missing_m": 45.761736355877474,
+          "extra_m": 1625.481938216485,
+          "ordered_error": 0.33405430913778617,
+          "predicted_edges": 104,
+          "unmatched": 0,
+          "segments": 19
+        },
+        "hmm": {
+          "missing_m": 0.0,
+          "extra_m": 64.39785135921193,
+          "ordered_error": 0.012872078484463952,
+          "predicted_edges": 82,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 0.0,
+          "extra_m": 89.72887994479424,
+          "ordered_error": 0.017935337291454773,
+          "predicted_edges": 84,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 4,
+      "raw": 1064,
+      "fixes": 108,
+      "directed_edges": 15497,
+      "reference_m": 25558.99826850249,
+      "methods": {
+        "nearest": {
+          "missing_m": 1742.264763992458,
+          "extra_m": 12401.857026453908,
+          "ordered_error": 0.5533910852788314,
+          "predicted_edges": 404,
+          "unmatched": 0,
+          "segments": 15
+        },
+        "hmm": {
+          "missing_m": 7.739253152652964,
+          "extra_m": 7.275957614183426e-12,
+          "ordered_error": 0.0003027995491590792,
+          "predicted_edges": 319,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 7.739253152652964,
+          "extra_m": 7.275957614183426e-12,
+          "ordered_error": 0.0003027995491590792,
+          "predicted_edges": 319,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 5,
+      "raw": 1045,
+      "fixes": 106,
+      "directed_edges": 1579,
+      "reference_m": 30856.793815607994,
+      "methods": {
+        "nearest": {
+          "missing_m": 3.637978807091713e-12,
+          "extra_m": 43.605276326012245,
+          "ordered_error": 0.001413149939899441,
+          "predicted_edges": 106,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "hmm": {
+          "missing_m": 3.637978807091713e-12,
+          "extra_m": 43.605276326012245,
+          "ordered_error": 0.001413149939899441,
+          "predicted_edges": 106,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 3.637978807091713e-12,
+          "extra_m": 43.605276326012245,
+          "ordered_error": 0.001413149939899441,
+          "predicted_edges": 106,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 6,
+      "raw": 1450,
+      "fixes": 146,
+      "directed_edges": 6757,
+      "reference_m": 16138.191118639164,
+      "methods": {
+        "nearest": {
+          "missing_m": 1139.7659918939917,
+          "extra_m": 11229.80840742034,
+          "ordered_error": 0.7664783685098273,
+          "predicted_edges": 402,
+          "unmatched": 0,
+          "segments": 13
+        },
+        "hmm": {
+          "missing_m": 46.28796871171835,
+          "extra_m": 0.0,
+          "ordered_error": 0.0028682253402153,
+          "predicted_edges": 257,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 46.28796871171835,
+          "extra_m": 0.0,
+          "ordered_error": 0.0028682253402153,
+          "predicted_edges": 257,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 7,
+      "raw": 1354,
+      "fixes": 137,
+      "directed_edges": 4369,
+      "reference_m": 22148.006551153736,
+      "methods": {
+        "nearest": {
+          "missing_m": 6147.479781312086,
+          "extra_m": 17072.433756655882,
+          "ordered_error": 1.0483974476140108,
+          "predicted_edges": 161,
+          "unmatched": 0,
+          "segments": 48
+        },
+        "hmm": {
+          "missing_m": 154.47274031788766,
+          "extra_m": 151.3929025002617,
+          "ordered_error": 0.013810075507775944,
+          "predicted_edges": 122,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 154.47274031788766,
+          "extra_m": 151.3929025002617,
+          "ordered_error": 0.013810075507775944,
+          "predicted_edges": 122,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 8,
+      "raw": 3093,
+      "fixes": 311,
+      "directed_edges": 10421,
+      "reference_m": 9349.49706703344,
+      "methods": {
+        "nearest": {
+          "missing_m": 1590.5525272304712,
+          "extra_m": 12045.49220655345,
+          "ordered_error": 1.4584789573189936,
+          "predicted_edges": 333,
+          "unmatched": 0,
+          "segments": 81
+        },
+        "hmm": {
+          "missing_m": 1.8189894035458565e-12,
+          "extra_m": 228.47320327328634,
+          "ordered_error": 0.02443695116808907,
+          "predicted_edges": 178,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 1.8189894035458565e-12,
+          "extra_m": 415.5518886849932,
+          "ordered_error": 0.04444644302314841,
+          "predicted_edges": 178,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 9,
+      "raw": 1049,
+      "fixes": 106,
+      "directed_edges": 13104,
+      "reference_m": 11335.948549763963,
+      "methods": {
+        "nearest": {
+          "missing_m": 201.57215377045395,
+          "extra_m": 5520.335825137143,
+          "ordered_error": 0.5047577583639208,
+          "predicted_edges": 586,
+          "unmatched": 0,
+          "segments": 2
+        },
+        "hmm": {
+          "missing_m": 7.081716381762817,
+          "extra_m": 39.3098194124359,
+          "ordered_error": 0.00409242645999524,
+          "predicted_edges": 431,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 7.081716381762817,
+          "extra_m": 39.3098194124359,
+          "ordered_error": 0.00409242645999524,
+          "predicted_edges": 431,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 10,
+      "raw": 2711,
+      "fixes": 272,
+      "directed_edges": 15715,
+      "reference_m": 11406.681104299687,
+      "methods": {
+        "nearest": {
+          "missing_m": 1735.278607122862,
+          "extra_m": 4751.188302514298,
+          "ordered_error": 0.5686550584106468,
+          "predicted_edges": 278,
+          "unmatched": 0,
+          "segments": 53
+        },
+        "hmm": {
+          "missing_m": 124.79086155344885,
+          "extra_m": 29.78143643340445,
+          "ordered_error": 0.013551031765812065,
+          "predicted_edges": 211,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 124.79086155344885,
+          "extra_m": 29.78143643340445,
+          "ordered_error": 0.013551031765812065,
+          "predicted_edges": 211,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 11,
+      "raw": 2828,
+      "fixes": 284,
+      "directed_edges": 5393,
+      "reference_m": 51756.34605395303,
+      "methods": {
+        "nearest": {
+          "missing_m": 7817.3530527207695,
+          "extra_m": 32564.464605526693,
+          "ordered_error": 0.780229300116197,
+          "predicted_edges": 714,
+          "unmatched": 0,
+          "segments": 62
+        },
+        "hmm": {
+          "missing_m": 145.8197747614322,
+          "extra_m": 0.0,
+          "ordered_error": 0.002817427926798067,
+          "predicted_edges": 562,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 145.8197747614322,
+          "extra_m": 0.0,
+          "ordered_error": 0.002817427926798067,
+          "predicted_edges": 562,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 12,
+      "raw": 1608,
+      "fixes": 162,
+      "directed_edges": 38599,
+      "reference_m": 40053.1901135752,
+      "methods": {
+        "nearest": {
+          "missing_m": 4671.4533867141945,
+          "extra_m": 16048.192135189878,
+          "ordered_error": 0.5173032525786648,
+          "predicted_edges": 201,
+          "unmatched": 0,
+          "segments": 32
+        },
+        "hmm": {
+          "missing_m": 7.275957614183426e-12,
+          "extra_m": 7.275957614183426e-12,
+          "ordered_error": 3.6331476187298206e-16,
+          "predicted_edges": 205,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 7.275957614183426e-12,
+          "extra_m": 7.275957614183426e-12,
+          "ordered_error": 3.6331476187298206e-16,
+          "predicted_edges": 205,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 13,
+      "raw": 2580,
+      "fixes": 259,
+      "directed_edges": 307388,
+      "reference_m": 71146.19106304998,
+      "methods": {
+        "nearest": {
+          "missing_m": 1478.3607917233312,
+          "extra_m": 1750.481813093269,
+          "ordered_error": 0.04538321105560226,
+          "predicted_edges": 779,
+          "unmatched": 0,
+          "segments": 8
+        },
+        "hmm": {
+          "missing_m": 4.3655745685100555e-11,
+          "extra_m": 21.284307702822844,
+          "ordered_error": 0.00029916299642807694,
+          "predicted_edges": 790,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 4.3655745685100555e-11,
+          "extra_m": 21.284307702822844,
+          "ordered_error": 0.00029916299642807694,
+          "predicted_edges": 790,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 14,
+      "raw": 448,
+      "fixes": 46,
+      "directed_edges": 8288,
+      "reference_m": 5800.303364078008,
+      "methods": {
+        "nearest": {
+          "missing_m": 213.00470406258137,
+          "extra_m": 1319.386635982135,
+          "ordered_error": 0.26419158513932295,
+          "predicted_edges": 173,
+          "unmatched": 0,
+          "segments": 5
+        },
+        "hmm": {
+          "missing_m": 154.70873970556386,
+          "extra_m": 47.48308575885676,
+          "ordered_error": 0.0348588363009803,
+          "predicted_edges": 162,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 154.70873970556386,
+          "extra_m": 47.48308575885676,
+          "ordered_error": 0.0348588363009803,
+          "predicted_edges": 162,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 15,
+      "raw": 6854,
+      "fixes": 687,
+      "directed_edges": 3225,
+      "reference_m": 8659.419273003929,
+      "methods": {
+        "nearest": {
+          "missing_m": 1357.6706740245345,
+          "extra_m": 29798.915331116128,
+          "ordered_error": 3.5979994758161804,
+          "predicted_edges": 458,
+          "unmatched": 0,
+          "segments": 288
+        },
+        "hmm": {
+          "missing_m": 76.57217961195056,
+          "extra_m": 206.479803442704,
+          "ordered_error": 0.032687178450531894,
+          "predicted_edges": 138,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 76.57217961195056,
+          "extra_m": 337.65573451189994,
+          "ordered_error": 0.04783553042814567,
+          "predicted_edges": 143,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 16,
+      "raw": 1305,
+      "fixes": 132,
+      "directed_edges": 15098,
+      "reference_m": 11098.80180903415,
+      "methods": {
+        "nearest": {
+          "missing_m": 3038.98188402862,
+          "extra_m": 4689.957323963444,
+          "ordered_error": 0.6963759999481114,
+          "predicted_edges": 207,
+          "unmatched": 0,
+          "segments": 34
+        },
+        "hmm": {
+          "missing_m": 1.8189894035458565e-12,
+          "extra_m": 92.34089465634497,
+          "ordered_error": 0.008319897611036138,
+          "predicted_edges": 208,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 92.64658706746013,
+          "extra_m": 130.64935185082504,
+          "ordered_error": 0.020118922993698996,
+          "predicted_edges": 209,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 17,
+      "raw": 1346,
+      "fixes": 136,
+      "directed_edges": 76423,
+      "reference_m": 19801.939209949407,
+      "methods": {
+        "nearest": {
+          "missing_m": 168.51627342549182,
+          "extra_m": 6773.790688033987,
+          "ordered_error": 0.3505872272333481,
+          "predicted_edges": 880,
+          "unmatched": 0,
+          "segments": 2
+        },
+        "hmm": {
+          "missing_m": 107.67605878476752,
+          "extra_m": 0.0,
+          "ordered_error": 0.005437652224013803,
+          "predicted_edges": 759,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 107.67605878476752,
+          "extra_m": 0.0,
+          "ordered_error": 0.005437652224013803,
+          "predicted_edges": 759,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 18,
+      "raw": 379,
+      "fixes": 39,
+      "directed_edges": 11545,
+      "reference_m": 5900.631422330101,
+      "methods": {
+        "nearest": {
+          "missing_m": 460.5498528259841,
+          "extra_m": 1455.585424643271,
+          "ordered_error": 0.3247339378321299,
+          "predicted_edges": 181,
+          "unmatched": 0,
+          "segments": 6
+        },
+        "hmm": {
+          "missing_m": 26.494245834525827,
+          "extra_m": 1.8189894035458565e-12,
+          "ordered_error": 0.004490069610900274,
+          "predicted_edges": 165,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 26.494245834525827,
+          "extra_m": 1.8189894035458565e-12,
+          "ordered_error": 0.004490069610900274,
+          "predicted_edges": 165,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 19,
+      "raw": 2354,
+      "fixes": 237,
+      "directed_edges": 108507,
+      "reference_m": 42664.173334394436,
+      "methods": {
+        "nearest": {
+          "missing_m": 10082.340100903617,
+          "extra_m": 17187.617102397096,
+          "ordered_error": 0.6391769738408732,
+          "predicted_edges": 660,
+          "unmatched": 0,
+          "segments": 59
+        },
+        "hmm": {
+          "missing_m": 7.275957614183426e-12,
+          "extra_m": 1585.3194784262378,
+          "ordered_error": 0.037158096700966974,
+          "predicted_edges": 585,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 7.275957614183426e-12,
+          "extra_m": 2672.5579261625317,
+          "ordered_error": 0.0626417370193837,
+          "predicted_edges": 587,
+          "unmatched": 0,
+          "segments": 3
+        }
+      }
+    },
+    {
+      "record": 20,
+      "raw": 2353,
+      "fixes": 237,
+      "directed_edges": 5958,
+      "reference_m": 40037.62523246049,
+      "methods": {
+        "nearest": {
+          "missing_m": 4611.7021762956865,
+          "extra_m": 61914.46771154569,
+          "ordered_error": 1.6615913032200849,
+          "predicted_edges": 211,
+          "unmatched": 1,
+          "segments": 82
+        },
+        "hmm": {
+          "missing_m": 112.98638511667377,
+          "extra_m": 321.24354463602504,
+          "ordered_error": 0.010845546588528609,
+          "predicted_edges": 140,
+          "unmatched": 1,
+          "segments": 2
+        },
+        "anchor_off": {
+          "missing_m": 112.98638511667377,
+          "extra_m": 321.24354463602504,
+          "ordered_error": 0.010845546588528609,
+          "predicted_edges": 140,
+          "unmatched": 1,
+          "segments": 2
+        }
+      }
+    },
+    {
+      "record": 21,
+      "raw": 15783,
+      "fixes": 1580,
+      "directed_edges": 1510,
+      "reference_m": 48597.1606240323,
+      "methods": {
+        "nearest": {
+          "missing_m": 14069.428739100003,
+          "extra_m": 121140.11752885769,
+          "ordered_error": 2.7822519779292163,
+          "predicted_edges": 692,
+          "unmatched": 0,
+          "segments": 783
+        },
+        "hmm": {
+          "missing_m": 148.58427227544598,
+          "extra_m": 3079.4333775141713,
+          "ordered_error": 0.06642399696482053,
+          "predicted_edges": 292,
+          "unmatched": 0,
+          "segments": 8
+        },
+        "anchor_off": {
+          "missing_m": 148.58427227544598,
+          "extra_m": 7365.717380682858,
+          "ordered_error": 0.15462429402186773,
+          "predicted_edges": 299,
+          "unmatched": 0,
+          "segments": 31
+        }
+      }
+    },
+    {
+      "record": 22,
+      "raw": 474,
+      "fixes": 49,
+      "directed_edges": 18982,
+      "reference_m": 14991.449374426551,
+      "methods": {
+        "nearest": {
+          "missing_m": 188.45590616389745,
+          "extra_m": 1892.292412633693,
+          "ordered_error": 0.13879567390909345,
+          "predicted_edges": 414,
+          "unmatched": 0,
+          "segments": 3
+        },
+        "hmm": {
+          "missing_m": 205.49524683706295,
+          "extra_m": 124.42142950404741,
+          "ordered_error": 0.022006989991501757,
+          "predicted_edges": 372,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 205.49524683706295,
+          "extra_m": 124.42142950404741,
+          "ordered_error": 0.022006989991501757,
+          "predicted_edges": 372,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 23,
+      "raw": 458,
+      "fixes": 47,
+      "directed_edges": 10596,
+      "reference_m": 9455.189713423786,
+      "methods": {
+        "nearest": {
+          "missing_m": 2118.043989264029,
+          "extra_m": 6533.6280708588465,
+          "ordered_error": 0.9150183467857725,
+          "predicted_edges": 100,
+          "unmatched": 0,
+          "segments": 19
+        },
+        "hmm": {
+          "missing_m": 0.0,
+          "extra_m": 20.756212378808414,
+          "ordered_error": 0.0021952190286928103,
+          "predicted_edges": 61,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 0.0,
+          "extra_m": 20.756212378808414,
+          "ordered_error": 0.0021952190286928103,
+          "predicted_edges": 61,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 24,
+      "raw": 801,
+      "fixes": 81,
+      "directed_edges": 51607,
+      "reference_m": 26269.04476064732,
+      "methods": {
+        "nearest": {
+          "missing_m": 1322.2770137012194,
+          "extra_m": 651.3279964032481,
+          "ordered_error": 0.07513044452461598,
+          "predicted_edges": 244,
+          "unmatched": 0,
+          "segments": 6
+        },
+        "hmm": {
+          "missing_m": 84.1325488159273,
+          "extra_m": 2.1827872842550278e-11,
+          "ordered_error": 0.003202725854043424,
+          "predicted_edges": 248,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 84.1325488159273,
+          "extra_m": 2.1827872842550278e-11,
+          "ordered_error": 0.003202725854043424,
+          "predicted_edges": 248,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 25,
+      "raw": 1179,
+      "fixes": 119,
+      "directed_edges": 85635,
+      "reference_m": 22645.113040218577,
+      "methods": {
+        "nearest": {
+          "missing_m": 3894.6225361809447,
+          "extra_m": 3910.8680927000896,
+          "ordered_error": 0.34468764253983575,
+          "predicted_edges": 303,
+          "unmatched": 0,
+          "segments": 17
+        },
+        "hmm": {
+          "missing_m": 574.4279687881608,
+          "extra_m": 573.4604918750883,
+          "ordered_error": 0.05069033917492732,
+          "predicted_edges": 293,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 574.4279687881608,
+          "extra_m": 573.4604918750883,
+          "ordered_error": 0.05069033917492732,
+          "predicted_edges": 293,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 26,
+      "raw": 361,
+      "fixes": 37,
+      "directed_edges": 5043,
+      "reference_m": 7905.630448765015,
+      "methods": {
+        "nearest": {
+          "missing_m": 40.25973043022714,
+          "extra_m": 728.7762067854956,
+          "ordered_error": 0.0972769903930759,
+          "predicted_edges": 225,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "hmm": {
+          "missing_m": 131.73914617906848,
+          "extra_m": 9.094947017729282e-13,
+          "ordered_error": 0.01666396463037924,
+          "predicted_edges": 194,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 131.73914617906848,
+          "extra_m": 9.094947017729282e-13,
+          "ordered_error": 0.01666396463037924,
+          "predicted_edges": 194,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 27,
+      "raw": 694,
+      "fixes": 71,
+      "directed_edges": 5588,
+      "reference_m": 8142.4799628683195,
+      "methods": {
+        "nearest": {
+          "missing_m": 82.45443785872703,
+          "extra_m": 4091.3011519389584,
+          "ordered_error": 0.5125902192981772,
+          "predicted_edges": 180,
+          "unmatched": 0,
+          "segments": 5
+        },
+        "hmm": {
+          "missing_m": 1.8189894035458565e-12,
+          "extra_m": 80.31829339879187,
+          "ordered_error": 0.009864106975401174,
+          "predicted_edges": 140,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 1.8189894035458565e-12,
+          "extra_m": 80.31829339879187,
+          "ordered_error": 0.009864106975401174,
+          "predicted_edges": 140,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 28,
+      "raw": 3565,
+      "fixes": 358,
+      "directed_edges": 127216,
+      "reference_m": 86895.00976805673,
+      "methods": {
+        "nearest": {
+          "missing_m": 20420.793067446633,
+          "extra_m": 36238.73807366258,
+          "ordered_error": 0.6520458573207698,
+          "predicted_edges": 647,
+          "unmatched": 0,
+          "segments": 103
+        },
+        "hmm": {
+          "missing_m": 966.6667940526968,
+          "extra_m": 292.3100100296724,
+          "ordered_error": 0.014488482220588676,
+          "predicted_edges": 590,
+          "unmatched": 0,
+          "segments": 4
+        },
+        "anchor_off": {
+          "missing_m": 966.6667940526968,
+          "extra_m": 292.3100100296724,
+          "ordered_error": 0.014488482220588676,
+          "predicted_edges": 590,
+          "unmatched": 0,
+          "segments": 4
+        }
+      }
+    },
+    {
+      "record": 29,
+      "raw": 733,
+      "fixes": 75,
+      "directed_edges": 20868,
+      "reference_m": 11363.038617625367,
+      "methods": {
+        "nearest": {
+          "missing_m": 515.9257401916984,
+          "extra_m": 1844.7951514882152,
+          "ordered_error": 0.20775436669010053,
+          "predicted_edges": 232,
+          "unmatched": 0,
+          "segments": 4
+        },
+        "hmm": {
+          "missing_m": 82.42970360080108,
+          "extra_m": 69.875445987067,
+          "ordered_error": 0.013403558212996429,
+          "predicted_edges": 202,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 82.42970360080108,
+          "extra_m": 69.875445987067,
+          "ordered_error": 0.013403558212996429,
+          "predicted_edges": 202,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 30,
+      "raw": 654,
+      "fixes": 67,
+      "directed_edges": 24218,
+      "reference_m": 10140.052978806583,
+      "methods": {
+        "nearest": {
+          "missing_m": 853.0508205423794,
+          "extra_m": 978.1987447740776,
+          "ordered_error": 0.18059566051024548,
+          "predicted_edges": 338,
+          "unmatched": 0,
+          "segments": 6
+        },
+        "hmm": {
+          "missing_m": 31.65462787522847,
+          "extra_m": 78.88704588952896,
+          "ordered_error": 0.01090148877878619,
+          "predicted_edges": 339,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 31.65462787522847,
+          "extra_m": 118.28824601187625,
+          "ordered_error": 0.01478718841020809,
+          "predicted_edges": 341,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 31,
+      "raw": 4245,
+      "fixes": 426,
+      "directed_edges": 125827,
+      "reference_m": 61076.07091384793,
+      "methods": {
+        "nearest": {
+          "missing_m": 11379.50425800334,
+          "extra_m": 30481.0631108414,
+          "ordered_error": 0.6853840913881314,
+          "predicted_edges": 545,
+          "unmatched": 0,
+          "segments": 82
+        },
+        "hmm": {
+          "missing_m": 90.10409737205919,
+          "extra_m": 83.76683487957052,
+          "ordered_error": 0.002846793018118124,
+          "predicted_edges": 431,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 90.10409737205919,
+          "extra_m": 83.76683487957052,
+          "ordered_error": 0.002846793018118124,
+          "predicted_edges": 431,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 32,
+      "raw": 2464,
+      "fixes": 248,
+      "directed_edges": 259436,
+      "reference_m": 93982.87735209588,
+      "methods": {
+        "nearest": {
+          "missing_m": 21414.153195125895,
+          "extra_m": 9002.339233684354,
+          "ordered_error": 0.32363865935768715,
+          "predicted_edges": 691,
+          "unmatched": 0,
+          "segments": 70
+        },
+        "hmm": {
+          "missing_m": 9707.495441140578,
+          "extra_m": 2540.331706230194,
+          "ordered_error": 0.13031977198873915,
+          "predicted_edges": 794,
+          "unmatched": 0,
+          "segments": 26
+        },
+        "anchor_off": {
+          "missing_m": 9707.495441140578,
+          "extra_m": 2540.331706230194,
+          "ordered_error": 0.13031977198873915,
+          "predicted_edges": 794,
+          "unmatched": 0,
+          "segments": 26
+        }
+      }
+    },
+    {
+      "record": 33,
+      "raw": 5844,
+      "fixes": 586,
+      "directed_edges": 6360,
+      "reference_m": 6378.355866219207,
+      "methods": {
+        "nearest": {
+          "missing_m": 311.8827161256104,
+          "extra_m": 6227.986798166855,
+          "ordered_error": 1.0253221443677454,
+          "predicted_edges": 263,
+          "unmatched": 0,
+          "segments": 85
+        },
+        "hmm": {
+          "missing_m": 87.9147539767855,
+          "extra_m": 775.6384926660376,
+          "ordered_error": 0.13538806312396887,
+          "predicted_edges": 203,
+          "unmatched": 0,
+          "segments": 3
+        },
+        "anchor_off": {
+          "missing_m": 200.4768118029342,
+          "extra_m": 1388.7469083981769,
+          "ordered_error": 0.2491588355265491,
+          "predicted_edges": 215,
+          "unmatched": 0,
+          "segments": 3
+        }
+      }
+    },
+    {
+      "record": 34,
+      "raw": 3614,
+      "fixes": 363,
+      "directed_edges": 40969,
+      "reference_m": 39155.29690255521,
+      "methods": {
+        "nearest": {
+          "missing_m": 1322.211986540431,
+          "extra_m": 20147.275166655214,
+          "ordered_error": 0.5483162905551761,
+          "predicted_edges": 661,
+          "unmatched": 0,
+          "segments": 26
+        },
+        "hmm": {
+          "missing_m": 352.5736362935131,
+          "extra_m": 267.3928145101527,
+          "ordered_error": 0.015833527002657152,
+          "predicted_edges": 441,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 352.5736362935131,
+          "extra_m": 293.66677491351584,
+          "ordered_error": 0.016504546315031426,
+          "predicted_edges": 442,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 35,
+      "raw": 1643,
+      "fixes": 166,
+      "directed_edges": 35210,
+      "reference_m": 12842.931013210095,
+      "methods": {
+        "nearest": {
+          "missing_m": 291.729182290208,
+          "extra_m": 2406.1112679915386,
+          "ordered_error": 0.21006423280688638,
+          "predicted_edges": 441,
+          "unmatched": 0,
+          "segments": 17
+        },
+        "hmm": {
+          "missing_m": 195.42597477868367,
+          "extra_m": 205.9538090777769,
+          "ordered_error": 0.03125297359641704,
+          "predicted_edges": 401,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 195.42597477868367,
+          "extra_m": 227.4248101588255,
+          "ordered_error": 0.03292478831370889,
+          "predicted_edges": 402,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 36,
+      "raw": 1368,
+      "fixes": 138,
+      "directed_edges": 9619,
+      "reference_m": 8804.688897356891,
+      "methods": {
+        "nearest": {
+          "missing_m": 317.3050530498822,
+          "extra_m": 7474.909935937019,
+          "ordered_error": 0.8850074181866974,
+          "predicted_edges": 234,
+          "unmatched": 0,
+          "segments": 30
+        },
+        "hmm": {
+          "missing_m": 17.920723695997367,
+          "extra_m": 0.0,
+          "ordered_error": 0.0020353613744804825,
+          "predicted_edges": 154,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 17.920723695997367,
+          "extra_m": 21.485740983822325,
+          "ordered_error": 0.00447562260736427,
+          "predicted_edges": 156,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 37,
+      "raw": 677,
+      "fixes": 69,
+      "directed_edges": 21742,
+      "reference_m": 6939.438617485796,
+      "methods": {
+        "nearest": {
+          "missing_m": 0.0,
+          "extra_m": 1670.3611723581462,
+          "ordered_error": 0.24070551876476268,
+          "predicted_edges": 196,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "hmm": {
+          "missing_m": 22.373869501090667,
+          "extra_m": 0.0,
+          "ordered_error": 0.00322416130963586,
+          "predicted_edges": 162,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 22.373869501090667,
+          "extra_m": 0.0,
+          "ordered_error": 0.00322416130963586,
+          "predicted_edges": 162,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 38,
+      "raw": 1287,
+      "fixes": 130,
+      "directed_edges": 42024,
+      "reference_m": 13593.751669768346,
+      "methods": {
+        "nearest": {
+          "missing_m": 170.4873139851752,
+          "extra_m": 3837.0016096999298,
+          "ordered_error": 0.29480374667999193,
+          "predicted_edges": 291,
+          "unmatched": 0,
+          "segments": 6
+        },
+        "hmm": {
+          "missing_m": 0.0,
+          "extra_m": 43.182661342829306,
+          "ordered_error": 0.00317665515685893,
+          "predicted_edges": 223,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 0.0,
+          "extra_m": 43.182661342829306,
+          "ordered_error": 0.00317665515685893,
+          "predicted_edges": 223,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 39,
+      "raw": 363,
+      "fixes": 38,
+      "directed_edges": 2388,
+      "reference_m": 9475.088645650645,
+      "methods": {
+        "nearest": {
+          "missing_m": 125.46710759977032,
+          "extra_m": 2915.4222128486235,
+          "ordered_error": 0.32093518426809176,
+          "predicted_edges": 198,
+          "unmatched": 0,
+          "segments": 2
+        },
+        "hmm": {
+          "missing_m": 125.46710759977032,
+          "extra_m": 0.0,
+          "ordered_error": 0.013241787205586044,
+          "predicted_edges": 160,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 125.46710759977032,
+          "extra_m": 0.0,
+          "ordered_error": 0.013241787205586044,
+          "predicted_edges": 160,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 40,
+      "raw": 2995,
+      "fixes": 301,
+      "directed_edges": 27026,
+      "reference_m": 46267.08376199921,
+      "methods": {
+        "nearest": {
+          "missing_m": 9398.645382496376,
+          "extra_m": 28210.260140684033,
+          "ordered_error": 0.8128652697594468,
+          "predicted_edges": 397,
+          "unmatched": 0,
+          "segments": 90
+        },
+        "hmm": {
+          "missing_m": 0.0,
+          "extra_m": 295.28608690771944,
+          "ordered_error": 0.006382206590471309,
+          "predicted_edges": 313,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 0.0,
+          "extra_m": 295.28608690771944,
+          "ordered_error": 0.006382206590471309,
+          "predicted_edges": 313,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 41,
+      "raw": 1019,
+      "fixes": 103,
+      "directed_edges": 14316,
+      "reference_m": 12576.229156000794,
+      "methods": {
+        "nearest": {
+          "missing_m": 45.84352652868256,
+          "extra_m": 4758.309027991418,
+          "ordered_error": 0.38200262534400314,
+          "predicted_edges": 403,
+          "unmatched": 0,
+          "segments": 3
+        },
+        "hmm": {
+          "missing_m": 165.2840834744111,
+          "extra_m": 237.5230165382327,
+          "ordered_error": 0.032029243027942356,
+          "predicted_edges": 338,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 165.2840834744111,
+          "extra_m": 237.5230165382327,
+          "ordered_error": 0.032029243027942356,
+          "predicted_edges": 338,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 42,
+      "raw": 7739,
+      "fixes": 775,
+      "directed_edges": 101128,
+      "reference_m": 80600.55760708418,
+      "methods": {
+        "nearest": {
+          "missing_m": 3161.647557170334,
+          "extra_m": 81701.97083508909,
+          "ordered_error": 1.0528912071050058,
+          "predicted_edges": 2223,
+          "unmatched": 0,
+          "segments": 80
+        },
+        "hmm": {
+          "missing_m": 169.56673929374665,
+          "extra_m": 67.44662653387059,
+          "ordered_error": 0.0029405921356403316,
+          "predicted_edges": 1440,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 169.56673929374665,
+          "extra_m": 67.44662653387059,
+          "ordered_error": 0.0029405921356403316,
+          "predicted_edges": 1440,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 43,
+      "raw": 2322,
+      "fixes": 234,
+      "directed_edges": 215616,
+      "reference_m": 59232.2521506489,
+      "methods": {
+        "nearest": {
+          "missing_m": 23537.10460021443,
+          "extra_m": 18036.198765012137,
+          "ordered_error": 0.7018693677135679,
+          "predicted_edges": 438,
+          "unmatched": 3,
+          "segments": 85
+        },
+        "hmm": {
+          "missing_m": 7507.149047248233,
+          "extra_m": 6644.462435922484,
+          "ordered_error": 0.23891732914659541,
+          "predicted_edges": 490,
+          "unmatched": 3,
+          "segments": 9
+        },
+        "anchor_off": {
+          "missing_m": 7507.149047248233,
+          "extra_m": 6644.462435922484,
+          "ordered_error": 0.23891732914659541,
+          "predicted_edges": 490,
+          "unmatched": 3,
+          "segments": 9
+        }
+      }
+    },
+    {
+      "record": 44,
+      "raw": 546,
+      "fixes": 56,
+      "directed_edges": 9209,
+      "reference_m": 6949.675355064578,
+      "methods": {
+        "nearest": {
+          "missing_m": 180.34838377821598,
+          "extra_m": 4295.9397366025005,
+          "ordered_error": 0.64410032004137,
+          "predicted_edges": 193,
+          "unmatched": 0,
+          "segments": 4
+        },
+        "hmm": {
+          "missing_m": 11.341898183624835,
+          "extra_m": 0.0,
+          "ordered_error": 0.0016320040295636864,
+          "predicted_edges": 129,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 11.341898183624835,
+          "extra_m": 0.0,
+          "ordered_error": 0.0016320040295636864,
+          "predicted_edges": 129,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 45,
+      "raw": 640,
+      "fixes": 65,
+      "directed_edges": 4335,
+      "reference_m": 10246.853043832794,
+      "methods": {
+        "nearest": {
+          "missing_m": 989.0159133219895,
+          "extra_m": 8779.587997606312,
+          "ordered_error": 0.9533272185266349,
+          "predicted_edges": 92,
+          "unmatched": 0,
+          "segments": 15
+        },
+        "hmm": {
+          "missing_m": 91.9958146004974,
+          "extra_m": 67.23820269112002,
+          "ordered_error": 0.01553979710750849,
+          "predicted_edges": 59,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 91.9958146004974,
+          "extra_m": 67.23820269112002,
+          "ordered_error": 0.01553979710750849,
+          "predicted_edges": 59,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 46,
+      "raw": 1401,
+      "fixes": 141,
+      "directed_edges": 649,
+      "reference_m": 5944.63867906377,
+      "methods": {
+        "nearest": {
+          "missing_m": 229.76554052892243,
+          "extra_m": 12840.570273037225,
+          "ordered_error": 2.1986762390787753,
+          "predicted_edges": 131,
+          "unmatched": 0,
+          "segments": 37
+        },
+        "hmm": {
+          "missing_m": 14.870332023828269,
+          "extra_m": 57.327192515036586,
+          "ordered_error": 0.012144981122761082,
+          "predicted_edges": 68,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 14.870332023828269,
+          "extra_m": 57.327192515036586,
+          "ordered_error": 0.012144981122761082,
+          "predicted_edges": 68,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 47,
+      "raw": 1272,
+      "fixes": 129,
+      "directed_edges": 39745,
+      "reference_m": 11127.930000541932,
+      "methods": {
+        "nearest": {
+          "missing_m": 259.62668197421044,
+          "extra_m": 9160.75378334139,
+          "ordered_error": 0.8465528148412891,
+          "predicted_edges": 289,
+          "unmatched": 0,
+          "segments": 16
+        },
+        "hmm": {
+          "missing_m": 111.92076077380989,
+          "extra_m": 62.844914106139186,
+          "ordered_error": 0.01570513787123373,
+          "predicted_edges": 188,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 111.92076077380989,
+          "extra_m": 62.844914106139186,
+          "ordered_error": 0.01570513787123373,
+          "predicted_edges": 188,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 48,
+      "raw": 1240,
+      "fixes": 125,
+      "directed_edges": 2592,
+      "reference_m": 7119.174681924913,
+      "methods": {
+        "nearest": {
+          "missing_m": 388.768727266156,
+          "extra_m": 8311.200275738538,
+          "ordered_error": 1.2220474130369787,
+          "predicted_edges": 235,
+          "unmatched": 0,
+          "segments": 22
+        },
+        "hmm": {
+          "missing_m": 0.0,
+          "extra_m": 23.687962890307062,
+          "ordered_error": 0.0033273467710307975,
+          "predicted_edges": 150,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 0.0,
+          "extra_m": 23.687962890307062,
+          "ordered_error": 0.0033273467710307975,
+          "predicted_edges": 150,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 49,
+      "raw": 2642,
+      "fixes": 266,
+      "directed_edges": 47542,
+      "reference_m": 57048.450301171266,
+      "methods": {
+        "nearest": {
+          "missing_m": 11141.225660636555,
+          "extra_m": 28035.488463481423,
+          "ordered_error": 0.6867270524842571,
+          "predicted_edges": 504,
+          "unmatched": 0,
+          "segments": 74
+        },
+        "hmm": {
+          "missing_m": 69.16884392107022,
+          "extra_m": 2.1827872842550278e-11,
+          "ordered_error": 0.0012124578942273553,
+          "predicted_edges": 409,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 69.16884392107022,
+          "extra_m": 2.1827872842550278e-11,
+          "ordered_error": 0.0012124578942273553,
+          "predicted_edges": 409,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 50,
+      "raw": 518,
+      "fixes": 53,
+      "directed_edges": 4576,
+      "reference_m": 5690.438051170045,
+      "methods": {
+        "nearest": {
+          "missing_m": 0.0,
+          "extra_m": 3592.4796826077363,
+          "ordered_error": 0.6313186525014652,
+          "predicted_edges": 136,
+          "unmatched": 0,
+          "segments": 2
+        },
+        "hmm": {
+          "missing_m": 0.0,
+          "extra_m": 0.0,
+          "ordered_error": 0.0,
+          "predicted_edges": 94,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 0.0,
+          "extra_m": 0.0,
+          "ordered_error": 0.0,
+          "predicted_edges": 94,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 51,
+      "raw": 984,
+      "fixes": 100,
+      "directed_edges": 8494,
+      "reference_m": 9259.082009844466,
+      "methods": {
+        "nearest": {
+          "missing_m": 30.919216510243132,
+          "extra_m": 3349.1361085678855,
+          "ordered_error": 0.365052963294242,
+          "predicted_edges": 368,
+          "unmatched": 0,
+          "segments": 9
+        },
+        "hmm": {
+          "missing_m": 0.0,
+          "extra_m": 44.27108512073937,
+          "ordered_error": 0.004781368722479113,
+          "predicted_edges": 302,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 0.0,
+          "extra_m": 107.3383417918285,
+          "ordered_error": 0.011592762833043701,
+          "predicted_edges": 303,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 52,
+      "raw": 262,
+      "fixes": 28,
+      "directed_edges": 3577,
+      "reference_m": 5279.523195457859,
+      "methods": {
+        "nearest": {
+          "missing_m": 16.537024211033895,
+          "extra_m": 702.3633818503222,
+          "ordered_error": 0.13616767640681052,
+          "predicted_edges": 97,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "hmm": {
+          "missing_m": 16.537024211033895,
+          "extra_m": 0.0,
+          "ordered_error": 0.0031322950196073047,
+          "predicted_edges": 93,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 16.537024211033895,
+          "extra_m": 0.0,
+          "ordered_error": 0.0031322950196073047,
+          "predicted_edges": 93,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 53,
+      "raw": 1304,
+      "fixes": 132,
+      "directed_edges": 148704,
+      "reference_m": 28446.433714417566,
+      "methods": {
+        "nearest": {
+          "missing_m": 1871.3926878321545,
+          "extra_m": 4549.625706422605,
+          "ordered_error": 0.22572314191358128,
+          "predicted_edges": 786,
+          "unmatched": 0,
+          "segments": 9
+        },
+        "hmm": {
+          "missing_m": 2.546585164964199e-11,
+          "extra_m": 117.39122599283655,
+          "ordered_error": 0.004126746683657726,
+          "predicted_edges": 756,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 2.546585164964199e-11,
+          "extra_m": 117.39122599283655,
+          "ordered_error": 0.004126746683657726,
+          "predicted_edges": 756,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 54,
+      "raw": 19313,
+      "fixes": 1933,
+      "directed_edges": 116914,
+      "reference_m": 31354.433795743378,
+      "methods": {
+        "nearest": {
+          "missing_m": 1688.5392961845937,
+          "extra_m": 6620.270231673025,
+          "ordered_error": 0.2649963186063212,
+          "predicted_edges": 569,
+          "unmatched": 1297,
+          "segments": 82
+        },
+        "hmm": {
+          "missing_m": 0.0,
+          "extra_m": 1873.3038709236062,
+          "ordered_error": 0.059746059620375686,
+          "predicted_edges": 483,
+          "unmatched": 1297,
+          "segments": 54
+        },
+        "anchor_off": {
+          "missing_m": 0.0,
+          "extra_m": 1668.8111591298439,
+          "ordered_error": 0.0532240884973786,
+          "predicted_edges": 490,
+          "unmatched": 1297,
+          "segments": 54
+        }
+      }
+    },
+    {
+      "record": 55,
+      "raw": 2472,
+      "fixes": 249,
+      "directed_edges": 198947,
+      "reference_m": 81850.54463504723,
+      "methods": {
+        "nearest": {
+          "missing_m": 1365.291393950174,
+          "extra_m": 453.1823070215323,
+          "ordered_error": 0.02221700184256394,
+          "predicted_edges": 463,
+          "unmatched": 0,
+          "segments": 6
+        },
+        "hmm": {
+          "missing_m": 33.91936329274904,
+          "extra_m": 0.0,
+          "ordered_error": 0.0004144060793240617,
+          "predicted_edges": 470,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 33.91936329274904,
+          "extra_m": 0.0,
+          "ordered_error": 0.0004144060793240617,
+          "predicted_edges": 470,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 56,
+      "raw": 3958,
+      "fixes": 397,
+      "directed_edges": 27631,
+      "reference_m": 64740.558197628074,
+      "methods": {
+        "nearest": {
+          "missing_m": 4506.798872673331,
+          "extra_m": 12921.429701302048,
+          "ordered_error": 0.26920108598343695,
+          "predicted_edges": 1338,
+          "unmatched": 0,
+          "segments": 34
+        },
+        "hmm": {
+          "missing_m": 26.16797712683183,
+          "extra_m": 841.0099800168537,
+          "ordered_error": 0.01339466296377186,
+          "predicted_edges": 1323,
+          "unmatched": 0,
+          "segments": 2
+        },
+        "anchor_off": {
+          "missing_m": 26.16797712683183,
+          "extra_m": 841.0099800168537,
+          "ordered_error": 0.01339466296377186,
+          "predicted_edges": 1323,
+          "unmatched": 0,
+          "segments": 2
+        }
+      }
+    },
+    {
+      "record": 57,
+      "raw": 1645,
+      "fixes": 166,
+      "directed_edges": 18775,
+      "reference_m": 19660.330905344083,
+      "methods": {
+        "nearest": {
+          "missing_m": 8536.422945705199,
+          "extra_m": 10198.470221681171,
+          "ordered_error": 0.9529286794605192,
+          "predicted_edges": 263,
+          "unmatched": 0,
+          "segments": 65
+        },
+        "hmm": {
+          "missing_m": 22.906186528089165,
+          "extra_m": 117.0007589319539,
+          "ordered_error": 0.00711620501880838,
+          "predicted_edges": 302,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 22.906186528089165,
+          "extra_m": 209.2969623026438,
+          "ordered_error": 0.011810744689328467,
+          "predicted_edges": 304,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 58,
+      "raw": 599,
+      "fixes": 61,
+      "directed_edges": 39383,
+      "reference_m": 7312.757259488501,
+      "methods": {
+        "nearest": {
+          "missing_m": 1295.1644419779577,
+          "extra_m": 2466.6198114859144,
+          "ordered_error": 0.5144139371757287,
+          "predicted_edges": 494,
+          "unmatched": 0,
+          "segments": 13
+        },
+        "hmm": {
+          "missing_m": 179.52841980647008,
+          "extra_m": 178.66742915923896,
+          "ordered_error": 0.048982324485191985,
+          "predicted_edges": 344,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 179.52841980647008,
+          "extra_m": 178.66742915923896,
+          "ordered_error": 0.048982324485191985,
+          "predicted_edges": 344,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 59,
+      "raw": 1031,
+      "fixes": 104,
+      "directed_edges": 24024,
+      "reference_m": 12769.840327842121,
+      "methods": {
+        "nearest": {
+          "missing_m": 303.8070060680766,
+          "extra_m": 6320.482001816938,
+          "ordered_error": 0.5187448580263025,
+          "predicted_edges": 523,
+          "unmatched": 0,
+          "segments": 5
+        },
+        "hmm": {
+          "missing_m": 0.0,
+          "extra_m": 0.0,
+          "ordered_error": 0.0,
+          "predicted_edges": 455,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 0.0,
+          "extra_m": 0.0,
+          "ordered_error": 0.0,
+          "predicted_edges": 455,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 60,
+      "raw": 854,
+      "fixes": 87,
+      "directed_edges": 30077,
+      "reference_m": 12054.79856607844,
+      "methods": {
+        "nearest": {
+          "missing_m": 25.13399401818424,
+          "extra_m": 3014.285891260457,
+          "ordered_error": 0.25213361041398125,
+          "predicted_edges": 616,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "hmm": {
+          "missing_m": 5.4569682106375694e-12,
+          "extra_m": 5.4569682106375694e-12,
+          "ordered_error": 9.053603311121575e-16,
+          "predicted_edges": 520,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 5.4569682106375694e-12,
+          "extra_m": 5.4569682106375694e-12,
+          "ordered_error": 9.053603311121575e-16,
+          "predicted_edges": 520,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 61,
+      "raw": 1430,
+      "fixes": 144,
+      "directed_edges": 10339,
+      "reference_m": 6935.249702898166,
+      "methods": {
+        "nearest": {
+          "missing_m": 299.4668690378003,
+          "extra_m": 5300.300662251909,
+          "ordered_error": 0.8074356037893814,
+          "predicted_edges": 416,
+          "unmatched": 0,
+          "segments": 16
+        },
+        "hmm": {
+          "missing_m": 65.36378895774214,
+          "extra_m": 308.668419924943,
+          "ordered_error": 0.053932046415917964,
+          "predicted_edges": 303,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 65.36378895774214,
+          "extra_m": 308.668419924943,
+          "ordered_error": 0.053932046415917964,
+          "predicted_edges": 303,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 62,
+      "raw": 3378,
+      "fixes": 339,
+      "directed_edges": 62836,
+      "reference_m": 36034.43431394872,
+      "methods": {
+        "nearest": {
+          "missing_m": 8544.544779900141,
+          "extra_m": 19533.373791891776,
+          "ordered_error": 0.7791968739446291,
+          "predicted_edges": 634,
+          "unmatched": 0,
+          "segments": 96
+        },
+        "hmm": {
+          "missing_m": 1.4551915228366852e-11,
+          "extra_m": 12.980792399859638,
+          "ordered_error": 0.00036023300065652486,
+          "predicted_edges": 499,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 1.4551915228366852e-11,
+          "extra_m": 12.980792399859638,
+          "ordered_error": 0.00036023300065652486,
+          "predicted_edges": 499,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 63,
+      "raw": 2781,
+      "fixes": 279,
+      "directed_edges": 5553,
+      "reference_m": 24979.611371649346,
+      "methods": {
+        "nearest": {
+          "missing_m": 1394.2820478234207,
+          "extra_m": 18739.319242187146,
+          "ordered_error": 0.8060013821056173,
+          "predicted_edges": 780,
+          "unmatched": 0,
+          "segments": 32
+        },
+        "hmm": {
+          "missing_m": 0.0,
+          "extra_m": 117.76496942114682,
+          "ordered_error": 0.004714443618398499,
+          "predicted_edges": 574,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 0.0,
+          "extra_m": 294.99883240415875,
+          "ordered_error": 0.011809584545377203,
+          "predicted_edges": 578,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 64,
+      "raw": 2093,
+      "fixes": 211,
+      "directed_edges": 56984,
+      "reference_m": 38369.18557062304,
+      "methods": {
+        "nearest": {
+          "missing_m": 2555.25143998157,
+          "extra_m": 12274.543510340089,
+          "ordered_error": 0.38650272946309117,
+          "predicted_edges": 776,
+          "unmatched": 0,
+          "segments": 28
+        },
+        "hmm": {
+          "missing_m": 1.4551915228366852e-11,
+          "extra_m": 1.4551915228366852e-11,
+          "ordered_error": 7.585209335018239e-16,
+          "predicted_edges": 692,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 1.4551915228366852e-11,
+          "extra_m": 1.4551915228366852e-11,
+          "ordered_error": 7.585209335018239e-16,
+          "predicted_edges": 692,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 65,
+      "raw": 768,
+      "fixes": 78,
+      "directed_edges": 13184,
+      "reference_m": 7830.940869673593,
+      "methods": {
+        "nearest": {
+          "missing_m": 66.43715473154407,
+          "extra_m": 2079.490392549965,
+          "ordered_error": 0.2740318925905713,
+          "predicted_edges": 167,
+          "unmatched": 0,
+          "segments": 9
+        },
+        "hmm": {
+          "missing_m": 0.0,
+          "extra_m": 0.0,
+          "ordered_error": 0.0,
+          "predicted_edges": 145,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 0.0,
+          "extra_m": 0.0,
+          "ordered_error": 0.0,
+          "predicted_edges": 145,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 66,
+      "raw": 4325,
+      "fixes": 434,
+      "directed_edges": 20071,
+      "reference_m": 72653.20578364366,
+      "methods": {
+        "nearest": {
+          "missing_m": 6874.013093362009,
+          "extra_m": 35879.266698447434,
+          "ordered_error": 0.5884568936865061,
+          "predicted_edges": 499,
+          "unmatched": 0,
+          "segments": 65
+        },
+        "hmm": {
+          "missing_m": 0.0,
+          "extra_m": 4356.918363670557,
+          "ordered_error": 0.05996870085327226,
+          "predicted_edges": 381,
+          "unmatched": 0,
+          "segments": 5
+        },
+        "anchor_off": {
+          "missing_m": 0.0,
+          "extra_m": 4356.918363670557,
+          "ordered_error": 0.05996870085327226,
+          "predicted_edges": 381,
+          "unmatched": 0,
+          "segments": 5
+        }
+      }
+    },
+    {
+      "record": 67,
+      "raw": 916,
+      "fixes": 93,
+      "directed_edges": 4485,
+      "reference_m": 6680.490992725737,
+      "methods": {
+        "nearest": {
+          "missing_m": 729.7268223087522,
+          "extra_m": 5352.184587150355,
+          "ordered_error": 0.910398863808302,
+          "predicted_edges": 138,
+          "unmatched": 0,
+          "segments": 21
+        },
+        "hmm": {
+          "missing_m": 284.61996489205376,
+          "extra_m": 9.094947017729282e-13,
+          "ordered_error": 0.042604647652690814,
+          "predicted_edges": 80,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 284.61996489205376,
+          "extra_m": 9.094947017729282e-13,
+          "ordered_error": 0.042604647652690814,
+          "predicted_edges": 80,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 68,
+      "raw": 747,
+      "fixes": 76,
+      "directed_edges": 7058,
+      "reference_m": 8942.368667039893,
+      "methods": {
+        "nearest": {
+          "missing_m": 1.8189894035458565e-12,
+          "extra_m": 3851.5100512310455,
+          "ordered_error": 0.43070356352306105,
+          "predicted_edges": 307,
+          "unmatched": 0,
+          "segments": 3
+        },
+        "hmm": {
+          "missing_m": 1.8189894035458565e-12,
+          "extra_m": 31.378364316335137,
+          "ordered_error": 0.0035089544487236887,
+          "predicted_edges": 241,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 1.8189894035458565e-12,
+          "extra_m": 31.378364316335137,
+          "ordered_error": 0.0035089544487236887,
+          "predicted_edges": 241,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 69,
+      "raw": 2067,
+      "fixes": 208,
+      "directed_edges": 17193,
+      "reference_m": 19324.268952958522,
+      "methods": {
+        "nearest": {
+          "missing_m": 437.7836255286966,
+          "extra_m": 10381.888197380726,
+          "ordered_error": 0.5599007056488388,
+          "predicted_edges": 614,
+          "unmatched": 0,
+          "segments": 13
+        },
+        "hmm": {
+          "missing_m": 161.65229102446028,
+          "extra_m": 154.11933949083686,
+          "ordered_error": 0.016340676652968695,
+          "predicted_edges": 465,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 161.65229102446028,
+          "extra_m": 154.11933949083686,
+          "ordered_error": 0.016340676652968695,
+          "predicted_edges": 465,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 70,
+      "raw": 2076,
+      "fixes": 209,
+      "directed_edges": 3776,
+      "reference_m": 9872.850122917902,
+      "methods": {
+        "nearest": {
+          "missing_m": 927.5394033009579,
+          "extra_m": 12749.140864187317,
+          "ordered_error": 1.385281868681519,
+          "predicted_edges": 294,
+          "unmatched": 0,
+          "segments": 47
+        },
+        "hmm": {
+          "missing_m": 0.0,
+          "extra_m": 112.44214781962546,
+          "ordered_error": 0.011389026108946279,
+          "predicted_edges": 158,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 0.0,
+          "extra_m": 112.44214781962546,
+          "ordered_error": 0.011389026108946279,
+          "predicted_edges": 158,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 71,
+      "raw": 850,
+      "fixes": 86,
+      "directed_edges": 14868,
+      "reference_m": 12196.981328976299,
+      "methods": {
+        "nearest": {
+          "missing_m": 411.69211419755993,
+          "extra_m": 2707.604344144069,
+          "ordered_error": 0.25574331666238875,
+          "predicted_edges": 213,
+          "unmatched": 0,
+          "segments": 3
+        },
+        "hmm": {
+          "missing_m": 189.29097613774138,
+          "extra_m": 181.75471140658192,
+          "ordered_error": 0.030421108103431477,
+          "predicted_edges": 184,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 189.29097613774138,
+          "extra_m": 181.75471140658192,
+          "ordered_error": 0.030421108103431477,
+          "predicted_edges": 184,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 72,
+      "raw": 969,
+      "fixes": 98,
+      "directed_edges": 7063,
+      "reference_m": 6968.332005779147,
+      "methods": {
+        "nearest": {
+          "missing_m": 227.01611863687413,
+          "extra_m": 4121.2635047161075,
+          "ordered_error": 0.624005805083162,
+          "predicted_edges": 182,
+          "unmatched": 0,
+          "segments": 9
+        },
+        "hmm": {
+          "missing_m": 0.0,
+          "extra_m": 124.33217941672774,
+          "ordered_error": 0.017842459187308174,
+          "predicted_edges": 136,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 0.0,
+          "extra_m": 124.33217941672774,
+          "ordered_error": 0.017842459187308174,
+          "predicted_edges": 136,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 73,
+      "raw": 1144,
+      "fixes": 116,
+      "directed_edges": 25631,
+      "reference_m": 13485.95799572258,
+      "methods": {
+        "nearest": {
+          "missing_m": 41.686410792368406,
+          "extra_m": 3683.521840106663,
+          "ordered_error": 0.2762286707463109,
+          "predicted_edges": 297,
+          "unmatched": 0,
+          "segments": 2
+        },
+        "hmm": {
+          "missing_m": 0.0,
+          "extra_m": 0.0,
+          "ordered_error": 0.0,
+          "predicted_edges": 238,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 0.0,
+          "extra_m": 0.0,
+          "ordered_error": 0.0,
+          "predicted_edges": 238,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 74,
+      "raw": 1929,
+      "fixes": 194,
+      "directed_edges": 61050,
+      "reference_m": 29740.69798624892,
+      "methods": {
+        "nearest": {
+          "missing_m": 2381.596709554644,
+          "extra_m": 2740.3190498481817,
+          "ordered_error": 0.17221908382146997,
+          "predicted_edges": 319,
+          "unmatched": 0,
+          "segments": 27
+        },
+        "hmm": {
+          "missing_m": 529.9475878021985,
+          "extra_m": 529.6205338760556,
+          "ordered_error": 0.035626874734687196,
+          "predicted_edges": 303,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 529.9475878021985,
+          "extra_m": 529.6205338760556,
+          "ordered_error": 0.035626874734687196,
+          "predicted_edges": 303,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 75,
+      "raw": 1628,
+      "fixes": 164,
+      "directed_edges": 2124,
+      "reference_m": 6435.204890979298,
+      "methods": {
+        "nearest": {
+          "missing_m": 957.334438311821,
+          "extra_m": 8663.227617581264,
+          "ordered_error": 1.4949892379307048,
+          "predicted_edges": 196,
+          "unmatched": 0,
+          "segments": 48
+        },
+        "hmm": {
+          "missing_m": 323.83293982820487,
+          "extra_m": 97.35564283195072,
+          "ordered_error": 0.06545068724238551,
+          "predicted_edges": 101,
+          "unmatched": 0,
+          "segments": 3
+        },
+        "anchor_off": {
+          "missing_m": 323.83293982820487,
+          "extra_m": 97.35564283195072,
+          "ordered_error": 0.06545068724238551,
+          "predicted_edges": 101,
+          "unmatched": 0,
+          "segments": 3
+        }
+      }
+    },
+    {
+      "record": 76,
+      "raw": 1486,
+      "fixes": 150,
+      "directed_edges": 56027,
+      "reference_m": 13492.874413567386,
+      "methods": {
+        "nearest": {
+          "missing_m": 751.7362226930072,
+          "extra_m": 10516.399738949065,
+          "ordered_error": 0.8351175306509716,
+          "predicted_edges": 553,
+          "unmatched": 0,
+          "segments": 7
+        },
+        "hmm": {
+          "missing_m": 0.0,
+          "extra_m": 176.96217360938863,
+          "ordered_error": 0.013115231653786773,
+          "predicted_edges": 384,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 0.0,
+          "extra_m": 176.96217360938863,
+          "ordered_error": 0.013115231653786773,
+          "predicted_edges": 384,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 77,
+      "raw": 3911,
+      "fixes": 392,
+      "directed_edges": 9620,
+      "reference_m": 15985.521344057002,
+      "methods": {
+        "nearest": {
+          "missing_m": 560.075623997609,
+          "extra_m": 19247.498470950533,
+          "ordered_error": 1.2390946575109405,
+          "predicted_edges": 486,
+          "unmatched": 0,
+          "segments": 86
+        },
+        "hmm": {
+          "missing_m": 108.00112542035822,
+          "extra_m": 233.17403440993985,
+          "ordered_error": 0.021342760895135777,
+          "predicted_edges": 273,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 108.00112542035822,
+          "extra_m": 583.0650888385317,
+          "ordered_error": 0.04323075859617242,
+          "predicted_edges": 283,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 78,
+      "raw": 2909,
+      "fixes": 292,
+      "directed_edges": 151456,
+      "reference_m": 76055.15820287098,
+      "methods": {
+        "nearest": {
+          "missing_m": 186.56889267543738,
+          "extra_m": 21401.746447769896,
+          "ordered_error": 0.28385077160526373,
+          "predicted_edges": 2117,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "hmm": {
+          "missing_m": 0.0,
+          "extra_m": 41.592516700169654,
+          "ordered_error": 0.0005468730548061577,
+          "predicted_edges": 1766,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 0.0,
+          "extra_m": 41.592516700169654,
+          "ordered_error": 0.0005468730548061577,
+          "predicted_edges": 1766,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 79,
+      "raw": 689,
+      "fixes": 70,
+      "directed_edges": 72111,
+      "reference_m": 10066.100795470244,
+      "methods": {
+        "nearest": {
+          "missing_m": 1218.3443261914254,
+          "extra_m": 913.8419639752956,
+          "ordered_error": 0.21181849193544805,
+          "predicted_edges": 188,
+          "unmatched": 0,
+          "segments": 8
+        },
+        "hmm": {
+          "missing_m": 304.33393884894394,
+          "extra_m": 199.67792615474355,
+          "ordered_error": 0.05007021837397986,
+          "predicted_edges": 185,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 304.33393884894394,
+          "extra_m": 199.67792615474355,
+          "ordered_error": 0.05007021837397986,
+          "predicted_edges": 185,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 80,
+      "raw": 2510,
+      "fixes": 252,
+      "directed_edges": 18746,
+      "reference_m": 12360.165146612091,
+      "methods": {
+        "nearest": {
+          "missing_m": 672.7040601947065,
+          "extra_m": 6724.216411636615,
+          "ordered_error": 0.5984483527599799,
+          "predicted_edges": 214,
+          "unmatched": 0,
+          "segments": 53
+        },
+        "hmm": {
+          "missing_m": 1.8189894035458565e-12,
+          "extra_m": 231.73776045947488,
+          "ordered_error": 0.018748759236683482,
+          "predicted_edges": 142,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 1.8189894035458565e-12,
+          "extra_m": 231.73776045947488,
+          "ordered_error": 0.018748759236683482,
+          "predicted_edges": 142,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 81,
+      "raw": 3224,
+      "fixes": 324,
+      "directed_edges": 5048,
+      "reference_m": 26198.421723097683,
+      "methods": {
+        "nearest": {
+          "missing_m": 1003.1624985116141,
+          "extra_m": 15573.549218785662,
+          "ordered_error": 0.6327370363185855,
+          "predicted_edges": 907,
+          "unmatched": 6,
+          "segments": 37
+        },
+        "hmm": {
+          "missing_m": 128.76829939289746,
+          "extra_m": 993.5211058657696,
+          "ordered_error": 0.04283805402938481,
+          "predicted_edges": 786,
+          "unmatched": 6,
+          "segments": 6
+        },
+        "anchor_off": {
+          "missing_m": 128.76829939289746,
+          "extra_m": 993.5211058657696,
+          "ordered_error": 0.04283805402938481,
+          "predicted_edges": 786,
+          "unmatched": 6,
+          "segments": 6
+        }
+      }
+    },
+    {
+      "record": 82,
+      "raw": 4268,
+      "fixes": 428,
+      "directed_edges": 31754,
+      "reference_m": 21178.092202456224,
+      "methods": {
+        "nearest": {
+          "missing_m": 1498.883728590692,
+          "extra_m": 1902.655183364157,
+          "ordered_error": 0.16061592703616337,
+          "predicted_edges": 221,
+          "unmatched": 0,
+          "segments": 19
+        },
+        "hmm": {
+          "missing_m": 239.22257176861967,
+          "extra_m": 100.12252523053758,
+          "ordered_error": 0.016023402568801744,
+          "predicted_edges": 205,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 239.22257176861967,
+          "extra_m": 100.12252523053758,
+          "ordered_error": 0.016023402568801744,
+          "predicted_edges": 205,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 83,
+      "raw": 1507,
+      "fixes": 152,
+      "directed_edges": 25393,
+      "reference_m": 7989.79762277406,
+      "methods": {
+        "nearest": {
+          "missing_m": 255.66437652190052,
+          "extra_m": 2074.8776679968187,
+          "ordered_error": 0.29168974666839614,
+          "predicted_edges": 170,
+          "unmatched": 0,
+          "segments": 29
+        },
+        "hmm": {
+          "missing_m": 0.0,
+          "extra_m": 108.9385919734168,
+          "ordered_error": 0.013634712306466817,
+          "predicted_edges": 145,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 0.0,
+          "extra_m": 148.2283582904156,
+          "ordered_error": 0.01855220435970826,
+          "predicted_edges": 149,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 84,
+      "raw": 16031,
+      "fixes": 1604,
+      "directed_edges": 50886,
+      "reference_m": 58377.391004826684,
+      "methods": {
+        "nearest": {
+          "missing_m": 8577.128099848895,
+          "extra_m": 66404.90877507752,
+          "ordered_error": 1.2844362446538051,
+          "predicted_edges": 1158,
+          "unmatched": 28,
+          "segments": 390
+        },
+        "hmm": {
+          "missing_m": 448.19405319940415,
+          "extra_m": 3091.4220564183925,
+          "ordered_error": 0.06063333850128963,
+          "predicted_edges": 658,
+          "unmatched": 28,
+          "segments": 15
+        },
+        "anchor_off": {
+          "missing_m": 448.19405319940415,
+          "extra_m": 3544.020136025996,
+          "ordered_error": 0.06838630710466867,
+          "predicted_edges": 665,
+          "unmatched": 28,
+          "segments": 19
+        }
+      }
+    },
+    {
+      "record": 85,
+      "raw": 1092,
+      "fixes": 111,
+      "directed_edges": 1554,
+      "reference_m": 9966.06380731431,
+      "methods": {
+        "nearest": {
+          "missing_m": 1516.4957080815002,
+          "extra_m": 8116.262081673694,
+          "ordered_error": 0.9665559017077037,
+          "predicted_edges": 229,
+          "unmatched": 0,
+          "segments": 23
+        },
+        "hmm": {
+          "missing_m": 474.1915428549855,
+          "extra_m": 402.4632076601865,
+          "ordered_error": 0.08796399134749429,
+          "predicted_edges": 171,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 474.1915428549855,
+          "extra_m": 402.4632076601865,
+          "ordered_error": 0.08796399134749429,
+          "predicted_edges": 171,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 86,
+      "raw": 4143,
+      "fixes": 416,
+      "directed_edges": 237654,
+      "reference_m": 78161.74117051026,
+      "methods": {
+        "nearest": {
+          "missing_m": 1302.9582871038874,
+          "extra_m": 17103.202046926468,
+          "ordered_error": 0.235488105285132,
+          "predicted_edges": 788,
+          "unmatched": 0,
+          "segments": 26
+        },
+        "hmm": {
+          "missing_m": 42.95482270764478,
+          "extra_m": 75.50507768479292,
+          "ordered_error": 0.0015155739703139007,
+          "predicted_edges": 671,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 42.95482270764478,
+          "extra_m": 195.64452790422365,
+          "ordered_error": 0.003052636072824461,
+          "predicted_edges": 671,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 87,
+      "raw": 1399,
+      "fixes": 141,
+      "directed_edges": 107448,
+      "reference_m": 37979.07040578447,
+      "methods": {
+        "nearest": {
+          "missing_m": 4007.956834119075,
+          "extra_m": 4993.9172366675775,
+          "ordered_error": 0.23702196959027216,
+          "predicted_edges": 446,
+          "unmatched": 0,
+          "segments": 19
+        },
+        "hmm": {
+          "missing_m": 16.03470550592465,
+          "extra_m": 7.275957614183426e-12,
+          "ordered_error": 0.0004221984723325332,
+          "predicted_edges": 454,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 16.03470550592465,
+          "extra_m": 7.275957614183426e-12,
+          "ordered_error": 0.0004221984723325332,
+          "predicted_edges": 454,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 88,
+      "raw": 876,
+      "fixes": 89,
+      "directed_edges": 24376,
+      "reference_m": 6874.022609924162,
+      "methods": {
+        "nearest": {
+          "missing_m": 42.541949042353735,
+          "extra_m": 1431.2021186861139,
+          "ordered_error": 0.21439325288235075,
+          "predicted_edges": 198,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "hmm": {
+          "missing_m": 28.24943202493978,
+          "extra_m": 40.25885873261177,
+          "ordered_error": 0.009966259153504206,
+          "predicted_edges": 163,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 28.24943202493978,
+          "extra_m": 40.25885873261177,
+          "ordered_error": 0.009966259153504206,
+          "predicted_edges": 163,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 89,
+      "raw": 1228,
+      "fixes": 124,
+      "directed_edges": 32823,
+      "reference_m": 11284.23079458104,
+      "methods": {
+        "nearest": {
+          "missing_m": 758.7574876336766,
+          "extra_m": 8558.991734907378,
+          "ordered_error": 0.8257318901183466,
+          "predicted_edges": 414,
+          "unmatched": 0,
+          "segments": 14
+        },
+        "hmm": {
+          "missing_m": 35.51821106288298,
+          "extra_m": 202.81900747863256,
+          "ordered_error": 0.0211212640790696,
+          "predicted_edges": 273,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 35.51821106288298,
+          "extra_m": 202.81900747863256,
+          "ordered_error": 0.0211212640790696,
+          "predicted_edges": 273,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 90,
+      "raw": 536,
+      "fixes": 55,
+      "directed_edges": 7942,
+      "reference_m": 7937.14810024924,
+      "methods": {
+        "nearest": {
+          "missing_m": 1165.0631816489486,
+          "extra_m": 2012.366610893202,
+          "ordered_error": 0.4003238634847161,
+          "predicted_edges": 232,
+          "unmatched": 0,
+          "segments": 7
+        },
+        "hmm": {
+          "missing_m": 355.81482497514844,
+          "extra_m": 55.28392578949206,
+          "ordered_error": 0.051794264838239734,
+          "predicted_edges": 228,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 355.81482497514844,
+          "extra_m": 55.28392578949206,
+          "ordered_error": 0.051794264838239734,
+          "predicted_edges": 228,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 91,
+      "raw": 874,
+      "fixes": 89,
+      "directed_edges": 12301,
+      "reference_m": 9368.37069945648,
+      "methods": {
+        "nearest": {
+          "missing_m": 902.5771116823635,
+          "extra_m": 3866.8975001577946,
+          "ordered_error": 0.5091039589324605,
+          "predicted_edges": 245,
+          "unmatched": 0,
+          "segments": 12
+        },
+        "hmm": {
+          "missing_m": 41.448996116032504,
+          "extra_m": 32.853383236511945,
+          "ordered_error": 0.007931195480645872,
+          "predicted_edges": 232,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 41.448996116032504,
+          "extra_m": 32.853383236511945,
+          "ordered_error": 0.007931195480645872,
+          "predicted_edges": 232,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 92,
+      "raw": 7892,
+      "fixes": 791,
+      "directed_edges": 53346,
+      "reference_m": 90213.69308448808,
+      "methods": {
+        "nearest": {
+          "missing_m": 886.6185192724224,
+          "extra_m": 44785.63810588779,
+          "ordered_error": 0.5062674530172115,
+          "predicted_edges": 3036,
+          "unmatched": 0,
+          "segments": 28
+        },
+        "hmm": {
+          "missing_m": 0.0,
+          "extra_m": 41.91379123629304,
+          "ordered_error": 0.0004646056469170306,
+          "predicted_edges": 2268,
+          "unmatched": 0,
+          "segments": 2
+        },
+        "anchor_off": {
+          "missing_m": 0.0,
+          "extra_m": 41.91379123629304,
+          "ordered_error": 0.0004646056469170306,
+          "predicted_edges": 2268,
+          "unmatched": 0,
+          "segments": 2
+        }
+      }
+    },
+    {
+      "record": 93,
+      "raw": 1211,
+      "fixes": 122,
+      "directed_edges": 85122,
+      "reference_m": 20113.94335321538,
+      "methods": {
+        "nearest": {
+          "missing_m": 4538.124159826712,
+          "extra_m": 4500.420082606455,
+          "ordered_error": 0.4493670924547115,
+          "predicted_edges": 631,
+          "unmatched": 0,
+          "segments": 19
+        },
+        "hmm": {
+          "missing_m": 657.3547461546877,
+          "extra_m": 698.8040506208854,
+          "ordered_error": 0.06742381506005285,
+          "predicted_edges": 618,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 657.3547461546877,
+          "extra_m": 698.8040506208854,
+          "ordered_error": 0.06742381506005285,
+          "predicted_edges": 618,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 94,
+      "raw": 3230,
+      "fixes": 324,
+      "directed_edges": 14931,
+      "reference_m": 24941.523431061498,
+      "methods": {
+        "nearest": {
+          "missing_m": 1012.346573996274,
+          "extra_m": 22209.846626351584,
+          "ordered_error": 0.9310655487638565,
+          "predicted_edges": 858,
+          "unmatched": 0,
+          "segments": 38
+        },
+        "hmm": {
+          "missing_m": 16.073333790216566,
+          "extra_m": 7.348282061469945,
+          "ordered_error": 0.0009390611570469615,
+          "predicted_edges": 603,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 16.073333790216566,
+          "extra_m": 7.348282061469945,
+          "ordered_error": 0.0009390611570469615,
+          "predicted_edges": 603,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 95,
+      "raw": 1551,
+      "fixes": 156,
+      "directed_edges": 3723,
+      "reference_m": 9761.975496772655,
+      "methods": {
+        "nearest": {
+          "missing_m": 58.108934243702606,
+          "extra_m": 7236.256400062712,
+          "ordered_error": 0.747222254011799,
+          "predicted_edges": 427,
+          "unmatched": 0,
+          "segments": 9
+        },
+        "hmm": {
+          "missing_m": 385.73593833779523,
+          "extra_m": 114.15026086912076,
+          "ordered_error": 0.05120748350292215,
+          "predicted_edges": 297,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 385.73593833779523,
+          "extra_m": 114.15026086912076,
+          "ordered_error": 0.05120748350292215,
+          "predicted_edges": 297,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 96,
+      "raw": 3271,
+      "fixes": 328,
+      "directed_edges": 32273,
+      "reference_m": 64032.51025373406,
+      "methods": {
+        "nearest": {
+          "missing_m": 1331.1444515192416,
+          "extra_m": 4852.69169693788,
+          "ordered_error": 0.096573383176033,
+          "predicted_edges": 476,
+          "unmatched": 4,
+          "segments": 16
+        },
+        "hmm": {
+          "missing_m": 118.57668406346056,
+          "extra_m": 57.912073118845,
+          "ordered_error": 0.0027562367379157,
+          "predicted_edges": 452,
+          "unmatched": 4,
+          "segments": 2
+        },
+        "anchor_off": {
+          "missing_m": 118.57668406346056,
+          "extra_m": 215.32146988458408,
+          "ordered_error": 0.005214509826726235,
+          "predicted_edges": 457,
+          "unmatched": 4,
+          "segments": 2
+        }
+      }
+    },
+    {
+      "record": 97,
+      "raw": 1740,
+      "fixes": 175,
+      "directed_edges": 48503,
+      "reference_m": 30452.638936219977,
+      "methods": {
+        "nearest": {
+          "missing_m": 1405.011009436137,
+          "extra_m": 13560.451664262728,
+          "ordered_error": 0.49143401677084664,
+          "predicted_edges": 563,
+          "unmatched": 0,
+          "segments": 13
+        },
+        "hmm": {
+          "missing_m": 132.71806749638927,
+          "extra_m": 0.0,
+          "ordered_error": 0.004358179525076761,
+          "predicted_edges": 440,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 132.71806749638927,
+          "extra_m": 52.94174305543129,
+          "ordered_error": 0.0060966739513336286,
+          "predicted_edges": 441,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 98,
+      "raw": 5584,
+      "fixes": 560,
+      "directed_edges": 88137,
+      "reference_m": 91873.51385561282,
+      "methods": {
+        "nearest": {
+          "missing_m": 3700.2436573606537,
+          "extra_m": 39866.88410777287,
+          "ordered_error": 0.4742077007482596,
+          "predicted_edges": 1369,
+          "unmatched": 0,
+          "segments": 32
+        },
+        "hmm": {
+          "missing_m": 136.1753756273538,
+          "extra_m": 358.0705258678645,
+          "ordered_error": 0.005379634246622683,
+          "predicted_edges": 1000,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 136.1753756273538,
+          "extra_m": 358.0705258678645,
+          "ordered_error": 0.005379634246622683,
+          "predicted_edges": 1000,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
+    },
+    {
+      "record": 99,
+      "raw": 2322,
+      "fixes": 234,
+      "directed_edges": 72868,
+      "reference_m": 27053.600603962077,
+      "methods": {
+        "nearest": {
+          "missing_m": 50.354762625564035,
+          "extra_m": 8528.994183873143,
+          "ordered_error": 0.3171241075113025,
+          "predicted_edges": 1102,
+          "unmatched": 0,
+          "segments": 3
+        },
+        "hmm": {
+          "missing_m": 0.0,
+          "extra_m": 71.72862947808608,
+          "ordered_error": 0.002651352421739427,
+          "predicted_edges": 888,
+          "unmatched": 0,
+          "segments": 1
+        },
+        "anchor_off": {
+          "missing_m": 0.0,
+          "extra_m": 87.80326646529647,
+          "ordered_error": 0.0032455297818079504,
+          "predicted_edges": 890,
+          "unmatched": 0,
+          "segments": 1
+        }
+      }
     }
-  ]
+  ],
+  "summary": {
+    "trips": 100,
+    "reference_m": 2674266.2598518864,
+    "fixes": 24860,
+    "hmm_beats_nearest": 99,
+    "methods": {
+      "nearest": {
+        "median": 0.5158585948771968,
+        "p90": 1.2220474130369787,
+        "pooled": 0.5872818055977904,
+        "unmatched": 1372
+      },
+      "hmm": {
+        "median": 0.010873517683657399,
+        "p90": 0.059746059620375686,
+        "pooled": 0.023885272489200523,
+        "unmatched": 1372
+      },
+      "anchor_off": {
+        "median": 0.011977862906044775,
+        "p90": 0.05996870085327226,
+        "pooled": 0.026880940457906396,
+        "unmatched": 1372
+      }
+    }
+  }
 }

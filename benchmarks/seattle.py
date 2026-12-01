@@ -195,6 +195,13 @@ def run(cache, interval, raw_nodes, output=None):
     report["environment"]["python"] = sys.version.split()[0]
     if output:
         output.mkdir(parents=True, exist_ok=True)
+        from trip_map import render
+
+        render(output / "seattle-trip.html", graph, fixes, truth, hmm, report["methods"]["HMM"],
+               f"Seattle drive · {interval} s sampling",
+               'Derived from <a href="https://www.microsoft.com/en-us/research/publication/'
+               'hidden-markov-map-matching-noise-sparseness/">Newson &amp; Krumm, '
+               'Microsoft Research</a>. Reference labels describe directed roads.')
         report["example"] = render_case(graph, truth, prior, hmm, fixes, samples, output)
         (output / "seattle.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     for name, data in report["methods"].items():

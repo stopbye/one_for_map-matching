@@ -7,7 +7,7 @@
 *{box-sizing:border-box}body{margin:0;background:#f6f4eb;color:#152d32;font:16px/1.5 "Source Sans 3",system-ui,sans-serif}main{max-width:920px;margin:auto;padding:clamp(18px,5vw,64px)}a{color:#00675e}header{border-bottom:2px solid;padding-bottom:18px}h1{font:normal clamp(38px,7vw,72px)/1.08 "Instrument Serif",Georgia,serif;margin:18px 0 12px}p{max-width:68ch}label{display:grid;gap:4px;font-weight:600}select,input{font:inherit;accent-color:#00675e}select{min-height:42px;background:white;color:inherit;border:1px solid #86918c;padding:6px}.controls,.stats{display:flex;gap:24px;flex-wrap:wrap;margin:18px 0}.controls label{flex:1;min-width:135px}.stats b{font:600 24px/1.4 "IBM Plex Mono",monospace;display:block}.stats span{font-size:14px}svg{width:100%;display:block;background:#102f35;border-radius:4px}.key{font-size:14px;display:flex;gap:16px;flex-wrap:wrap}.key b{font-size:20px}.gps{color:#8d5300}.match{color:#007663}footer{margin-top:30px;border-top:1px solid #bac4be;padding-top:14px}
 </style>
 <main>
-<header><a href="https://github.com/stopbye/one_for_map-matching">hmm-mm / GitHub</a>
+<header><a href="https://github.com/stopbye/one_for_map-matching">hmm-mm / GitHub</a> · <a href="trip-43.html">Inspect the largest whole-trip error →</a>
 <h1>Stop or slow turn?</h1><p>Follow seven GPS observations through a directed road network. Switch methods to see how parking jitter and genuine movement affect the inferred distance.</p></header>
 <div class="controls"><label>Trajectory<select id="track"></select></label><label>Method<select id="method"></select></label></div>
 <svg id="map" viewBox="0 0 560 240" role="img" aria-label="Road, observed GPS fixes, reference position and inferred travel"></svg>
@@ -16,6 +16,7 @@
 <label>Observation <output id="tick"></output><input id="frame" type="range" min="0" max="6" value="6"></label>
 <details><summary>Seattle junction · real GPS</summary><p>Two observations 2.23 m apart produced an 83.45 m reversal with anchoring off. The reference road sequence contains no reversal here. Exact motion between fixes is unknown.</p><img style="width:100%" src="assets/seattle_case.png" alt="Seattle junction with anchoring disabled and enabled"></details>
 <details><summary>Parallel frontage entrance · synthetic GPS</summary><p>Compare the first selected road at a parallel entrance with heading evidence enabled and disabled.</p><img style="width:100%" src="assets/hard_case_zoom.png" alt="Three predictions at the frontage entrance"></details>
+<p>Full network maps: <a href="trip-20.html">Typical trip</a> · <a href="trip-43.html">Largest route error</a> · <a href="trip-54.html">Most unmatched GPS fixes</a></p>
 <footer>These are controlled tracks with known positions. <a href="https://github.com/stopbye/one_for_map-matching/blob/main/docs/seattle.md">Inspect the Seattle road test ↗</a></footer></main>
 <script src="assets/motion-cases.js"></script>
 <script>

@@ -30,3 +30,5 @@ python benchmarks/seattle.py --suite
 The default invocation without `--suite` reproduces the 10 s case and its figure. Use `--interval 1` or `--interval 30` to select another sampling interval. Use `--raw-nodes` to reproduce the topology comparison and `--output PATH` to keep a separate run. Source files are cached in the ignored `data/seattle/` directory.
 
 [Full 10 s edge sequences and case intervals](assets/seattle.json) · [Results for the four comparisons](assets/seattle_comparison.json) · [Benchmark implementation](../benchmarks/seattle.py)
+
+The 10 s run also writes `seattle-trip.html` to the output directory. Open it locally to explore the entire 80.06 km drive with independently switchable road, GPS, reference and inferred-route layers. Only the background map is thinned for display. The decoder uses all 31,991 directed edges in the observation corridor.
