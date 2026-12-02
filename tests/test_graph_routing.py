@@ -69,3 +69,15 @@ def test_crossing_with_distinct_nodes_is_not_a_junction():
     street, = graph.candidates(5, 0, 1)
     bridge, = graph.candidates(10, 5, 1)
     assert math.isinf(Router(graph).connect(street, bridge)[0])
+
+@pytest.mark.parametrize("budget", [0, 0.5, 3, 7, 30])
+def test_dense_layer_distances_match_individual_routes(budget):
+    edges = [Edge(str(i), str(i), str(i+1), LineString([(i, 0), (i+1, 0)]), 1)
+             for i in range(12)]
+    network = RoadGraph(edges)
+    states = [network.project(e, int(e.id)+0.5, 0) for e in edges]
+    router = Router(network)
+    distance = router.layer_distance(states, states, budget)
+    for source in states:
+        for target in states:
+            assert distance(source, target) == router.connect(source, target, budget)[0]

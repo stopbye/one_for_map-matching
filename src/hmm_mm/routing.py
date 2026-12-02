@@ -21,7 +21,7 @@ class Router:
         self.cache = OrderedDict()
         self.searches = self.hits = 0
 
-    def _search(self, source, target, limit):
+    def _search(self, source, target, limit, excluded=None):
         self.searches += 1
         queue = [(0.0, source)]
         costs, parent = {source: 0.0}, {}
@@ -37,6 +37,8 @@ class Router:
                     node = edge.start
                 return cost, tuple(reversed(path))
             for edge in self.graph.adj.get(node, ()):
+                if edge.id == excluded:
+                    continue
                 new = cost + edge.length
                 if new <= limit and new < costs.get(edge.end, math.inf):
                     costs[edge.end] = new
@@ -65,6 +67,44 @@ class Router:
                 self.cache.popitem(last=False)
         return (distance, path) if distance <= limit else (math.inf, ())
 
+    def layer_distance(self, previous, current, limit):
+        """Share one bounded distance search across destination candidates in a dense layer."""
+        if not self.optimized or len(previous) * len(current) < 64:
+            return lambda a, b: self.connect(a, b, limit)[0]
+        targets = {self.graph.edges[c.edge].start for c in current}
+        distances = {}
+
+        def distance(a, b):
+            if a.edge == b.edge and a.offset <= b.offset:
+                length = b.offset - a.offset
+                return length if length <= limit else math.inf
+            first, last = self.graph.edges[a.edge], self.graph.edges[b.edge]
+            tails = first.length - a.offset + b.offset
+            if tails > limit:
+                return math.inf
+            if first.end == last.start:
+                return tails
+            if first.end not in distances:
+                # Viterbi needs lengths only. Reconstruct edge intervals after backtracking.
+                costs = {first.end: 0.0}
+                queue = [(0.0, first.end)]
+                pending = targets.copy()
+                while queue and pending:
+                    cost, node = heapq.heappop(queue)
+                    if cost > costs[node]:
+                        continue
+                    pending.discard(node)
+                    for edge in self.graph.adj.get(node, ()):
+                        new = cost + edge.length
+                        if new <= limit and new < costs.get(edge.end, math.inf):
+                            costs[edge.end] = new
+                            heapq.heappush(queue, (new, edge.end))
+                distances[first.end] = {t: costs[t] for t in targets if t in costs}
+            middle = distances[first.end].get(last.start, math.inf)
+            return tails + middle if middle <= limit - tails else math.inf
+
+        return distance
+
     def connect(self, a, b, limit=math.inf, spans=False):
         """Return distance and optionally the exact directed edge intervals traversed."""
         if a.edge == b.edge and a.offset <= b.offset:
@@ -92,6 +132,8 @@ class Match:
     legs: list  # One tuple of routed spans per arrival fix, empty at a break.
     break_reasons: list = field(default_factory=list)
     tied_edges: dict[int, list[str]] = field(default_factory=dict)
+
+    road_margins: dict[int, float | None] = field(default_factory=dict)
 
     @property
     def route(self):

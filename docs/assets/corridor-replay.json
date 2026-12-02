@@ -1,0 +1,5236 @@
+{
+  "trips_per_corridor": 100,
+  "noise_sigma_m": 12,
+  "seed": 724,
+  "nominal_gap_s": 30,
+  "empirical_cadence": {
+    "1": 1386,
+    "2": 2173,
+    "3": 3778,
+    "4": 5059,
+    "5": 5098,
+    "6": 5387,
+    "7": 5787,
+    "8": 6860,
+    "9": 25454,
+    "10": 954334,
+    "11": 203844,
+    "12": 15620,
+    "13": 11271,
+    "14": 32713,
+    "15": 240537,
+    "16": 35014,
+    "17": 15745,
+    "18": 17110,
+    "19": 56922,
+    "20": 1768175,
+    "21": 452734,
+    "22": 271712,
+    "23": 42563,
+    "24": 30750,
+    "25": 33202,
+    "26": 32869,
+    "27": 34890,
+    "28": 38087,
+    "29": 139523,
+    "30": 2756973,
+    "31": 162165,
+    "32": 443790,
+    "33": 93756,
+    "34": 30304,
+    "35": 24772,
+    "36": 21852,
+    "37": 19776,
+    "38": 19017,
+    "39": 31227,
+    "40": 525157,
+    "41": 27029,
+    "42": 57013,
+    "43": 98032,
+    "44": 44171,
+    "45": 230487,
+    "46": 30963,
+    "47": 11072,
+    "48": 9699,
+    "49": 14131,
+    "50": 203402,
+    "51": 10794,
+    "52": 10201,
+    "53": 28430,
+    "54": 22331,
+    "55": 7764,
+    "56": 4836,
+    "57": 4098,
+    "58": 3636,
+    "59": 5985,
+    "60": 142662,
+    "61": 15001,
+    "62": 7108,
+    "63": 6695,
+    "64": 10638,
+    "65": 5649,
+    "66": 3125,
+    "67": 2549,
+    "68": 2001,
+    "69": 2436,
+    "70": 21694,
+    "71": 1775,
+    "72": 1347,
+    "73": 1514,
+    "74": 2798,
+    "75": 6805,
+    "76": 2061,
+    "77": 1134,
+    "78": 1029,
+    "79": 1282,
+    "80": 13657,
+    "81": 1032,
+    "82": 783,
+    "83": 781,
+    "84": 884,
+    "85": 1536,
+    "86": 1337,
+    "87": 632,
+    "88": 436,
+    "89": 623,
+    "90": 6638
+  },
+  "per_corridor": {
+    "aligned": {
+      "events_with_observed_clock": 97,
+      "truth_feasible": 92,
+      "both_branches": 92,
+      "no_branch": 5,
+      "tie": 92,
+      "no_observed_clock": 3,
+      "mean_gate_clock_absolute_error_s": 1.1224090064960162,
+      "baseline": {
+        "observed_s": 3304.7127296895796,
+        "eligible_s": 3890.508051907163,
+        "wrong_s": 1299.64865381497,
+        "wrong_s_per_observed_hour": 1415.7766609182331,
+        "trips": 92,
+        "events_touched": 92,
+        "whole_events": 92,
+        "coverage": {
+          "all": 0.8494296080609778,
+          "other": 1.0,
+          "upper": 0.7870287520795197,
+          "surface": 0.8960206768850679,
+          "slow": 0.7520823150951104
+        },
+        "wrong_seconds_by_true_branch": {
+          "upper": 1299.64865381497
+        }
+      }
+    },
+    "narrow": {
+      "events_with_observed_clock": 94,
+      "truth_feasible": 83,
+      "both_branches": 83,
+      "no_branch": 11,
+      "constrained_committed": 74,
+      "constrained_wrong": 24,
+      "constrained_wrong_s": 707.145398083222,
+      "tie": 9,
+      "no_observed_clock": 6,
+      "mean_gate_clock_absolute_error_s": 1.5003458255830544,
+      "baseline": {
+        "observed_s": 2893.7348000917405,
+        "eligible_s": 3919.575447281042,
+        "wrong_s": 800.2386350681938,
+        "wrong_s_per_observed_hour": 995.5504858821774,
+        "trips": 83,
+        "events_touched": 83,
+        "whole_events": 83,
+        "coverage": {
+          "all": 0.7382776116987584,
+          "other": 1.0,
+          "upper": 0.8542326260352983,
+          "surface": 0.6694661888979117,
+          "slow": 0.6482860585063238
+        },
+        "wrong_seconds_by_true_branch": {
+          "upper": 446.5873101618362,
+          "surface": 353.6513249063577
+        }
+      }
+    },
+    "parallel": {
+      "events_with_observed_clock": 99,
+      "truth_feasible": 89,
+      "both_branches": 89,
+      "no_branch": 10,
+      "constrained_committed": 88,
+      "constrained_wrong": 22,
+      "constrained_wrong_s": 863.7920635578245,
+      "tie": 1,
+      "no_observed_clock": 1,
+      "mean_gate_clock_absolute_error_s": 1.327875826462693,
+      "baseline": {
+        "observed_s": 4178.803527388878,
+        "eligible_s": 5410.443024654943,
+        "wrong_s": 885.879392190633,
+        "wrong_s_per_observed_hour": 763.1767779900929,
+        "trips": 89,
+        "events_touched": 89,
+        "whole_events": 89,
+        "coverage": {
+          "all": 0.7723588453563627,
+          "other": 1.0,
+          "upper": 0.8888595512767009,
+          "slow": 0.6591499630481802,
+          "surface": 0.6960622465676886
+        },
+        "wrong_seconds_by_true_branch": {
+          "upper": 615.5437160895463,
+          "surface": 270.33567610108673
+        }
+      }
+    },
+    "broad": {
+      "events_with_observed_clock": 97,
+      "truth_feasible": 94,
+      "both_branches": 94,
+      "no_branch": 3,
+      "constrained_committed": 91,
+      "constrained_wrong": 10,
+      "constrained_wrong_s": 240.0045927722915,
+      "tie": 3,
+      "no_observed_clock": 3,
+      "mean_gate_clock_absolute_error_s": 1.2745865109545325,
+      "baseline": {
+        "observed_s": 3923.414257639737,
+        "eligible_s": 4201.506135798728,
+        "wrong_s": 299.36670713622937,
+        "wrong_s_per_observed_hour": 274.68935853303566,
+        "trips": 94,
+        "events_touched": 94,
+        "whole_events": 94,
+        "coverage": {
+          "all": 0.9338113835442194,
+          "other": 1.0,
+          "upper": 0.9508229599201509,
+          "surface": 0.9211684923699534,
+          "slow": 0.8956436681043629
+        },
+        "wrong_seconds_by_true_branch": {
+          "surface": 134.06006131118107,
+          "upper": 165.30664582504832
+        }
+      }
+    },
+    "upper_bend": {
+      "events_with_observed_clock": 95,
+      "truth_feasible": 85,
+      "both_branches": 82,
+      "no_branch": 10,
+      "constrained_committed": 85,
+      "constrained_wrong": 18,
+      "constrained_wrong_s": 487.5112356962859,
+      "no_observed_clock": 5,
+      "mean_gate_clock_absolute_error_s": 1.3920127371925237,
+      "baseline": {
+        "observed_s": 3391.5786699427813,
+        "eligible_s": 4457.354185111687,
+        "wrong_s": 487.5112356962859,
+        "wrong_s_per_observed_hour": 517.4700690449378,
+        "trips": 85,
+        "events_touched": 85,
+        "whole_events": 85,
+        "coverage": {
+          "all": 0.7608950352815185,
+          "other": 1.0,
+          "upper": 0.7697145924575611,
+          "slow": 0.6335200663094227,
+          "surface": 0.7540312250804951
+        },
+        "wrong_seconds_by_true_branch": {
+          "upper": 431.50123467279127,
+          "surface": 56.010001023494645
+        }
+      }
+    },
+    "surface_bend": {
+      "events_with_observed_clock": 98,
+      "truth_feasible": 89,
+      "both_branches": 89,
+      "no_branch": 9,
+      "constrained_committed": 89,
+      "constrained_wrong": 10,
+      "constrained_wrong_s": 328.95171183928693,
+      "no_observed_clock": 2,
+      "mean_gate_clock_absolute_error_s": 1.279264808773117,
+      "baseline": {
+        "observed_s": 4029.7206676219425,
+        "eligible_s": 5087.62506180689,
+        "wrong_s": 328.95171183928693,
+        "wrong_s_per_observed_hour": 293.87301510411635,
+        "trips": 89,
+        "events_touched": 89,
+        "whole_events": 89,
+        "coverage": {
+          "all": 0.7920632158751831,
+          "other": 1.0,
+          "upper": 0.7882746212096853,
+          "surface": 0.7949073967871684,
+          "slow": 0.623949538337016
+        },
+        "wrong_seconds_by_true_branch": {
+          "surface": 210.64242826796175,
+          "upper": 118.30928357132518
+        }
+      }
+    },
+    "shared_curve": {
+      "events_with_observed_clock": 99,
+      "truth_feasible": 92,
+      "both_branches": 92,
+      "no_branch": 7,
+      "constrained_committed": 89,
+      "constrained_wrong": 37,
+      "constrained_wrong_s": 1388.765090029442,
+      "tie": 3,
+      "no_observed_clock": 1,
+      "mean_gate_clock_absolute_error_s": 1.3001829603649253,
+      "baseline": {
+        "observed_s": 3522.0600633984964,
+        "eligible_s": 4351.584103082373,
+        "wrong_s": 1435.2457461011013,
+        "wrong_s_per_observed_hour": 1467.0064090214148,
+        "trips": 92,
+        "events_touched": 92,
+        "whole_events": 92,
+        "coverage": {
+          "all": 0.8093742370516758,
+          "other": 1.0,
+          "upper": 0.9263317437006631,
+          "slow": 0.6269856845572827,
+          "surface": 0.7352809141583996
+        },
+        "wrong_seconds_by_true_branch": {
+          "upper": 677.5867721233552,
+          "surface": 757.6589739777461
+        }
+      }
+    },
+    "skew": {
+      "events_with_observed_clock": 96,
+      "truth_feasible": 90,
+      "both_branches": 90,
+      "no_branch": 5,
+      "constrained_committed": 91,
+      "constrained_wrong": 25,
+      "constrained_wrong_s": 807.7394764091541,
+      "no_observed_clock": 4,
+      "mean_gate_clock_absolute_error_s": 1.65109928278278,
+      "baseline": {
+        "observed_s": 3557.9492637578282,
+        "eligible_s": 4074.022287463164,
+        "wrong_s": 807.739476409154,
+        "wrong_s_per_observed_hour": 817.2859980588183,
+        "trips": 91,
+        "events_touched": 91,
+        "whole_events": 91,
+        "coverage": {
+          "all": 0.8733259203580137,
+          "other": 1.0,
+          "upper": 0.8741076280229587,
+          "slow": 0.8227915705904453,
+          "surface": 0.8728298986498102
+        },
+        "wrong_seconds_by_true_branch": {
+          "upper": 178.1872516648965,
+          "surface": 629.5522247442575
+        }
+      }
+    }
+  },
+  "baseline": {
+    "observed_s": 28801.973979530994,
+    "eligible_s": 35392.618297106004,
+    "wrong_s": 6344.581558255858,
+    "wrong_s_per_observed_hour": 793.0183405468454,
+    "trips": 715,
+    "events_touched": 715,
+    "whole_events": 715,
+    "coverage": {
+      "all": 0.8137847767506391,
+      "other": 1.0,
+      "upper": 0.8528308477580514,
+      "surface": 0.7868224516880058,
+      "slow": 0.7059747733545102
+    },
+    "wrong_seconds_by_true_branch": {
+      "upper": 3932.6708679237718,
+      "surface": 2411.9106903320862
+    }
+  },
+  "total_simulated_passages": 800,
+  "by_vehicle": {
+    "folds": [
+      {
+        "group": 0,
+        "train_events": 563,
+        "test_events": 152,
+        "test_corridors": 8,
+        "equal_time_80": {
+          "distance": {
+            "observed_s": 5064.604283106211,
+            "eligible_s": 7620.605372421112,
+            "wrong_s": 1069.9654926682506,
+            "wrong_s_per_observed_hour": 760.5482202142116,
+            "trips": 123,
+            "events_touched": 123,
+            "whole_events": 122,
+            "coverage": {
+              "all": 0.6645934326208465,
+              "other": 0.8191674061020717,
+              "upper": 0.7944264713092465,
+              "surface": 0.6087553459081615,
+              "slow": 0.574748647699753
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 529.677450741975,
+              "surface": 540.2880419262757
+            }
+          },
+          "endpoint_margin": {
+            "observed_s": 5064.604283106214,
+            "eligible_s": 7620.605372421112,
+            "wrong_s": 1205.1169494460853,
+            "wrong_s_per_observed_hour": 856.6159911994299,
+            "trips": 112,
+            "events_touched": 112,
+            "whole_events": 111,
+            "coverage": {
+              "all": 0.6645934326208468,
+              "other": 0.742050207314122,
+              "upper": 0.7671139108827899,
+              "surface": 0.6205018253316161,
+              "slow": 0.6195723523815898
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 542.8991256451039,
+              "surface": 662.2178238009814
+            }
+          },
+          "whole_route_margin": {
+            "observed_s": 5064.604283106213,
+            "eligible_s": 7620.605372421112,
+            "wrong_s": 1083.692741918753,
+            "wrong_s_per_observed_hour": 770.3057638522504,
+            "trips": 109,
+            "events_touched": 109,
+            "whole_events": 108,
+            "coverage": {
+              "all": 0.6645934326208467,
+              "other": 0.708188173584562,
+              "upper": 0.8089898027161443,
+              "surface": 0.60249200515808,
+              "slow": 0.639254366558399
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 556.0711634269242,
+              "surface": 527.6215784918288
+            }
+          },
+          "calibrated_risk": {
+            "observed_s": 5064.604283106214,
+            "eligible_s": 7620.605372421112,
+            "wrong_s": 1254.712415504646,
+            "wrong_s_per_observed_hour": 891.8692247849991,
+            "trips": 111,
+            "events_touched": 111,
+            "whole_events": 110,
+            "coverage": {
+              "all": 0.6645934326208468,
+              "other": 0.714965461716159,
+              "upper": 0.7862891471281847,
+              "surface": 0.612255014542752,
+              "slow": 0.6353151264598351
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 704.8855850950381,
+              "surface": 549.826830409608
+            }
+          },
+          "expected_wrong_seconds": {
+            "observed_s": 5064.604283106212,
+            "eligible_s": 7620.605372421112,
+            "wrong_s": 1315.4284704439417,
+            "wrong_s_per_observed_hour": 935.027147016074,
+            "trips": 140,
+            "events_touched": 140,
+            "whole_events": 139,
+            "coverage": {
+              "all": 0.6645934326208466,
+              "other": 1.0000000000000002,
+              "upper": 0.9349583603320628,
+              "surface": 0.5483159393870953,
+              "slow": 0.4696412668155038
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 926.9936491676932,
+              "surface": 388.4348212762485
+            }
+          },
+          "duration_only": {
+            "observed_s": 5064.604283106213,
+            "eligible_s": 7620.605372421112,
+            "wrong_s": 1401.3702454246268,
+            "wrong_s_per_observed_hour": 996.115905907363,
+            "trips": 143,
+            "events_touched": 143,
+            "whole_events": 142,
+            "coverage": {
+              "all": 0.6645934326208467,
+              "other": 0.9999999999999999,
+              "upper": 0.8814189500416801,
+              "surface": 0.5713419600713628,
+              "slow": 0.46964126681550356
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 802.7945430508355,
+              "surface": 598.5757023737914
+            }
+          }
+        }
+      },
+      {
+        "group": 1,
+        "train_events": 569,
+        "test_events": 146,
+        "test_corridors": 8,
+        "equal_time_80": {
+          "distance": {
+            "observed_s": 4402.140844719358,
+            "eligible_s": 7086.202743631955,
+            "wrong_s": 747.3545607095638,
+            "wrong_s_per_observed_hour": 611.1745429003762,
+            "trips": 126,
+            "events_touched": 126,
+            "whole_events": 125,
+            "coverage": {
+              "all": 0.621227052623545,
+              "slow": 0.4368483171085053,
+              "upper": 0.7294334374059659,
+              "surface": 0.5393532851077024,
+              "other": 0.9117410975998336
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 148.358273180693,
+              "upper": 598.9962875288708
+            }
+          },
+          "endpoint_margin": {
+            "observed_s": 4402.140844719355,
+            "eligible_s": 7086.202743631955,
+            "wrong_s": 703.5939672339431,
+            "wrong_s_per_observed_hour": 575.3878331904382,
+            "trips": 120,
+            "events_touched": 120,
+            "whole_events": 119,
+            "coverage": {
+              "all": 0.6212270526235447,
+              "slow": 0.4675234186427705,
+              "upper": 0.6730088564094243,
+              "surface": 0.58204663482065,
+              "other": 0.8634082581219817
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 322.4919740422538,
+              "upper": 381.1019931916893
+            }
+          },
+          "whole_route_margin": {
+            "observed_s": 4402.140844719357,
+            "eligible_s": 7086.202743631955,
+            "wrong_s": 707.4716482756176,
+            "wrong_s_per_observed_hour": 578.558938396391,
+            "trips": 121,
+            "events_touched": 121,
+            "whole_events": 120,
+            "coverage": {
+              "all": 0.6212270526235449,
+              "slow": 0.46319158513710607,
+              "upper": 0.6916827167268453,
+              "surface": 0.5679171608406612,
+              "other": 0.8702336573220524
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 301.828614428326,
+              "upper": 405.6430338472916
+            }
+          },
+          "calibrated_risk": {
+            "observed_s": 4402.140844719356,
+            "eligible_s": 7086.202743631955,
+            "wrong_s": 656.727109441281,
+            "wrong_s_per_observed_hour": 537.0608704682038,
+            "trips": 112,
+            "events_touched": 112,
+            "whole_events": 111,
+            "coverage": {
+              "all": 0.6212270526235448,
+              "slow": 0.5275980842458844,
+              "upper": 0.6253127596387831,
+              "surface": 0.6181356248212377,
+              "other": 0.7687523637955176
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 264.5992522617363,
+              "upper": 392.12785717954466
+            }
+          },
+          "expected_wrong_seconds": {
+            "observed_s": 4402.140844719363,
+            "eligible_s": 7086.202743631955,
+            "wrong_s": 914.582815695598,
+            "wrong_s_per_observed_hour": 747.9311209348756,
+            "trips": 135,
+            "events_touched": 135,
+            "whole_events": 134,
+            "coverage": {
+              "all": 0.6212270526235457,
+              "slow": 0.3808335904407606,
+              "upper": 0.6738299531553741,
+              "surface": 0.5814253564716774,
+              "other": 0.9999999999999997
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 345.5778849222961,
+              "upper": 569.0049307733019
+            }
+          },
+          "duration_only": {
+            "observed_s": 4402.140844719353,
+            "eligible_s": 7086.202743631955,
+            "wrong_s": 967.3338953518137,
+            "wrong_s_per_observed_hour": 791.0701056836679,
+            "trips": 136,
+            "events_touched": 136,
+            "whole_events": 135,
+            "coverage": {
+              "all": 0.6212270526235443,
+              "slow": 0.3808335904407594,
+              "upper": 0.748193606123459,
+              "surface": 0.525158506350214,
+              "other": 0.9999999999999997
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 243.2199377172506,
+              "upper": 724.1139576345631
+            }
+          }
+        }
+      },
+      {
+        "group": 2,
+        "train_events": 563,
+        "test_events": 152,
+        "test_corridors": 8,
+        "equal_time_80": {
+          "distance": {
+            "observed_s": 5298.618869962506,
+            "eligible_s": 7586.927410795081,
+            "wrong_s": 1263.1587951658305,
+            "wrong_s_per_observed_hour": 858.2182969180358,
+            "trips": 131,
+            "events_touched": 131,
+            "whole_events": 130,
+            "coverage": {
+              "all": 0.698387974876806,
+              "other": 0.9054292291547005,
+              "surface": 0.6885600812748197,
+              "upper": 0.7128074621829701,
+              "slow": 0.5927641909316855
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 857.0104094424818,
+              "surface": 406.1483857233487
+            }
+          },
+          "endpoint_margin": {
+            "observed_s": 5298.6188699625,
+            "eligible_s": 7586.927410795081,
+            "wrong_s": 1034.9272038777574,
+            "wrong_s_per_observed_hour": 703.1526564556048,
+            "trips": 115,
+            "events_touched": 115,
+            "whole_events": 114,
+            "coverage": {
+              "all": 0.6983879748768052,
+              "other": 0.7456675644112106,
+              "surface": 0.7496894651089042,
+              "upper": 0.6231184189427059,
+              "slow": 0.6742679067898273
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 513.953600402236,
+              "surface": 520.9736034755214
+            }
+          },
+          "whole_route_margin": {
+            "observed_s": 5298.618869962504,
+            "eligible_s": 7586.927410795081,
+            "wrong_s": 882.4434650056735,
+            "wrong_s_per_observed_hour": 599.5517986827585,
+            "trips": 110,
+            "events_touched": 110,
+            "whole_events": 109,
+            "coverage": {
+              "all": 0.6983879748768057,
+              "other": 0.7087251586134615,
+              "surface": 0.7919481102119726,
+              "upper": 0.561116527050403,
+              "slow": 0.6931143763111002
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 397.3035918508379,
+              "surface": 485.1398731548355
+            }
+          },
+          "calibrated_risk": {
+            "observed_s": 5298.618869962499,
+            "eligible_s": 7586.927410795081,
+            "wrong_s": 1056.4806762617109,
+            "wrong_s_per_observed_hour": 717.7965669701164,
+            "trips": 115,
+            "events_touched": 115,
+            "whole_events": 114,
+            "coverage": {
+              "all": 0.698387974876805,
+              "other": 0.7401732194863004,
+              "surface": 0.761651393399097,
+              "upper": 0.6055678755482565,
+              "slow": 0.6770708916504662
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 557.7776463856809,
+              "surface": 498.70302987603003
+            }
+          },
+          "expected_wrong_seconds": {
+            "observed_s": 5298.6188699625,
+            "eligible_s": 7586.927410795081,
+            "wrong_s": 1267.513280140986,
+            "wrong_s_per_observed_hour": 861.1768312635485,
+            "trips": 136,
+            "events_touched": 136,
+            "whole_events": 135,
+            "coverage": {
+              "all": 0.6983879748768052,
+              "other": 1.0,
+              "surface": 0.7361260277830125,
+              "upper": 0.6430186966898249,
+              "slow": 0.544518141118443
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 552.8578064408696,
+              "upper": 714.6554737001162
+            }
+          },
+          "duration_only": {
+            "observed_s": 5298.618869962503,
+            "eligible_s": 7586.927410795081,
+            "wrong_s": 1328.873382045305,
+            "wrong_s_per_observed_hour": 902.8662549184168,
+            "trips": 141,
+            "events_touched": 141,
+            "whole_events": 140,
+            "coverage": {
+              "all": 0.6983879748768056,
+              "other": 1.0,
+              "surface": 0.6592663775576281,
+              "upper": 0.755787189681771,
+              "slow": 0.5445181411184433
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 880.9893094336823,
+              "surface": 447.8840726116228
+            }
+          }
+        }
+      },
+      {
+        "group": 3,
+        "train_events": 573,
+        "test_events": 142,
+        "test_corridors": 8,
+        "equal_time_80": {
+          "distance": {
+            "observed_s": 4281.327992492477,
+            "eligible_s": 6859.999404901358,
+            "wrong_s": 997.293056565509,
+            "wrong_s_per_observed_hour": 838.5844321975621,
+            "trips": 123,
+            "events_touched": 123,
+            "whole_events": 122,
+            "coverage": {
+              "all": 0.6241003445909249,
+              "slow": 0.444982028462122,
+              "upper": 0.6886596393111675,
+              "other": 0.9043912085477204,
+              "surface": 0.5692422833913137
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 561.888040209055,
+              "surface": 435.405016356454
+            }
+          },
+          "endpoint_margin": {
+            "observed_s": 4281.32799249248,
+            "eligible_s": 6859.999404901358,
+            "wrong_s": 631.9029383084143,
+            "wrong_s_per_observed_hour": 531.3422802222475,
+            "trips": 108,
+            "events_touched": 108,
+            "whole_events": 107,
+            "coverage": {
+              "all": 0.6241003445909253,
+              "slow": 0.5451802574261068,
+              "upper": 0.6884772921553747,
+              "other": 0.7475973709869626,
+              "surface": 0.5693972294990033
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 318.35472338288037,
+              "surface": 313.5482149255339
+            }
+          },
+          "whole_route_margin": {
+            "observed_s": 4281.327992492479,
+            "eligible_s": 6859.999404901358,
+            "wrong_s": 628.9930462313536,
+            "wrong_s_per_observed_hour": 528.8954666410905,
+            "trips": 106,
+            "events_touched": 106,
+            "whole_events": 105,
+            "coverage": {
+              "all": 0.6241003445909252,
+              "slow": 0.5451802574261069,
+              "upper": 0.6835491858041368,
+              "other": 0.7475973709869629,
+              "surface": 0.5735847963084909
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 346.16516297688355,
+              "upper": 282.82788325447
+            }
+          },
+          "calibrated_risk": {
+            "observed_s": 4281.327992492481,
+            "eligible_s": 6859.999404901358,
+            "wrong_s": 528.6745895635133,
+            "wrong_s_per_observed_hour": 444.54162955187104,
+            "trips": 102,
+            "events_touched": 102,
+            "whole_events": 101,
+            "coverage": {
+              "all": 0.6241003445909254,
+              "slow": 0.5940530393877009,
+              "upper": 0.6577252158140229,
+              "other": 0.6711194619933519,
+              "surface": 0.59552823500734
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 226.83037048476393,
+              "upper": 301.8442190787494
+            }
+          },
+          "expected_wrong_seconds": {
+            "observed_s": 4281.327992492481,
+            "eligible_s": 6859.999404901358,
+            "wrong_s": 809.9452180634269,
+            "wrong_s_per_observed_hour": 681.0510173809015,
+            "trips": 131,
+            "events_touched": 131,
+            "whole_events": 130,
+            "coverage": {
+              "all": 0.6241003445909254,
+              "slow": 0.3838837625740066,
+              "upper": 0.6670753605275809,
+              "other": 1.0000000000000004,
+              "surface": 0.5875831232593836
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 428.91375167538996,
+              "surface": 381.03146638803685
+            }
+          },
+          "duration_only": {
+            "observed_s": 4281.327992492477,
+            "eligible_s": 6859.999404901358,
+            "wrong_s": 967.6059327821524,
+            "wrong_s_per_observed_hour": 813.6216996511438,
+            "trips": 132,
+            "events_touched": 132,
+            "whole_events": 131,
+            "coverage": {
+              "all": 0.6241003445909249,
+              "slow": 0.38388376257400614,
+              "upper": 0.6133185307794384,
+              "other": 1.0,
+              "surface": 0.633261990554939
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 499.58396837434873,
+              "surface": 468.02196440780364
+            }
+          }
+        }
+      },
+      {
+        "group": 4,
+        "train_events": 592,
+        "test_events": 123,
+        "test_corridors": 8,
+        "equal_time_80": {
+          "distance": {
+            "observed_s": 3994.8871933442388,
+            "eligible_s": 6238.883365356481,
+            "wrong_s": 790.1493175497463,
+            "wrong_s_per_observed_hour": 712.0445222879598,
+            "trips": 105,
+            "events_touched": 105,
+            "whole_events": 104,
+            "coverage": {
+              "all": 0.640320865032869,
+              "other": 0.8635433079131692,
+              "upper": 0.5873514169668007,
+              "slow": 0.5198125696805889,
+              "surface": 0.6859212250824337
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 598.2667109916983,
+              "surface": 191.88260655804797
+            }
+          },
+          "endpoint_margin": {
+            "observed_s": 3994.8871933442383,
+            "eligible_s": 6238.883365356481,
+            "wrong_s": 559.6498021996908,
+            "wrong_s_per_observed_hour": 504.32945673048886,
+            "trips": 95,
+            "events_touched": 95,
+            "whole_events": 94,
+            "coverage": {
+              "all": 0.640320865032869,
+              "other": 0.7817681329689331,
+              "upper": 0.6233667844661454,
+              "slow": 0.5639595058376702,
+              "surface": 0.6549163008242258
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 367.7671956416429,
+              "surface": 191.88260655804794
+            }
+          },
+          "whole_route_margin": {
+            "observed_s": 3994.887193344239,
+            "eligible_s": 6238.883365356481,
+            "wrong_s": 546.4695865163792,
+            "wrong_s_per_observed_hour": 492.4520809340019,
+            "trips": 97,
+            "events_touched": 97,
+            "whole_events": 96,
+            "coverage": {
+              "all": 0.6403208650328691,
+              "other": 0.8077815937914363,
+              "upper": 0.6434097727003033,
+              "slow": 0.5499159456136915,
+              "surface": 0.6376616849406167
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 191.88260655804794,
+              "upper": 354.5869799583313
+            }
+          },
+          "calibrated_risk": {
+            "observed_s": 3994.8871933442388,
+            "eligible_s": 6238.883365356481,
+            "wrong_s": 497.7830170287189,
+            "wrong_s_per_observed_hour": 448.57808858508366,
+            "trips": 91,
+            "events_touched": 91,
+            "whole_events": 90,
+            "coverage": {
+              "all": 0.640320865032869,
+              "other": 0.7264022712672837,
+              "upper": 0.6413543283500988,
+              "slow": 0.5938491778987973,
+              "surface": 0.6394311767109343
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 152.97158556658735,
+              "upper": 344.81143146213157
+            }
+          },
+          "expected_wrong_seconds": {
+            "observed_s": 3994.887193344237,
+            "eligible_s": 6238.883365356481,
+            "wrong_s": 757.7587979780495,
+            "wrong_s_per_observed_hour": 682.8557455304131,
+            "trips": 114,
+            "events_touched": 114,
+            "whole_events": 113,
+            "coverage": {
+              "all": 0.6403208650328688,
+              "other": 0.9999999999999998,
+              "upper": 0.6985011645731267,
+              "slow": 0.44614540996039487,
+              "surface": 0.5902345850414641
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 643.6481202492273,
+              "surface": 114.11067772882222
+            }
+          },
+          "duration_only": {
+            "observed_s": 3994.887193344238,
+            "eligible_s": 6238.883365356481,
+            "wrong_s": 753.2957130162279,
+            "wrong_s_per_observed_hour": 678.8338282434049,
+            "trips": 116,
+            "events_touched": 116,
+            "whole_events": 115,
+            "coverage": {
+              "all": 0.6403208650328689,
+              "other": 0.9999999999999998,
+              "upper": 0.6479152141713507,
+              "slow": 0.44614540996039503,
+              "surface": 0.6337830386499151
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 561.41310645818,
+              "surface": 191.88260655804794
+            }
+          }
+        }
+      }
+    ],
+    "comparison": {
+      "1.0": {
+        "equal_observed_time": {
+          "distance": {
+            "observed_s": 28801.973979531005,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 6344.581558255855,
+            "wrong_s_per_observed_hour": 793.0183405468447,
+            "trips": 715,
+            "events_touched": 715,
+            "whole_events": 715,
+            "coverage": {
+              "all": 0.8137847767506394,
+              "other": 0.9999999999999989,
+              "upper": 0.8528308477580516,
+              "surface": 0.7868224516880054,
+              "slow": 0.7059747733545098
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3932.6708679237704,
+              "surface": 2411.9106903320853
+            }
+          },
+          "endpoint_margin": {
+            "observed_s": 28801.973979530994,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 6344.581558255854,
+            "wrong_s_per_observed_hour": 793.0183405468449,
+            "trips": 715,
+            "events_touched": 715,
+            "whole_events": 715,
+            "coverage": {
+              "all": 0.8137847767506391,
+              "other": 1.0000000000000002,
+              "upper": 0.852830847758052,
+              "surface": 0.786822451688005,
+              "slow": 0.7059747733545099
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3932.6708679237695,
+              "surface": 2411.910690332085
+            }
+          },
+          "whole_route_margin": {
+            "observed_s": 28801.973979531016,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 6344.581558255855,
+            "wrong_s_per_observed_hour": 793.0183405468445,
+            "trips": 715,
+            "events_touched": 715,
+            "whole_events": 715,
+            "coverage": {
+              "all": 0.8137847767506398,
+              "other": 1.0000000000000004,
+              "upper": 0.8528308477580522,
+              "surface": 0.786822451688005,
+              "slow": 0.7059747733545099
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3932.6708679237695,
+              "surface": 2411.9106903320862
+            }
+          },
+          "calibrated_risk": {
+            "observed_s": 28801.973979531005,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 6344.581558255855,
+            "wrong_s_per_observed_hour": 793.0183405468447,
+            "trips": 715,
+            "events_touched": 715,
+            "whole_events": 715,
+            "coverage": {
+              "all": 0.8137847767506394,
+              "other": 1.0000000000000002,
+              "upper": 0.852830847758052,
+              "surface": 0.7868224516880048,
+              "slow": 0.7059747733545096
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 2411.910690332085,
+              "upper": 3932.67086792377
+            }
+          },
+          "expected_wrong_seconds": {
+            "observed_s": 28801.973979530994,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 6344.581558255857,
+            "wrong_s_per_observed_hour": 793.0183405468453,
+            "trips": 715,
+            "events_touched": 715,
+            "whole_events": 715,
+            "coverage": {
+              "all": 0.8137847767506391,
+              "other": 1.0000000000000002,
+              "upper": 0.8528308477580521,
+              "surface": 0.786822451688005,
+              "slow": 0.7059747733545098
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 2411.9106903320853,
+              "upper": 3932.6708679237713
+            }
+          },
+          "duration_only": {
+            "observed_s": 28801.973979530965,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 6344.581558255855,
+            "wrong_s_per_observed_hour": 793.0183405468458,
+            "trips": 715,
+            "events_touched": 715,
+            "whole_events": 714,
+            "coverage": {
+              "all": 0.8137847767506383,
+              "other": 1.0000000000000007,
+              "upper": 0.8528308477580516,
+              "surface": 0.7868224516880048,
+              "slow": 0.7059747733545091
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3932.67086792377,
+              "surface": 2411.9106903320853
+            }
+          }
+        },
+        "frozen_threshold": {
+          "distance": {
+            "observed_s": 28801.97397953102,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 6344.581558255855,
+            "wrong_s_per_observed_hour": 793.0183405468443,
+            "trips": 715,
+            "events_touched": 715,
+            "whole_events": 715,
+            "coverage": {
+              "all": 0.8137847767506399,
+              "other": 0.9999999999999994,
+              "upper": 0.8528308477580517,
+              "surface": 0.7868224516880051,
+              "slow": 0.7059747733545096
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3932.6708679237704,
+              "surface": 2411.9106903320853
+            }
+          },
+          "endpoint_margin": {
+            "observed_s": 28801.97397953102,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 6344.581558255855,
+            "wrong_s_per_observed_hour": 793.0183405468443,
+            "trips": 715,
+            "events_touched": 715,
+            "whole_events": 715,
+            "coverage": {
+              "all": 0.8137847767506399,
+              "other": 0.9999999999999994,
+              "upper": 0.8528308477580517,
+              "surface": 0.7868224516880051,
+              "slow": 0.7059747733545096
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3932.6708679237704,
+              "surface": 2411.9106903320853
+            }
+          },
+          "whole_route_margin": {
+            "observed_s": 28801.97397953102,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 6344.581558255855,
+            "wrong_s_per_observed_hour": 793.0183405468443,
+            "trips": 715,
+            "events_touched": 715,
+            "whole_events": 715,
+            "coverage": {
+              "all": 0.8137847767506399,
+              "other": 0.9999999999999994,
+              "upper": 0.8528308477580517,
+              "surface": 0.7868224516880051,
+              "slow": 0.7059747733545096
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3932.6708679237704,
+              "surface": 2411.9106903320853
+            }
+          },
+          "calibrated_risk": {
+            "observed_s": 28801.97397953102,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 6344.581558255855,
+            "wrong_s_per_observed_hour": 793.0183405468443,
+            "trips": 715,
+            "events_touched": 715,
+            "whole_events": 715,
+            "coverage": {
+              "all": 0.8137847767506399,
+              "other": 0.9999999999999994,
+              "upper": 0.8528308477580517,
+              "surface": 0.7868224516880051,
+              "slow": 0.7059747733545096
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3932.6708679237704,
+              "surface": 2411.9106903320853
+            }
+          },
+          "expected_wrong_seconds": {
+            "observed_s": 28801.97397953102,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 6344.581558255855,
+            "wrong_s_per_observed_hour": 793.0183405468443,
+            "trips": 715,
+            "events_touched": 715,
+            "whole_events": 715,
+            "coverage": {
+              "all": 0.8137847767506399,
+              "other": 0.9999999999999994,
+              "upper": 0.8528308477580517,
+              "surface": 0.7868224516880051,
+              "slow": 0.7059747733545096
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3932.6708679237704,
+              "surface": 2411.9106903320853
+            }
+          },
+          "duration_only": {
+            "observed_s": 28801.97397953102,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 6344.581558255855,
+            "wrong_s_per_observed_hour": 793.0183405468443,
+            "trips": 715,
+            "events_touched": 715,
+            "whole_events": 715,
+            "coverage": {
+              "all": 0.8137847767506399,
+              "other": 0.9999999999999994,
+              "upper": 0.8528308477580517,
+              "surface": 0.7868224516880051,
+              "slow": 0.7059747733545096
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3932.6708679237704,
+              "surface": 2411.9106903320853
+            }
+          }
+        },
+        "paired_by_trip": {
+          "delta_s_per_hour": 0.0,
+          "clusters": 715,
+          "interval_95_s_per_hour": [
+            0.0,
+            0.0
+          ]
+        },
+        "paired_by_corridor": {
+          "delta_s_per_hour": 9.992007221626409e-14,
+          "clusters": 8,
+          "interval_95_s_per_hour": [
+            -1.9984014443252818e-13,
+            3.9968028886505635e-13
+          ]
+        },
+        "route_margin_vs_distance_by_corridor": {
+          "delta_s_per_hour": 9.992007221626409e-14,
+          "clusters": 8,
+          "interval_95_s_per_hour": [
+            -1.4988010832439613e-13,
+            3.9968028886505635e-13
+          ]
+        }
+      },
+      "0.9": {
+        "equal_observed_time": {
+          "distance": {
+            "observed_s": 25921.776581577913,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 5395.272441810901,
+            "wrong_s_per_observed_hour": 749.2920375034313,
+            "trips": 659,
+            "events_touched": 659,
+            "whole_events": 658,
+            "coverage": {
+              "all": 0.7324062990755758,
+              "other": 0.9427335613225085,
+              "upper": 0.777590934049508,
+              "surface": 0.7012051363318935,
+              "slow": 0.6106365400759258
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3377.443232045716,
+              "surface": 2017.8292097651847
+            }
+          },
+          "endpoint_margin": {
+            "observed_s": 25921.776581577928,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 5239.301479803753,
+            "wrong_s_per_observed_hour": 727.6308885671818,
+            "trips": 631,
+            "events_touched": 631,
+            "whole_events": 630,
+            "coverage": {
+              "all": 0.7324062990755761,
+              "other": 0.8920889225539363,
+              "upper": 0.7692887515576962,
+              "surface": 0.7069380087387259,
+              "slow": 0.6399574440404988
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 2892.6519743607446,
+              "surface": 2346.649505443009
+            }
+          },
+          "whole_route_margin": {
+            "observed_s": 25921.776581577928,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 5269.8832527226805,
+            "wrong_s_per_observed_hour": 731.878065922548,
+            "trips": 639,
+            "events_touched": 639,
+            "whole_events": 638,
+            "coverage": {
+              "all": 0.7324062990755761,
+              "other": 0.9089737771262235,
+              "upper": 0.781110243780572,
+              "surface": 0.6987749616557533,
+              "slow": 0.6301818940236028
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 2992.5688076997467,
+              "surface": 2277.314445022934
+            }
+          },
+          "calibrated_risk": {
+            "observed_s": 25921.77658157791,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 5118.136193668874,
+            "wrong_s_per_observed_hour": 710.8035299672489,
+            "trips": 618,
+            "events_touched": 618,
+            "whole_events": 617,
+            "coverage": {
+              "all": 0.7324062990755756,
+              "other": 0.8492469503585655,
+              "upper": 0.745716033817891,
+              "surface": 0.7232155819211754,
+              "slow": 0.6647609648659392
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 2070.889067084124,
+              "upper": 3047.2471265847503
+            }
+          },
+          "expected_wrong_seconds": {
+            "observed_s": 25921.77658157793,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 5865.856428915296,
+            "wrong_s_per_observed_hour": 814.6464451476887,
+            "trips": 685,
+            "events_touched": 685,
+            "whole_events": 684,
+            "coverage": {
+              "all": 0.7324062990755762,
+              "other": 1.0000000000000002,
+              "upper": 0.7890551923649864,
+              "surface": 0.6932887685302475,
+              "slow": 0.5774819201658405
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 2411.9106903320853,
+              "upper": 3453.9457385832106
+            }
+          },
+          "duration_only": {
+            "observed_s": 25921.776581577862,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 5965.387726509721,
+            "wrong_s_per_observed_hour": 828.4692890493151,
+            "trips": 694,
+            "events_touched": 694,
+            "whole_events": 693,
+            "coverage": {
+              "all": 0.7324062990755743,
+              "other": 1.0000000000000007,
+              "upper": 0.7885523428864042,
+              "surface": 0.6936359991414001,
+              "slow": 0.5774819201658381
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3808.471761806912,
+              "surface": 2156.9159647028087
+            }
+          }
+        },
+        "frozen_threshold": {
+          "distance": {
+            "observed_s": 25876.935858042976,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 5344.68551003283,
+            "wrong_s_per_observed_hour": 743.5527893128742,
+            "trips": 658,
+            "events_touched": 658,
+            "whole_events": 658,
+            "coverage": {
+              "all": 0.7311393477819891,
+              "other": 0.9422944253866025,
+              "upper": 0.7784024403313989,
+              "surface": 0.698502956157832,
+              "slow": 0.6088903219696399
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3401.054605190275,
+              "surface": 1943.6309048425553
+            }
+          },
+          "endpoint_margin": {
+            "observed_s": 25879.709378385185,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 5239.301479803755,
+            "wrong_s_per_observed_hour": 728.8136451426573,
+            "trips": 630,
+            "events_touched": 630,
+            "whole_events": 630,
+            "coverage": {
+              "all": 0.731217712155004,
+              "other": 0.8924568609474626,
+              "upper": 0.769288751557696,
+              "surface": 0.7049286717121677,
+              "slow": 0.6378677009390776
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 2892.651974360745,
+              "surface": 2346.6495054430093
+            }
+          },
+          "whole_route_margin": {
+            "observed_s": 25943.420512747896,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 5275.599133283159,
+            "wrong_s_per_observed_hour": 732.0606344289542,
+            "trips": 640,
+            "events_touched": 640,
+            "whole_events": 640,
+            "coverage": {
+              "all": 0.7330178370801474,
+              "other": 0.910641596389114,
+              "upper": 0.7815024046700815,
+              "surface": 0.6995379852499113,
+              "slow": 0.6301818940236025
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 2998.2846882602257,
+              "surface": 2277.3144450229333
+            }
+          },
+          "calibrated_risk": {
+            "observed_s": 25907.94340361157,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 5169.573187021653,
+            "wrong_s_per_observed_hour": 718.3304048241688,
+            "trips": 619,
+            "events_touched": 619,
+            "whole_events": 619,
+            "coverage": {
+              "all": 0.7320154498354823,
+              "other": 0.8578442186216133,
+              "upper": 0.7454631608898501,
+              "surface": 0.7227294564578791,
+              "slow": 0.6591664112152725
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3027.075218578777,
+              "surface": 2142.4979684428763
+            }
+          },
+          "expected_wrong_seconds": {
+            "observed_s": 25931.091854278642,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 5865.856428915295,
+            "wrong_s_per_observed_hour": 814.3537982420409,
+            "trips": 685,
+            "events_touched": 685,
+            "whole_events": 685,
+            "coverage": {
+              "all": 0.7326694972549964,
+              "other": 0.9999999999999994,
+              "upper": 0.7890551923649862,
+              "surface": 0.6937337118811105,
+              "slow": 0.5778974979204746
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3453.9457385832093,
+              "surface": 2411.9106903320853
+            }
+          },
+          "duration_only": {
+            "observed_s": 25897.139457791054,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 5965.387726509722,
+            "wrong_s_per_observed_hour": 829.2574494737954,
+            "trips": 693,
+            "events_touched": 693,
+            "whole_events": 693,
+            "coverage": {
+              "all": 0.7317101899722581,
+              "other": 0.9999999999999994,
+              "upper": 0.7885523428864042,
+              "surface": 0.6924592086420182,
+              "slow": 0.5763827960808074
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3808.4717618069126,
+              "surface": 2156.9159647028096
+            }
+          }
+        },
+        "paired_by_trip": {
+          "delta_s_per_hour": 65.35440764425704,
+          "clusters": 711,
+          "interval_95_s_per_hour": [
+            -5.142606808165128,
+            135.37040477364394
+          ]
+        },
+        "paired_by_corridor": {
+          "delta_s_per_hour": 65.35440764425714,
+          "clusters": 8,
+          "interval_95_s_per_hour": [
+            5.111276498734019,
+            172.4146913249899
+          ]
+        },
+        "route_margin_vs_distance_by_corridor": {
+          "delta_s_per_hour": -17.413971580883413,
+          "clusters": 8,
+          "interval_95_s_per_hour": [
+            -98.89513012161957,
+            51.71058645563289
+          ]
+        }
+      },
+      "0.8": {
+        "equal_observed_time": {
+          "distance": {
+            "observed_s": 23041.579183624803,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 4956.401350829017,
+            "wrong_s_per_observed_hour": 774.384634003956,
+            "trips": 607,
+            "events_touched": 607,
+            "whole_events": 606,
+            "coverage": {
+              "all": 0.6510278214005115,
+              "other": 0.8800295722865189,
+              "upper": 0.6955410301332456,
+              "surface": 0.6202902958962165,
+              "slow": 0.5184463970146032
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3195.2898751375224,
+              "surface": 1761.1114756914951
+            }
+          },
+          "endpoint_margin": {
+            "observed_s": 23041.57918362481,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 4129.267399174728,
+            "wrong_s_per_observed_hour": 645.1538116620729,
+            "trips": 551,
+            "events_touched": 551,
+            "whole_events": 550,
+            "coverage": {
+              "all": 0.6510278214005117,
+              "other": 0.7836963714769897,
+              "upper": 0.6693996862422227,
+              "surface": 0.6383415720778862,
+              "slow": 0.5742188656947188
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 2142.893505574671,
+              "surface": 1986.3738936000568
+            }
+          },
+          "whole_route_margin": {
+            "observed_s": 23041.579183624814,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 3747.8995105004897,
+            "wrong_s_per_observed_hour": 585.5691630454985,
+            "trips": 541,
+            "events_touched": 541,
+            "whole_events": 540,
+            "coverage": {
+              "all": 0.6510278214005117,
+              "other": 0.7665428849817405,
+              "upper": 0.6784347235752521,
+              "surface": 0.632102644389618,
+              "slow": 0.584149941173073
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 2008.55033028807,
+              "surface": 1739.3491802124195
+            }
+          },
+          "calibrated_risk": {
+            "observed_s": 23041.579183624806,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 4101.559189309491,
+            "wrong_s_per_observed_hour": 640.8247005920408,
+            "trips": 532,
+            "events_touched": 532,
+            "whole_events": 531,
+            "coverage": {
+              "all": 0.6510278214005116,
+              "other": 0.7263044951393995,
+              "upper": 0.6461782865287095,
+              "surface": 0.6543765510484002,
+              "slow": 0.6074461082095807
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 1808.683248243023,
+              "upper": 2292.8759410664675
+            }
+          },
+          "expected_wrong_seconds": {
+            "observed_s": 23041.57918362482,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 5069.984066550724,
+            "wrong_s_per_observed_hour": 792.1307170019791,
+            "trips": 654,
+            "events_touched": 654,
+            "whole_events": 653,
+            "coverage": {
+              "all": 0.651027821400512,
+              "other": 1.0000000000000002,
+              "upper": 0.7061928472383234,
+              "surface": 0.612934939828758,
+              "slow": 0.4489890669771695
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 1869.00315477604,
+              "upper": 3200.9809117746836
+            }
+          },
+          "duration_only": {
+            "observed_s": 23041.57918362477,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 5639.871752688063,
+            "wrong_s_per_observed_hour": 881.1695651531724,
+            "trips": 667,
+            "events_touched": 667,
+            "whole_events": 666,
+            "coverage": {
+              "all": 0.6510278214005105,
+              "other": 1.0000000000000007,
+              "upper": 0.7298943138661527,
+              "surface": 0.5965684621987953,
+              "slow": 0.44898906697716795
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3587.9295218145007,
+              "surface": 2051.942230873562
+            }
+          }
+        },
+        "frozen_threshold": {
+          "distance": {
+            "observed_s": 23200.994083276888,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 4982.098415695273,
+            "wrong_s_per_observed_hour": 773.0511129017011,
+            "trips": 609,
+            "events_touched": 609,
+            "whole_events": 609,
+            "coverage": {
+              "all": 0.6555320063781208,
+              "other": 0.8847131980733259,
+              "upper": 0.7065680474725934,
+              "surface": 0.6202902958962163,
+              "slow": 0.5228466940612937
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3220.986940003777,
+              "surface": 1761.1114756914956
+            }
+          },
+          "endpoint_margin": {
+            "observed_s": 23041.95610694494,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 4114.939901086901,
+            "wrong_s_per_observed_hour": 642.904776623887,
+            "trips": 550,
+            "events_touched": 550,
+            "whole_events": 550,
+            "coverage": {
+              "all": 0.6510384711726469,
+              "other": 0.7837254161070517,
+              "upper": 0.6693996862422226,
+              "surface": 0.6383595757939838,
+              "slow": 0.5742188656947186
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 2142.8935055746706,
+              "surface": 1972.0463955122307
+            }
+          },
+          "whole_route_margin": {
+            "observed_s": 23099.952715439053,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 3753.888216193647,
+            "wrong_s_per_observed_hour": 585.0227376987197,
+            "trips": 544,
+            "events_touched": 544,
+            "whole_events": 544,
+            "coverage": {
+              "all": 0.652677135145096,
+              "other": 0.7710409819327185,
+              "upper": 0.6824919599894342,
+              "surface": 0.6320892250584206,
+              "slow": 0.5841499411730728
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 2014.5850572852992,
+              "surface": 1739.3031589083482
+            }
+          },
+          "calibrated_risk": {
+            "observed_s": 22884.283511362675,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 3877.562118286746,
+            "wrong_s_per_observed_hour": 609.9917272437718,
+            "trips": 519,
+            "events_touched": 519,
+            "whole_events": 519,
+            "coverage": {
+              "all": 0.646583514089261,
+              "other": 0.7033968744634042,
+              "upper": 0.6420245916920673,
+              "surface": 0.649731568283628,
+              "slow": 0.6136912055658065
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 2264.2776834966517,
+              "surface": 1613.2844347900948
+            }
+          },
+          "expected_wrong_seconds": {
+            "observed_s": 23085.97990422603,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 4917.1813265629835,
+            "wrong_s_per_observed_hour": 766.7793547886745,
+            "trips": 653,
+            "events_touched": 653,
+            "whole_events": 653,
+            "coverage": {
+              "all": 0.6522823406403288,
+              "other": 0.9999999999999994,
+              "upper": 0.7228237349034107,
+              "surface": 0.6035716777382522,
+              "slow": 0.4509698948460293
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3200.980911774683,
+              "surface": 1716.2004147883001
+            }
+          },
+          "duration_only": {
+            "observed_s": 23020.74924270798,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 5639.871752688064,
+            "wrong_s_per_observed_hour": 881.966876734403,
+            "trips": 666,
+            "events_touched": 666,
+            "whole_events": 666,
+            "coverage": {
+              "all": 0.6504392822666739,
+              "other": 0.9999999999999994,
+              "upper": 0.7231630398946067,
+              "surface": 0.6002216408407728,
+              "slow": 0.4480597908997526
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3587.929521814501,
+              "surface": 2051.9422308735625
+            }
+          }
+        },
+        "paired_by_trip": {
+          "delta_s_per_hour": 17.746082998022807,
+          "clusters": 704,
+          "interval_95_s_per_hour": [
+            -89.8241120247367,
+            126.31205238538259
+          ]
+        },
+        "paired_by_corridor": {
+          "delta_s_per_hour": 17.746082998022807,
+          "clusters": 8,
+          "interval_95_s_per_hour": [
+            -86.61058667208466,
+            151.55952345961353
+          ]
+        },
+        "route_margin_vs_distance_by_corridor": {
+          "delta_s_per_hour": -188.8154709584573,
+          "clusters": 8,
+          "interval_95_s_per_hour": [
+            -387.49824409207537,
+            -62.311668676158035
+          ]
+        }
+      },
+      "0.5": {
+        "equal_observed_time": {
+          "distance": {
+            "observed_s": 14400.986989765486,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 3299.2893481813035,
+            "wrong_s_per_observed_hour": 824.7658068085035,
+            "trips": 425,
+            "events_touched": 425,
+            "whole_events": 424,
+            "coverage": {
+              "all": 0.4068923883753192,
+              "other": 0.66384231426058,
+              "upper": 0.4531823245397664,
+              "surface": 0.37492798648306624,
+              "slow": 0.25813026302947806
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 2134.223720055229,
+              "surface": 1165.0656281260747
+            }
+          },
+          "endpoint_margin": {
+            "observed_s": 14400.986989765475,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 1601.72422574279,
+            "wrong_s_per_observed_hour": 400.4036123893442,
+            "trips": 316,
+            "events_touched": 316,
+            "whole_events": 315,
+            "coverage": {
+              "all": 0.40689238837531894,
+              "other": 0.4470919823363226,
+              "upper": 0.4063125314519437,
+              "surface": 0.4072927946250261,
+              "slow": 0.38361868236012836
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 827.6260408625915,
+              "surface": 774.0981848801985
+            }
+          },
+          "whole_route_margin": {
+            "observed_s": 14400.986989765508,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 989.5131705713871,
+            "wrong_s_per_observed_hour": 247.3613382602603,
+            "trips": 278,
+            "events_touched": 278,
+            "whole_events": 277,
+            "coverage": {
+              "all": 0.4068923883753199,
+              "other": 0.34993855165319715,
+              "upper": 0.36461428158239145,
+              "surface": 0.43608651800150544,
+              "slow": 0.4398660262084216
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 352.3346156916166,
+              "surface": 637.1785548797706
+            }
+          },
+          "calibrated_risk": {
+            "observed_s": 14400.986989765493,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 1527.679990333312,
+            "wrong_s_per_observed_hour": 381.8938222156869,
+            "trips": 287,
+            "events_touched": 287,
+            "whole_events": 286,
+            "coverage": {
+              "all": 0.40689238837531944,
+              "other": 0.37430864961395627,
+              "upper": 0.3669930383638428,
+              "surface": 0.4344439247281825,
+              "slow": 0.4257568663982419
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 887.2054511700511,
+              "upper": 640.4745391632608
+            }
+          },
+          "expected_wrong_seconds": {
+            "observed_s": 14400.986989765479,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 1949.8479924174899,
+            "wrong_s_per_observed_hour": 487.42858928291247,
+            "trips": 405,
+            "events_touched": 405,
+            "whole_events": 404,
+            "coverage": {
+              "all": 0.40689238837531905,
+              "other": 0.6072349423086297,
+              "upper": 0.46090124167623764,
+              "surface": 0.36959787393664467,
+              "slow": 0.29090331378169
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 535.526886311788,
+              "upper": 1414.321106105702
+            }
+          },
+          "duration_only": {
+            "observed_s": 14400.986989765499,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 4540.3408573932165,
+            "wrong_s_per_observed_hour": 1135.007419854751,
+            "trips": 559,
+            "events_touched": 559,
+            "whole_events": 558,
+            "coverage": {
+              "all": 0.4068923883753196,
+              "other": 1.0000000000000007,
+              "upper": 0.549921614709561,
+              "surface": 0.30812699676527255,
+              "slow": 0.06351050741115674
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3008.5649994526525,
+              "surface": 1531.775857940564
+            }
+          }
+        },
+        "frozen_threshold": {
+          "distance": {
+            "observed_s": 14157.654910819345,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 3290.855381708947,
+            "wrong_s_per_observed_hour": 836.7967328472329,
+            "trips": 421,
+            "events_touched": 421,
+            "whole_events": 421,
+            "coverage": {
+              "all": 0.40001716719491737,
+              "other": 0.6594795453674125,
+              "upper": 0.44292124747661843,
+              "surface": 0.3703907866341455,
+              "slow": 0.24980044815424965
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 2125.789753582872,
+              "surface": 1165.0656281260747
+            }
+          },
+          "endpoint_margin": {
+            "observed_s": 14323.236028846695,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 1601.7242257427902,
+            "wrong_s_per_observed_hour": 402.57712719814333,
+            "trips": 314,
+            "events_touched": 314,
+            "whole_events": 314,
+            "coverage": {
+              "all": 0.40469557546178725,
+              "other": 0.44721552294111433,
+              "upper": 0.40785698198157,
+              "surface": 0.40251254223866656,
+              "slow": 0.3800784920560396
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 827.6260408625915,
+              "surface": 774.0981848801987
+            }
+          },
+          "whole_route_margin": {
+            "observed_s": 14444.2657462279,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 1003.7321737407349,
+            "wrong_s_per_observed_hour": 250.16403664618875,
+            "trips": 278,
+            "events_touched": 278,
+            "whole_events": 278,
+            "coverage": {
+              "all": 0.40811520710263427,
+              "other": 0.34918775574058913,
+              "upper": 0.36394031524460824,
+              "surface": 0.43861911602746956,
+              "slow": 0.44223147654941347
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 366.55361886096426,
+              "surface": 637.1785548797706
+            }
+          },
+          "calibrated_risk": {
+            "observed_s": 14376.667656934722,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 1093.0819855392785,
+            "wrong_s_per_observed_hour": 273.7139956103299,
+            "trips": 290,
+            "events_touched": 290,
+            "whole_events": 290,
+            "coverage": {
+              "all": 0.406205258289983,
+              "other": 0.3871874682931368,
+              "upper": 0.4075447572120811,
+              "surface": 0.4052802995316024,
+              "slow": 0.4172156792876332
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 728.8409780823159,
+              "surface": 364.2410074569627
+            }
+          },
+          "expected_wrong_seconds": {
+            "observed_s": 14548.371948517472,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 1986.4226478358391,
+            "wrong_s_per_observed_hour": 491.5410162398099,
+            "trips": 415,
+            "events_touched": 415,
+            "whole_events": 415,
+            "coverage": {
+              "all": 0.4110566736371428,
+              "other": 0.6267208628920935,
+              "upper": 0.4649419781984045,
+              "surface": 0.37384747280861585,
+              "slow": 0.2861970806871907
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 1414.3211061057023,
+              "surface": 572.1015417301369
+            }
+          },
+          "duration_only": {
+            "observed_s": 14248.28904082438,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 4540.340857393217,
+            "wrong_s_per_observed_hour": 1147.1712175253483,
+            "trips": 556,
+            "events_touched": 556,
+            "whole_events": 556,
+            "coverage": {
+              "all": 0.40257798734233347,
+              "other": 0.9999999999999994,
+              "upper": 0.5542898476065554,
+              "surface": 0.2978170117367674,
+              "slow": 0.05669826768430878
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3008.5649994526534,
+              "surface": 1531.7758579405638
+            }
+          }
+        },
+        "paired_by_trip": {
+          "delta_s_per_hour": -337.33721752559177,
+          "clusters": 581,
+          "interval_95_s_per_hour": [
+            -520.1617658774519,
+            -160.14217606222326
+          ]
+        },
+        "paired_by_corridor": {
+          "delta_s_per_hour": -337.3372175255916,
+          "clusters": 8,
+          "interval_95_s_per_hour": [
+            -510.3497596236787,
+            -126.17226407009574
+          ]
+        },
+        "route_margin_vs_distance_by_corridor": {
+          "delta_s_per_hour": -577.4044685482435,
+          "clusters": 8,
+          "interval_95_s_per_hour": [
+            -907.9415650712336,
+            -317.33452776773925
+          ]
+        }
+      },
+      "0.2": {
+        "equal_observed_time": {
+          "distance": {
+            "observed_s": 5760.394795906206,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 1824.7422245462803,
+            "wrong_s_per_observed_hour": 1140.3857272135433,
+            "trips": 200,
+            "events_touched": 200,
+            "whole_events": 199,
+            "coverage": {
+              "all": 0.16275695535012802,
+              "other": 0.3302977619710746,
+              "upper": 0.2045041663923839,
+              "surface": 0.13392942301362273,
+              "slow": 0.06575857564941516
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 1249.9816931562975,
+              "surface": 574.7605313899829
+            }
+          },
+          "endpoint_margin": {
+            "observed_s": 5760.394795906202,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 327.85688131128137,
+            "wrong_s_per_observed_hour": 204.89650701709158,
+            "trips": 126,
+            "events_touched": 126,
+            "whole_events": 125,
+            "coverage": {
+              "all": 0.1627569553501279,
+              "other": 0.17214627275146316,
+              "upper": 0.16925195271351534,
+              "surface": 0.15827199116104584,
+              "slow": 0.1573209747505732
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 225.49893410623585,
+              "surface": 102.3579472050455
+            }
+          },
+          "whole_route_margin": {
+            "observed_s": 5760.394795906202,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 124.19910611685789,
+            "wrong_s_per_observed_hour": 77.61912123426774,
+            "trips": 86,
+            "events_touched": 86,
+            "whole_events": 85,
+            "coverage": {
+              "all": 0.1627569553501279,
+              "other": 0.07325341732474337,
+              "upper": 0.16801631535539938,
+              "surface": 0.159125230814857,
+              "slow": 0.21457536509185365
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 124.19910611685789
+            }
+          },
+          "calibrated_risk": {
+            "observed_s": 5760.3947959062,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 226.5570533219034,
+            "wrong_s_per_observed_hour": 141.58845371822207,
+            "trips": 122,
+            "events_touched": 122,
+            "whole_events": 121,
+            "coverage": {
+              "all": 0.16275695535012785,
+              "other": 0.16781561361247962,
+              "upper": 0.15093440080060233,
+              "surface": 0.17092073599721277,
+              "slow": 0.1598282261360093
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 102.3579472050455,
+              "upper": 124.19910611685789
+            }
+          },
+          "expected_wrong_seconds": {
+            "observed_s": 5760.394795906195,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 139.30425787734475,
+            "wrong_s_per_observed_hour": 87.05919405295701,
+            "trips": 143,
+            "events_touched": 143,
+            "whole_events": 142,
+            "coverage": {
+              "all": 0.1627569553501277,
+              "other": 0.21503270856445214,
+              "upper": 0.16822197307179687,
+              "surface": 0.1589832188259913,
+              "slow": 0.13249171154659323
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 120.08220028553757,
+              "upper": 19.22205759180717
+            }
+          },
+          "duration_only": {
+            "observed_s": 5760.394795906193,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 2009.4432598925623,
+            "wrong_s_per_observed_hour": 1255.8159626062943,
+            "trips": 293,
+            "events_touched": 293,
+            "whole_events": 292,
+            "coverage": {
+              "all": 0.16275695535012766,
+              "other": 0.4438795026201558,
+              "upper": 0.24200117228106696,
+              "surface": 0.10803676760524011,
+              "slow": 0.0
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 1587.5510437996588,
+              "surface": 421.89221609290337
+            }
+          }
+        },
+        "frozen_threshold": {
+          "distance": {
+            "observed_s": 5688.321417952665,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 1824.742224546281,
+            "wrong_s_per_observed_hour": 1154.834884617147,
+            "trips": 198,
+            "events_touched": 198,
+            "whole_events": 198,
+            "coverage": {
+              "all": 0.16072055958679354,
+              "other": 0.3280644085942195,
+              "upper": 0.2045041663923839,
+              "surface": 0.130486843142372,
+              "slow": 0.0638362092367
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 1249.9816931562982,
+              "surface": 574.7605313899828
+            }
+          },
+          "endpoint_margin": {
+            "observed_s": 5783.2802352034005,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 327.8568813112813,
+            "wrong_s_per_observed_hour": 204.08569613073604,
+            "trips": 126,
+            "events_touched": 126,
+            "whole_events": 126,
+            "coverage": {
+              "all": 0.1634035715203441,
+              "other": 0.17542888195993456,
+              "upper": 0.16591811040138368,
+              "surface": 0.1616672171844533,
+              "slow": 0.15644147284382684
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 225.4989341062358,
+              "surface": 102.3579472050455
+            }
+          },
+          "whole_route_margin": {
+            "observed_s": 5678.9578414841035,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 124.19910611685789,
+            "wrong_s_per_observed_hour": 78.73218898625275,
+            "trips": 84,
+            "events_touched": 84,
+            "whole_events": 84,
+            "coverage": {
+              "all": 0.16045599660956597,
+              "other": 0.07338400323502613,
+              "upper": 0.16338667359877387,
+              "surface": 0.15843228811347673,
+              "slow": 0.21086665443664634
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 124.19910611685789
+            }
+          },
+          "calibrated_risk": {
+            "observed_s": 5759.132788459565,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 226.5570533219034,
+            "wrong_s_per_observed_hour": 141.61948020945144,
+            "trips": 124,
+            "events_touched": 124,
+            "whole_events": 124,
+            "coverage": {
+              "all": 0.16272129798688784,
+              "other": 0.16990417853668385,
+              "upper": 0.16005383777432006,
+              "surface": 0.16456324846967105,
+              "slow": 0.1585627422954957
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 124.19910611685789,
+              "surface": 102.3579472050455
+            }
+          },
+          "expected_wrong_seconds": {
+            "observed_s": 5597.585744937666,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 157.6278335324971,
+            "wrong_s_per_observed_hour": 101.37588356376463,
+            "trips": 145,
+            "events_touched": 145,
+            "whole_events": 145,
+            "coverage": {
+              "all": 0.15815687039450743,
+              "other": 0.22070710732213475,
+              "upper": 0.17444796804599277,
+              "surface": 0.14690744480126228,
+              "slow": 0.12194317562817833
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 120.08220028553757,
+              "upper": 37.545633246959525
+            }
+          },
+          "duration_only": {
+            "observed_s": 5712.687582178928,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 1982.7170023681674,
+            "wrong_s_per_observed_hour": 1249.4611521890572,
+            "trips": 290,
+            "events_touched": 290,
+            "whole_events": 290,
+            "coverage": {
+              "all": 0.16140901286882314,
+              "other": 0.4402033215508129,
+              "upper": 0.2371377127997963,
+              "surface": 0.10911638082085316,
+              "slow": 0.0
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 1560.8247862752642,
+              "surface": 421.89221609290337
+            }
+          }
+        },
+        "paired_by_trip": {
+          "delta_s_per_hour": -1053.3265331605871,
+          "clusters": 309,
+          "interval_95_s_per_hour": [
+            -1355.7927824029405,
+            -741.4851678111695
+          ]
+        },
+        "paired_by_corridor": {
+          "delta_s_per_hour": -1053.3265331605871,
+          "clusters": 8,
+          "interval_95_s_per_hour": [
+            -1412.2596590651146,
+            -639.2505213416758
+          ]
+        },
+        "route_margin_vs_distance_by_corridor": {
+          "delta_s_per_hour": -1062.7666059792764,
+          "clusters": 8,
+          "interval_95_s_per_hour": [
+            -1497.1489522952945,
+            -554.3446736937054
+          ]
+        }
+      }
+    }
+  },
+  "heldout_corridor": {
+    "folds": [
+      {
+        "group": "aligned",
+        "train_events": 623,
+        "test_events": 92,
+        "test_corridors": 1,
+        "equal_time_80": {
+          "distance": {
+            "observed_s": 2643.770183751665,
+            "eligible_s": 3890.508051907163,
+            "wrong_s": 945.2585314435237,
+            "wrong_s_per_observed_hour": 1287.1507266821984,
+            "trips": 77,
+            "events_touched": 77,
+            "whole_events": 76,
+            "coverage": {
+              "all": 0.6795436864487826,
+              "other": 0.8377825572799819,
+              "upper": 0.5723794036064758,
+              "surface": 0.759556987530322,
+              "slow": 0.5772385418647717
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 945.2585314435237
+            }
+          },
+          "endpoint_margin": {
+            "observed_s": 2643.7701837516643,
+            "eligible_s": 3890.508051907163,
+            "wrong_s": 1066.8767469608965,
+            "wrong_s_per_observed_hour": 1452.7572451887515,
+            "trips": 73,
+            "events_touched": 73,
+            "whole_events": 72,
+            "coverage": {
+              "all": 0.6795436864487824,
+              "other": 0.7588235979681116,
+              "upper": 0.6440073094747366,
+              "surface": 0.7060766203214931,
+              "slow": 0.6282873625886062
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 1066.8767469608965
+            }
+          },
+          "whole_route_margin": {
+            "observed_s": 2643.7701837516647,
+            "eligible_s": 3890.508051907163,
+            "wrong_s": 1073.3748513193584,
+            "wrong_s_per_observed_hour": 1461.605660166057,
+            "trips": 73,
+            "events_touched": 73,
+            "whole_events": 72,
+            "coverage": {
+              "all": 0.6795436864487825,
+              "other": 0.7588235979681115,
+              "upper": 0.6471180986820323,
+              "surface": 0.7037539759959501,
+              "slow": 0.6282873625886062
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 1073.3748513193584
+            }
+          },
+          "calibrated_risk": {
+            "observed_s": 2643.7701837516647,
+            "eligible_s": 3890.508051907163,
+            "wrong_s": 1073.3748513193584,
+            "wrong_s_per_observed_hour": 1461.605660166057,
+            "trips": 73,
+            "events_touched": 73,
+            "whole_events": 72,
+            "coverage": {
+              "all": 0.6795436864487825,
+              "other": 0.7588235979681115,
+              "upper": 0.6471180986820323,
+              "surface": 0.7037539759959501,
+              "slow": 0.6282873625886062
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 1073.3748513193584
+            }
+          },
+          "expected_wrong_seconds": {
+            "observed_s": 2643.7701837516643,
+            "eligible_s": 3890.508051907163,
+            "wrong_s": 1203.2419581325155,
+            "wrong_s_per_observed_hour": 1638.4446257466154,
+            "trips": 86,
+            "events_touched": 86,
+            "whole_events": 85,
+            "coverage": {
+              "all": 0.6795436864487824,
+              "other": 1.0000000000000002,
+              "upper": 0.7284383651979519,
+              "surface": 0.6430368900770898,
+              "slow": 0.4723611571593205
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 1203.2419581325155
+            }
+          },
+          "duration_only": {
+            "observed_s": 2643.7701837516643,
+            "eligible_s": 3890.508051907163,
+            "wrong_s": 1203.2419581325155,
+            "wrong_s_per_observed_hour": 1638.4446257466154,
+            "trips": 86,
+            "events_touched": 86,
+            "whole_events": 85,
+            "coverage": {
+              "all": 0.6795436864487824,
+              "other": 1.0000000000000002,
+              "upper": 0.7284383651979519,
+              "surface": 0.6430368900770898,
+              "slow": 0.4723611571593205
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 1203.2419581325155
+            }
+          }
+        }
+      },
+      {
+        "group": "broad",
+        "train_events": 621,
+        "test_events": 94,
+        "test_corridors": 1,
+        "equal_time_80": {
+          "distance": {
+            "observed_s": 3138.7314061117913,
+            "eligible_s": 4201.506135798728,
+            "wrong_s": 275.75533399167045,
+            "wrong_s_per_observed_hour": 316.28039291191783,
+            "trips": 81,
+            "events_touched": 81,
+            "whole_events": 80,
+            "coverage": {
+              "all": 0.747049106835376,
+              "other": 0.9093661576474276,
+              "upper": 0.7270408081643036,
+              "surface": 0.7619191422213066,
+              "slow": 0.6534488574545766
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 141.6952726804894,
+              "surface": 134.06006131118107
+            }
+          },
+          "endpoint_margin": {
+            "observed_s": 3138.7314061117913,
+            "eligible_s": 4201.506135798728,
+            "wrong_s": 141.9443076704501,
+            "wrong_s_per_observed_hour": 162.80447145575863,
+            "trips": 76,
+            "events_touched": 76,
+            "whole_events": 75,
+            "coverage": {
+              "all": 0.747049106835376,
+              "other": 0.7930872519595986,
+              "upper": 0.7059671180332383,
+              "surface": 0.777580969501712,
+              "slow": 0.7205011758379947
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 72.67477127990425,
+              "surface": 69.26953639054585
+            }
+          },
+          "whole_route_margin": {
+            "observed_s": 3138.7314061117895,
+            "eligible_s": 4201.506135798728,
+            "wrong_s": 60.88329373382912,
+            "wrong_s_per_observed_hour": 69.83071473238972,
+            "trips": 66,
+            "events_touched": 66,
+            "whole_events": 65,
+            "coverage": {
+              "all": 0.7470491068353755,
+              "other": 0.6146167474493117,
+              "upper": 0.7019165914268314,
+              "surface": 0.7805912941154686,
+              "slow": 0.8234163264380541
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 60.88329373382912
+            }
+          },
+          "calibrated_risk": {
+            "observed_s": 3138.7314061117904,
+            "eligible_s": 4201.506135798728,
+            "wrong_s": 126.71827049119054,
+            "wrong_s_per_observed_hour": 145.3408128137353,
+            "trips": 76,
+            "events_touched": 76,
+            "whole_events": 75,
+            "coverage": {
+              "all": 0.7470491068353757,
+              "other": 0.8205379015909279,
+              "upper": 0.7496067043304581,
+              "surface": 0.7451483172740004,
+              "slow": 0.7046717380906782
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 44.38511217463903,
+              "upper": 82.3331583165515
+            }
+          },
+          "expected_wrong_seconds": {
+            "observed_s": 3138.73140611179,
+            "eligible_s": 4201.506135798728,
+            "wrong_s": 225.6428195485831,
+            "wrong_s_per_observed_hour": 258.8033333445313,
+            "trips": 83,
+            "events_touched": 83,
+            "whole_events": 82,
+            "coverage": {
+              "all": 0.7470491068353756,
+              "other": 0.9369106627659266,
+              "upper": 0.7805153731436881,
+              "surface": 0.7221771988125757,
+              "slow": 0.6375652978700233
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 83.9475468680937,
+              "upper": 141.6952726804894
+            }
+          },
+          "duration_only": {
+            "observed_s": 3138.7314061117895,
+            "eligible_s": 4201.506135798728,
+            "wrong_s": 299.36670713622937,
+            "wrong_s_per_observed_hour": 343.3616981662946,
+            "trips": 88,
+            "events_touched": 88,
+            "whole_events": 87,
+            "coverage": {
+              "all": 0.7470491068353755,
+              "other": 1.0000000000000002,
+              "upper": 0.7255203966127223,
+              "surface": 0.7630491020417226,
+              "slow": 0.6011847841234037
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 134.06006131118107,
+              "upper": 165.30664582504832
+            }
+          }
+        }
+      },
+      {
+        "group": "narrow",
+        "train_events": 632,
+        "test_events": 83,
+        "test_corridors": 1,
+        "equal_time_80": {
+          "distance": {
+            "observed_s": 2314.987840073393,
+            "eligible_s": 3919.575447281042,
+            "wrong_s": 769.4373602958534,
+            "wrong_s_per_observed_hour": 1196.5395450963815,
+            "trips": 71,
+            "events_touched": 71,
+            "whole_events": 70,
+            "coverage": {
+              "all": 0.5906220893590068,
+              "other": 0.869516921670273,
+              "upper": 0.7487741394405184,
+              "surface": 0.49676959279172184,
+              "slow": 0.494725902181674
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 415.78603538949574,
+              "surface": 353.6513249063577
+            }
+          },
+          "endpoint_margin": {
+            "observed_s": 2314.9878400733937,
+            "eligible_s": 3919.575447281042,
+            "wrong_s": 663.3671916271023,
+            "wrong_s_per_observed_hour": 1031.5915481361042,
+            "trips": 65,
+            "events_touched": 65,
+            "whole_events": 64,
+            "coverage": {
+              "all": 0.5906220893590071,
+              "other": 0.7968479756282695,
+              "upper": 0.6919791743588508,
+              "surface": 0.530473545807943,
+              "slow": 0.5197126500316521
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 365.7173102589232,
+              "surface": 297.6498813681792
+            }
+          },
+          "whole_route_margin": {
+            "observed_s": 2314.9878400733937,
+            "eligible_s": 3919.575447281042,
+            "wrong_s": 602.4274569919011,
+            "wrong_s_per_observed_hour": 936.8251563265605,
+            "trips": 62,
+            "events_touched": 62,
+            "whole_events": 61,
+            "coverage": {
+              "all": 0.5906220893590071,
+              "other": 0.7169359452656112,
+              "upper": 0.5871458382260658,
+              "surface": 0.5926850082231837,
+              "slow": 0.5471898856543811
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 297.6498813681792,
+              "upper": 304.7775756237219
+            }
+          },
+          "calibrated_risk": {
+            "observed_s": 2314.987840073394,
+            "eligible_s": 3919.575447281042,
+            "wrong_s": 510.8230582669945,
+            "wrong_s_per_observed_hour": 794.3726433149981,
+            "trips": 60,
+            "events_touched": 60,
+            "whole_events": 59,
+            "coverage": {
+              "all": 0.5906220893590072,
+              "other": 0.6256812256410652,
+              "upper": 0.595907388751518,
+              "surface": 0.587485623263012,
+              "slow": 0.5785672317364476
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 337.68635360609613,
+              "upper": 173.1367046608984
+            }
+          },
+          "expected_wrong_seconds": {
+            "observed_s": 2314.9878400733933,
+            "eligible_s": 3919.575447281042,
+            "wrong_s": 705.3445476963698,
+            "wrong_s_per_observed_hour": 1096.8698529433436,
+            "trips": 77,
+            "events_touched": 77,
+            "whole_events": 76,
+            "coverage": {
+              "all": 0.590622089359007,
+              "other": 1.0000000000000002,
+              "upper": 0.5866818840404755,
+              "surface": 0.5929603335103871,
+              "slow": 0.4498601382688566
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 353.6513249063577,
+              "upper": 351.69322279001204
+            }
+          },
+          "duration_only": {
+            "observed_s": 2314.987840073394,
+            "eligible_s": 3919.575447281042,
+            "wrong_s": 705.3445476963698,
+            "wrong_s_per_observed_hour": 1096.8698529433432,
+            "trips": 77,
+            "events_touched": 77,
+            "whole_events": 76,
+            "coverage": {
+              "all": 0.5906220893590072,
+              "other": 1.0000000000000004,
+              "upper": 0.6596628631651398,
+              "surface": 0.5496510808687398,
+              "slow": 0.44986013826885657
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 351.69322279001204,
+              "surface": 353.6513249063577
+            }
+          }
+        }
+      },
+      {
+        "group": "parallel",
+        "train_events": 626,
+        "test_events": 89,
+        "test_corridors": 1,
+        "equal_time_80": {
+          "distance": {
+            "observed_s": 3343.0428219111045,
+            "eligible_s": 5410.443024654943,
+            "wrong_s": 698.9465080153284,
+            "wrong_s_per_observed_hour": 752.6698169593745,
+            "trips": 75,
+            "events_touched": 75,
+            "whole_events": 74,
+            "coverage": {
+              "all": 0.6178870762850905,
+              "other": 0.8316262031642717,
+              "upper": 0.6622513312338367,
+              "slow": 0.5115918516918104,
+              "surface": 0.5888328166250896
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 242.38538745686338,
+              "upper": 456.561120558465
+            }
+          },
+          "endpoint_margin": {
+            "observed_s": 3343.042821911104,
+            "eligible_s": 5410.443024654943,
+            "wrong_s": 546.1758499351669,
+            "wrong_s_per_observed_hour": 588.1567076794344,
+            "trips": 64,
+            "events_touched": 64,
+            "whole_events": 63,
+            "coverage": {
+              "all": 0.6178870762850904,
+              "other": 0.6560341335126705,
+              "upper": 0.7177179409328212,
+              "slow": 0.5989160527070336,
+              "surface": 0.5525075975378748
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 459.1853519154,
+              "surface": 86.9904980197668
+            }
+          },
+          "whole_route_margin": {
+            "observed_s": 3343.0428219111036,
+            "eligible_s": 5410.443024654943,
+            "wrong_s": 475.8445129292478,
+            "wrong_s_per_observed_hour": 512.4194746527372,
+            "trips": 62,
+            "events_touched": 62,
+            "whole_events": 61,
+            "coverage": {
+              "all": 0.6178870762850903,
+              "other": 0.6129921960970627,
+              "upper": 0.689832870652182,
+              "slow": 0.6203213633365103,
+              "surface": 0.5707695986355397
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 352.8983474906313,
+              "surface": 122.94616543861648
+            }
+          },
+          "calibrated_risk": {
+            "observed_s": 3343.042821911105,
+            "eligible_s": 5410.443024654943,
+            "wrong_s": 524.0193470769236,
+            "wrong_s_per_observed_hour": 564.2971837251232,
+            "trips": 62,
+            "events_touched": 62,
+            "whole_events": 61,
+            "coverage": {
+              "all": 0.6178870762850907,
+              "other": 0.6306801762844018,
+              "upper": 0.7031744601364733,
+              "slow": 0.6115249026506879,
+              "surface": 0.5620321588745976
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 401.0731816383072,
+              "surface": 122.94616543861648
+            }
+          },
+          "expected_wrong_seconds": {
+            "observed_s": 3343.042821911105,
+            "eligible_s": 5410.443024654943,
+            "wrong_s": 772.4206905560368,
+            "wrong_s_per_observed_hour": 831.7914648823108,
+            "trips": 82,
+            "events_touched": 82,
+            "whole_events": 81,
+            "coverage": {
+              "all": 0.6178870762850907,
+              "other": 0.9999999999999997,
+              "upper": 0.692954407297384,
+              "slow": 0.4278573908488323,
+              "surface": 0.5687252966105716
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 502.08501445495006,
+              "surface": 270.3356761010868
+            }
+          },
+          "duration_only": {
+            "observed_s": 3343.0428219111036,
+            "eligible_s": 5410.443024654943,
+            "wrong_s": 849.2545897149623,
+            "wrong_s_per_observed_hour": 914.5310682039367,
+            "trips": 83,
+            "events_touched": 83,
+            "whole_events": 82,
+            "coverage": {
+              "all": 0.6178870762850903,
+              "other": 1.0000000000000002,
+              "upper": 0.7463130695046711,
+              "slow": 0.42785739084883234,
+              "surface": 0.5337805775192247
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 578.9189136138756,
+              "surface": 270.33567610108673
+            }
+          }
+        }
+      },
+      {
+        "group": "shared_curve",
+        "train_events": 623,
+        "test_events": 92,
+        "test_corridors": 1,
+        "equal_time_80": {
+          "distance": {
+            "observed_s": 2817.6480507187975,
+            "eligible_s": 4351.584103082373,
+            "wrong_s": 1096.4592747459387,
+            "wrong_s_per_observed_hour": 1400.903632403065,
+            "trips": 76,
+            "events_touched": 76,
+            "whole_events": 75,
+            "coverage": {
+              "all": 0.6474993896413407,
+              "other": 0.8373469544145634,
+              "upper": 0.8024609064982916,
+              "slow": 0.46585540827162314,
+              "surface": 0.5493302850367723
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 626.900416350605,
+              "surface": 469.5588583953338
+            }
+          },
+          "endpoint_margin": {
+            "observed_s": 2817.648050718795,
+            "eligible_s": 4351.584103082373,
+            "wrong_s": 1023.5081217160043,
+            "wrong_s_per_observed_hour": 1307.6967640574023,
+            "trips": 66,
+            "events_touched": 66,
+            "whole_events": 65,
+            "coverage": {
+              "all": 0.64749938964134,
+              "other": 0.6738568986588359,
+              "upper": 0.7028930777867146,
+              "slow": 0.6222808260919737,
+              "surface": 0.6124071365692698
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 433.294583652579,
+              "surface": 590.2135380634253
+            }
+          },
+          "whole_route_margin": {
+            "observed_s": 2817.6480507187953,
+            "eligible_s": 4351.584103082373,
+            "wrong_s": 981.4283286074824,
+            "wrong_s_per_observed_hour": 1253.9330389704335,
+            "trips": 66,
+            "events_touched": 66,
+            "whole_events": 65,
+            "coverage": {
+              "all": 0.6474993896413401,
+              "other": 0.6689395547671957,
+              "upper": 0.692282695172339,
+              "slow": 0.6269856845572828,
+              "surface": 0.6191288813088148
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 569.1844798653078,
+              "upper": 412.2438487421746
+            }
+          },
+          "calibrated_risk": {
+            "observed_s": 2817.648050718797,
+            "eligible_s": 4351.584103082373,
+            "wrong_s": 1068.0325991060454,
+            "wrong_s_per_observed_hour": 1364.5839677531424,
+            "trips": 69,
+            "events_touched": 69,
+            "whole_events": 68,
+            "coverage": {
+              "all": 0.6474993896413406,
+              "other": 0.7019093388654775,
+              "upper": 0.7500757342391922,
+              "slow": 0.5954405717418215,
+              "surface": 0.5825166241972176
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 583.737154079564,
+              "upper": 484.2954450264815
+            }
+          },
+          "expected_wrong_seconds": {
+            "observed_s": 2817.6480507187957,
+            "eligible_s": 4351.584103082373,
+            "wrong_s": 1172.2323830657087,
+            "wrong_s_per_observed_hour": 1497.716003941656,
+            "trips": 86,
+            "events_touched": 86,
+            "whole_events": 85,
+            "coverage": {
+              "all": 0.6474993896413402,
+              "other": 0.9999999999999998,
+              "upper": 0.8642941293408758,
+              "slow": 0.31023083222114184,
+              "surface": 0.5101585458566845
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 601.7291493001687,
+              "upper": 570.5032337655401
+            }
+          },
+          "duration_only": {
+            "observed_s": 2817.6480507187985,
+            "eligible_s": 4351.584103082373,
+            "wrong_s": 1099.9046341090652,
+            "wrong_s_per_observed_hour": 1405.3056348831442,
+            "trips": 86,
+            "events_touched": 86,
+            "whole_events": 85,
+            "coverage": {
+              "all": 0.6474993896413409,
+              "other": 1.0000000000000004,
+              "upper": 0.8642941293408755,
+              "slow": 0.31023083222114245,
+              "surface": 0.5101585458566849
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 529.4014003435251,
+              "upper": 570.5032337655401
+            }
+          }
+        }
+      },
+      {
+        "group": "skew",
+        "train_events": 624,
+        "test_events": 91,
+        "test_corridors": 1,
+        "equal_time_80": {
+          "distance": {
+            "observed_s": 2846.3594110062636,
+            "eligible_s": 4074.022287463164,
+            "wrong_s": 467.9601404966494,
+            "wrong_s_per_observed_hour": 591.8635922342523,
+            "trips": 78,
+            "events_touched": 78,
+            "whole_events": 77,
+            "coverage": {
+              "all": 0.6986607362864112,
+              "other": 0.8974870612010244,
+              "upper": 0.7406184637061505,
+              "slow": 0.619342543688271,
+              "surface": 0.672037044898449
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 315.62662777626,
+              "upper": 152.33351272038934
+            }
+          },
+          "endpoint_margin": {
+            "observed_s": 2846.3594110062636,
+            "eligible_s": 4074.022287463164,
+            "wrong_s": 520.1145189003493,
+            "wrong_s_per_observed_hour": 657.82706878163,
+            "trips": 67,
+            "events_touched": 67,
+            "whole_events": 66,
+            "coverage": {
+              "all": 0.6986607362864112,
+              "other": 0.6754729480106785,
+              "upper": 0.6700448277642563,
+              "slow": 0.7079110881056149,
+              "surface": 0.7168185623683265
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 429.425764031719,
+              "upper": 90.68875486863026
+            }
+          },
+          "whole_route_margin": {
+            "observed_s": 2846.3594110062636,
+            "eligible_s": 4074.022287463164,
+            "wrong_s": 426.28073754405887,
+            "wrong_s_per_observed_hour": 539.1485872179741,
+            "trips": 63,
+            "events_touched": 63,
+            "whole_events": 62,
+            "coverage": {
+              "all": 0.6986607362864112,
+              "other": 0.5590386546517079,
+              "upper": 0.6148584049470303,
+              "slow": 0.7543604589806308,
+              "surface": 0.7518363381213632
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 335.5919826754286,
+              "upper": 90.68875486863026
+            }
+          },
+          "calibrated_risk": {
+            "observed_s": 2846.359411006264,
+            "eligible_s": 4074.022287463164,
+            "wrong_s": 607.9626703891432,
+            "wrong_s_per_observed_hour": 768.93508421242,
+            "trips": 62,
+            "events_touched": 62,
+            "whole_events": 61,
+            "coverage": {
+              "all": 0.6986607362864113,
+              "other": 0.5472702922801823,
+              "upper": 0.5392866173687964,
+              "slow": 0.7590552358596494,
+              "surface": 0.799789363078883
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 504.17666522946126,
+              "upper": 103.78600515968198
+            }
+          },
+          "expected_wrong_seconds": {
+            "observed_s": 2846.3594110062627,
+            "eligible_s": 4074.022287463164,
+            "wrong_s": 526.4076636219123,
+            "wrong_s_per_observed_hour": 665.78647155769,
+            "trips": 83,
+            "events_touched": 83,
+            "whole_events": 82,
+            "coverage": {
+              "all": 0.698660736286411,
+              "other": 0.9999999999999998,
+              "upper": 0.7837552657993355,
+              "slow": 0.5784468472710558,
+              "surface": 0.6446651881030712
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 178.18725166489654,
+              "surface": 348.2204119570158
+            }
+          },
+          "duration_only": {
+            "observed_s": 2846.3594110062622,
+            "eligible_s": 4074.022287463164,
+            "wrong_s": 574.2366697804058,
+            "wrong_s_per_observed_hour": 726.2793318425776,
+            "trips": 85,
+            "events_touched": 85,
+            "whole_events": 84,
+            "coverage": {
+              "all": 0.6986607362864109,
+              "other": 1.0,
+              "upper": 0.8741076280229586,
+              "slow": 0.5784468472710556,
+              "surface": 0.5873333554241763
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 396.04941811550924,
+              "upper": 178.18725166489654
+            }
+          }
+        }
+      },
+      {
+        "group": "surface_bend",
+        "train_events": 626,
+        "test_events": 89,
+        "test_corridors": 1,
+        "equal_time_80": {
+          "distance": {
+            "observed_s": 3223.776534097551,
+            "eligible_s": 5087.62506180689,
+            "wrong_s": 232.50999892935326,
+            "wrong_s_per_observed_hour": 259.64454647908394,
+            "trips": 76,
+            "events_touched": 76,
+            "whole_events": 75,
+            "coverage": {
+              "all": 0.6336505727001459,
+              "other": 0.8934405265285053,
+              "upper": 0.7094593751707412,
+              "surface": 0.5767392459459265,
+              "slow": 0.42361440853912036
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 178.0254802166121,
+              "upper": 54.48451871274116
+            }
+          },
+          "endpoint_margin": {
+            "observed_s": 3223.776534097553,
+            "eligible_s": 5087.62506180689,
+            "wrong_s": 197.59083122308073,
+            "wrong_s_per_observed_hour": 220.650217184553,
+            "trips": 75,
+            "events_touched": 75,
+            "whole_events": 74,
+            "coverage": {
+              "all": 0.6336505727001464,
+              "other": 0.852480338161778,
+              "upper": 0.7152792346021712,
+              "surface": 0.5723701501289308,
+              "slow": 0.4567300880374294
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 109.85650604930188,
+              "upper": 87.73432517377884
+            }
+          },
+          "whole_route_margin": {
+            "observed_s": 3223.7765340975516,
+            "eligible_s": 5087.62506180689,
+            "wrong_s": 109.85650604930188,
+            "wrong_s_per_observed_hour": 122.67705828691892,
+            "trips": 65,
+            "events_touched": 65,
+            "whole_events": 64,
+            "coverage": {
+              "all": 0.633650572700146,
+              "other": 0.6812016529754374,
+              "upper": 0.6181539223565723,
+              "surface": 0.6452842471885549,
+              "slow": 0.5952062589168121
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 109.85650604930188
+            }
+          },
+          "calibrated_risk": {
+            "observed_s": 3223.776534097551,
+            "eligible_s": 5087.62506180689,
+            "wrong_s": 43.83345726056911,
+            "wrong_s_per_observed_hour": 48.94894061949078,
+            "trips": 65,
+            "events_touched": 65,
+            "whole_events": 64,
+            "coverage": {
+              "all": 0.6336505727001459,
+              "other": 0.6812016529754376,
+              "upper": 0.6787034818665368,
+              "surface": 0.5998283680057613,
+              "slow": 0.5952062589168121
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 38.94710035260802,
+              "surface": 4.886356907961095
+            }
+          },
+          "expected_wrong_seconds": {
+            "observed_s": 3223.7765340975516,
+            "eligible_s": 5087.62506180689,
+            "wrong_s": 197.59083122308073,
+            "wrong_s_per_observed_hour": 220.6502171845531,
+            "trips": 76,
+            "events_touched": 76,
+            "whole_events": 75,
+            "coverage": {
+              "all": 0.633650572700146,
+              "other": 0.8644428184403918,
+              "upper": 0.6756997635659541,
+              "surface": 0.6020833250570666,
+              "slow": 0.44705860754118176
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 109.85650604930188,
+              "upper": 87.73432517377884
+            }
+          },
+          "duration_only": {
+            "observed_s": 3223.7765340975516,
+            "eligible_s": 5087.62506180689,
+            "wrong_s": 328.95171183928693,
+            "wrong_s_per_observed_hour": 367.3412688801457,
+            "trips": 84,
+            "events_touched": 84,
+            "whole_events": 83,
+            "coverage": {
+              "all": 0.633650572700146,
+              "other": 0.9999999999999998,
+              "upper": 0.6616217956261982,
+              "surface": 0.6126519636233554,
+              "slow": 0.3374627204805496
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 118.30928357132518,
+              "surface": 210.64242826796175
+            }
+          }
+        }
+      },
+      {
+        "group": "upper_bend",
+        "train_events": 630,
+        "test_events": 85,
+        "test_corridors": 1,
+        "equal_time_80": {
+          "distance": {
+            "observed_s": 2713.262935954227,
+            "eligible_s": 4457.354185111687,
+            "wrong_s": 381.3964686874424,
+            "wrong_s_per_observed_hour": 506.0428420262605,
+            "trips": 73,
+            "events_touched": 73,
+            "whole_events": 72,
+            "coverage": {
+              "all": 0.6087160282252153,
+              "other": 0.8776210086442588,
+              "upper": 0.5672036860643366,
+              "slow": 0.4654661229894738,
+              "surface": 0.6410229606374441
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 325.38646766394777,
+              "surface": 56.010001023494645
+            }
+          },
+          "endpoint_margin": {
+            "observed_s": 2713.262935954226,
+            "eligible_s": 4457.354185111687,
+            "wrong_s": 254.1048743738482,
+            "wrong_s_per_observed_hour": 337.1503497224222,
+            "trips": 69,
+            "events_touched": 69,
+            "whole_events": 68,
+            "coverage": {
+              "all": 0.6087160282252151,
+              "other": 0.8240499518097752,
+              "upper": 0.619602335271975,
+              "slow": 0.4940042661021807,
+              "surface": 0.6002437723208037
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 254.1048743738482
+            }
+          },
+          "whole_route_margin": {
+            "observed_s": 2713.262935954226,
+            "eligible_s": 4457.354185111687,
+            "wrong_s": 293.4805586371699,
+            "wrong_s_per_observed_hour": 389.39462780898566,
+            "trips": 67,
+            "events_touched": 67,
+            "whole_events": 66,
+            "coverage": {
+              "all": 0.6087160282252151,
+              "other": 0.7657516593571339,
+              "upper": 0.6079918696960492,
+              "slow": 0.5250606818525781,
+              "surface": 0.6092796037653958
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 293.4805586371699
+            }
+          },
+          "calibrated_risk": {
+            "observed_s": 2713.262935954227,
+            "eligible_s": 4457.354185111687,
+            "wrong_s": 285.2150953564522,
+            "wrong_s_per_observed_hour": 378.4278809389042,
+            "trips": 67,
+            "events_touched": 67,
+            "whole_events": 66,
+            "coverage": {
+              "all": 0.6087160282252153,
+              "other": 0.7604132799014672,
+              "upper": 0.6037523429304945,
+              "slow": 0.5279045204082832,
+              "surface": 0.612579010581418
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 285.2150953564522
+            }
+          },
+          "expected_wrong_seconds": {
+            "observed_s": 2713.262935954227,
+            "eligible_s": 4457.354185111687,
+            "wrong_s": 440.09471960547296,
+            "wrong_s_per_observed_hour": 583.9246058998355,
+            "trips": 77,
+            "events_touched": 77,
+            "whole_events": 76,
+            "coverage": {
+              "all": 0.6087160282252153,
+              "other": 0.9590590779662481,
+              "upper": 0.6342251507866946,
+              "slow": 0.42208278477544325,
+              "surface": 0.5888635830103642
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 417.31731140819585,
+              "surface": 22.777408197277126
+            }
+          },
+          "duration_only": {
+            "observed_s": 2713.262935954225,
+            "eligible_s": 4457.354185111687,
+            "wrong_s": 487.51123569628595,
+            "wrong_s_per_observed_hour": 646.8375863061722,
+            "trips": 80,
+            "events_touched": 80,
+            "whole_events": 79,
+            "coverage": {
+              "all": 0.6087160282252149,
+              "other": 1.0,
+              "upper": 0.6358039237207915,
+              "slow": 0.4002729127810325,
+              "surface": 0.5876349047951366
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 431.5012346727913,
+              "surface": 56.010001023494645
+            }
+          }
+        }
+      }
+    ],
+    "comparison": {
+      "1.0": {
+        "equal_observed_time": {
+          "distance": {
+            "observed_s": 28801.973979531005,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 6344.581558255855,
+            "wrong_s_per_observed_hour": 793.0183405468447,
+            "trips": 715,
+            "events_touched": 715,
+            "whole_events": 715,
+            "coverage": {
+              "all": 0.8137847767506394,
+              "other": 0.9999999999999989,
+              "upper": 0.8528308477580516,
+              "surface": 0.7868224516880054,
+              "slow": 0.7059747733545098
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3932.6708679237704,
+              "surface": 2411.9106903320853
+            }
+          },
+          "endpoint_margin": {
+            "observed_s": 28801.973979530994,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 6344.581558255854,
+            "wrong_s_per_observed_hour": 793.0183405468449,
+            "trips": 715,
+            "events_touched": 715,
+            "whole_events": 715,
+            "coverage": {
+              "all": 0.8137847767506391,
+              "other": 1.0000000000000002,
+              "upper": 0.852830847758052,
+              "surface": 0.786822451688005,
+              "slow": 0.7059747733545099
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3932.6708679237695,
+              "surface": 2411.910690332085
+            }
+          },
+          "whole_route_margin": {
+            "observed_s": 28801.973979531016,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 6344.581558255855,
+            "wrong_s_per_observed_hour": 793.0183405468445,
+            "trips": 715,
+            "events_touched": 715,
+            "whole_events": 715,
+            "coverage": {
+              "all": 0.8137847767506398,
+              "other": 1.0000000000000004,
+              "upper": 0.8528308477580522,
+              "surface": 0.786822451688005,
+              "slow": 0.7059747733545099
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3932.6708679237695,
+              "surface": 2411.9106903320862
+            }
+          },
+          "calibrated_risk": {
+            "observed_s": 28801.973979531005,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 6344.581558255856,
+            "wrong_s_per_observed_hour": 793.0183405468449,
+            "trips": 715,
+            "events_touched": 715,
+            "whole_events": 715,
+            "coverage": {
+              "all": 0.8137847767506394,
+              "other": 0.9999999999999997,
+              "upper": 0.852830847758052,
+              "surface": 0.7868224516880054,
+              "slow": 0.7059747733545101
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 2411.9106903320853,
+              "upper": 3932.670867923771
+            }
+          },
+          "expected_wrong_seconds": {
+            "observed_s": 28801.973979530998,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 6344.581558255857,
+            "wrong_s_per_observed_hour": 793.0183405468451,
+            "trips": 715,
+            "events_touched": 715,
+            "whole_events": 715,
+            "coverage": {
+              "all": 0.8137847767506392,
+              "other": 1.0000000000000002,
+              "upper": 0.8528308477580521,
+              "surface": 0.786822451688005,
+              "slow": 0.7059747733545099
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 2411.9106903320853,
+              "upper": 3932.6708679237713
+            }
+          },
+          "duration_only": {
+            "observed_s": 28801.973979530965,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 6344.581558255855,
+            "wrong_s_per_observed_hour": 793.0183405468458,
+            "trips": 715,
+            "events_touched": 715,
+            "whole_events": 714,
+            "coverage": {
+              "all": 0.8137847767506383,
+              "other": 1.0000000000000007,
+              "upper": 0.8528308477580516,
+              "surface": 0.7868224516880048,
+              "slow": 0.7059747733545091
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3932.67086792377,
+              "surface": 2411.9106903320853
+            }
+          }
+        },
+        "frozen_threshold": {
+          "distance": {
+            "observed_s": 28801.973979531,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 6344.581558255857,
+            "wrong_s_per_observed_hour": 793.0183405468451,
+            "trips": 715,
+            "events_touched": 715,
+            "whole_events": 715,
+            "coverage": {
+              "all": 0.8137847767506393,
+              "other": 1.0000000000000007,
+              "upper": 0.8528308477580521,
+              "surface": 0.7868224516880058,
+              "slow": 0.7059747733545101
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3932.6708679237713,
+              "surface": 2411.9106903320853
+            }
+          },
+          "endpoint_margin": {
+            "observed_s": 28801.973979531,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 6344.581558255857,
+            "wrong_s_per_observed_hour": 793.0183405468451,
+            "trips": 715,
+            "events_touched": 715,
+            "whole_events": 715,
+            "coverage": {
+              "all": 0.8137847767506393,
+              "other": 1.0000000000000007,
+              "upper": 0.8528308477580521,
+              "surface": 0.7868224516880058,
+              "slow": 0.7059747733545101
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3932.6708679237713,
+              "surface": 2411.9106903320853
+            }
+          },
+          "whole_route_margin": {
+            "observed_s": 28801.973979531,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 6344.581558255857,
+            "wrong_s_per_observed_hour": 793.0183405468451,
+            "trips": 715,
+            "events_touched": 715,
+            "whole_events": 715,
+            "coverage": {
+              "all": 0.8137847767506393,
+              "other": 1.0000000000000007,
+              "upper": 0.8528308477580521,
+              "surface": 0.7868224516880058,
+              "slow": 0.7059747733545101
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3932.6708679237713,
+              "surface": 2411.9106903320853
+            }
+          },
+          "calibrated_risk": {
+            "observed_s": 28801.973979531,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 6344.581558255857,
+            "wrong_s_per_observed_hour": 793.0183405468451,
+            "trips": 715,
+            "events_touched": 715,
+            "whole_events": 715,
+            "coverage": {
+              "all": 0.8137847767506393,
+              "other": 1.0000000000000007,
+              "upper": 0.8528308477580521,
+              "surface": 0.7868224516880058,
+              "slow": 0.7059747733545101
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3932.6708679237713,
+              "surface": 2411.9106903320853
+            }
+          },
+          "expected_wrong_seconds": {
+            "observed_s": 28801.973979531,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 6344.581558255857,
+            "wrong_s_per_observed_hour": 793.0183405468451,
+            "trips": 715,
+            "events_touched": 715,
+            "whole_events": 715,
+            "coverage": {
+              "all": 0.8137847767506393,
+              "other": 1.0000000000000007,
+              "upper": 0.8528308477580521,
+              "surface": 0.7868224516880058,
+              "slow": 0.7059747733545101
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3932.6708679237713,
+              "surface": 2411.9106903320853
+            }
+          },
+          "duration_only": {
+            "observed_s": 28801.973979531,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 6344.581558255857,
+            "wrong_s_per_observed_hour": 793.0183405468451,
+            "trips": 715,
+            "events_touched": 715,
+            "whole_events": 715,
+            "coverage": {
+              "all": 0.8137847767506393,
+              "other": 1.0000000000000007,
+              "upper": 0.8528308477580521,
+              "surface": 0.7868224516880058,
+              "slow": 0.7059747733545101
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3932.6708679237713,
+              "surface": 2411.9106903320853
+            }
+          }
+        },
+        "paired_by_trip": {
+          "delta_s_per_hour": 0.0,
+          "clusters": 715,
+          "interval_95_s_per_hour": [
+            0.0,
+            0.0
+          ]
+        },
+        "paired_by_corridor": {
+          "delta_s_per_hour": 0.0,
+          "clusters": 8,
+          "interval_95_s_per_hour": [
+            -1.9984014443252818e-13,
+            3.9968028886505635e-13
+          ]
+        },
+        "route_margin_vs_distance_by_corridor": {
+          "delta_s_per_hour": 9.992007221626409e-14,
+          "clusters": 8,
+          "interval_95_s_per_hour": [
+            -1.4988010832439613e-13,
+            3.9968028886505635e-13
+          ]
+        }
+      },
+      "0.9": {
+        "equal_observed_time": {
+          "distance": {
+            "observed_s": 25921.776581577913,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 5395.272441810901,
+            "wrong_s_per_observed_hour": 749.2920375034313,
+            "trips": 659,
+            "events_touched": 659,
+            "whole_events": 658,
+            "coverage": {
+              "all": 0.7324062990755758,
+              "other": 0.9427335613225085,
+              "upper": 0.777590934049508,
+              "surface": 0.7012051363318935,
+              "slow": 0.6106365400759258
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3377.443232045716,
+              "surface": 2017.8292097651847
+            }
+          },
+          "endpoint_margin": {
+            "observed_s": 25921.776581577928,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 5239.301479803753,
+            "wrong_s_per_observed_hour": 727.6308885671818,
+            "trips": 631,
+            "events_touched": 631,
+            "whole_events": 630,
+            "coverage": {
+              "all": 0.7324062990755761,
+              "other": 0.8920889225539363,
+              "upper": 0.7692887515576962,
+              "surface": 0.7069380087387259,
+              "slow": 0.6399574440404988
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 2892.6519743607446,
+              "surface": 2346.649505443009
+            }
+          },
+          "whole_route_margin": {
+            "observed_s": 25921.776581577928,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 5269.8832527226805,
+            "wrong_s_per_observed_hour": 731.878065922548,
+            "trips": 639,
+            "events_touched": 639,
+            "whole_events": 638,
+            "coverage": {
+              "all": 0.7324062990755761,
+              "other": 0.9089737771262235,
+              "upper": 0.781110243780572,
+              "surface": 0.6987749616557533,
+              "slow": 0.6301818940236028
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 2992.5688076997467,
+              "surface": 2277.314445022934
+            }
+          },
+          "calibrated_risk": {
+            "observed_s": 25921.776581577917,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 5333.115248481983,
+            "wrong_s_per_observed_hour": 740.6596856551736,
+            "trips": 619,
+            "events_touched": 619,
+            "whole_events": 618,
+            "coverage": {
+              "all": 0.7324062990755758,
+              "other": 0.8767804953125795,
+              "upper": 0.7445005799427786,
+              "surface": 0.7240548843563221,
+              "slow": 0.6488203155290977
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 1975.1976962875601,
+              "upper": 3357.9175521944226
+            }
+          },
+          "expected_wrong_seconds": {
+            "observed_s": 25921.77658157794,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 5788.08450008607,
+            "wrong_s_per_observed_hour": 803.8455286709917,
+            "trips": 685,
+            "events_touched": 685,
+            "whole_events": 684,
+            "coverage": {
+              "all": 0.7324062990755764,
+              "other": 1.0000000000000002,
+              "upper": 0.7890551923649864,
+              "surface": 0.6932887685302477,
+              "slow": 0.5774819201658409
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 2334.13876150286,
+              "upper": 3453.9457385832106
+            }
+          },
+          "duration_only": {
+            "observed_s": 25921.776581577862,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 5965.387726509721,
+            "wrong_s_per_observed_hour": 828.4692890493151,
+            "trips": 694,
+            "events_touched": 694,
+            "whole_events": 693,
+            "coverage": {
+              "all": 0.7324062990755743,
+              "other": 1.0000000000000007,
+              "upper": 0.7885523428864042,
+              "surface": 0.6936359991414001,
+              "slow": 0.5774819201658381
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3808.471761806912,
+              "surface": 2156.9159647028087
+            }
+          }
+        },
+        "frozen_threshold": {
+          "distance": {
+            "observed_s": 25812.350862768657,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 5423.222730455125,
+            "wrong_s_per_observed_hour": 756.3666685547421,
+            "trips": 658,
+            "events_touched": 658,
+            "whole_events": 658,
+            "coverage": {
+              "all": 0.7293145323718333,
+              "other": 0.9432771169139922,
+              "upper": 0.7680844473420294,
+              "surface": 0.7025429002176364,
+              "slow": 0.6054400898658877
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3377.4432320457167,
+              "surface": 2045.7794984094082
+            }
+          },
+          "endpoint_margin": {
+            "observed_s": 25218.00959444335,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 4865.010532677201,
+            "wrong_s_per_observed_hour": 694.5051651299651,
+            "trips": 612,
+            "events_touched": 612,
+            "whole_events": 612,
+            "coverage": {
+              "all": 0.7125217293264055,
+              "other": 0.8677982710967006,
+              "upper": 0.7431219645681505,
+              "surface": 0.6913914729832171,
+              "slow": 0.6226237918566124
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 2518.361027234192,
+              "surface": 2346.649505443009
+            }
+          },
+          "whole_route_margin": {
+            "observed_s": 24893.990984263484,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 4801.707433099105,
+            "wrong_s_per_observed_hour": 694.3903358077081,
+            "trips": 609,
+            "events_touched": 609,
+            "whole_events": 609,
+            "coverage": {
+              "all": 0.7033667522218616,
+              "other": 0.8694188174524443,
+              "upper": 0.7485145429233588,
+              "surface": 0.6721910314042052,
+              "slow": 0.6072302849445832
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 2277.314445022933,
+              "upper": 2524.392988076172
+            }
+          },
+          "calibrated_risk": {
+            "observed_s": 25748.14562082038,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 5042.669881962734,
+            "wrong_s_per_observed_hour": 705.0453979251432,
+            "trips": 613,
+            "events_touched": 613,
+            "whole_events": 613,
+            "coverage": {
+              "all": 0.7275004466941561,
+              "other": 0.8507032978950518,
+              "upper": 0.7366143726982721,
+              "surface": 0.7212070443317754,
+              "slow": 0.6561716929295156
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 2900.1719135198573,
+              "surface": 2142.4979684428763
+            }
+          },
+          "expected_wrong_seconds": {
+            "observed_s": 25727.37141620664,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 5569.352287612366,
+            "wrong_s_per_observed_hour": 779.3127370476129,
+            "trips": 681,
+            "events_touched": 681,
+            "whole_events": 681,
+            "coverage": {
+              "all": 0.7269134823605385,
+              "other": 1.0000000000000007,
+              "upper": 0.7793917962611966,
+              "surface": 0.6906758450868721,
+              "slow": 0.568809016568704
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3314.4396134092804,
+              "surface": 2254.9126742030858
+            }
+          },
+          "duration_only": {
+            "observed_s": 25663.40580540912,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 5851.929024875126,
+            "wrong_s_per_observed_hour": 820.8943368346745,
+            "trips": 691,
+            "events_touched": 691,
+            "whole_events": 691,
+            "coverage": {
+              "all": 0.7251061673362429,
+              "other": 1.0000000000000007,
+              "upper": 0.7728823260461888,
+              "surface": 0.6921154902169756,
+              "slow": 0.5659553497182406
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3695.013060172317,
+              "surface": 2156.915964702809
+            }
+          }
+        },
+        "paired_by_trip": {
+          "delta_s_per_hour": 54.553491167560296,
+          "clusters": 711,
+          "interval_95_s_per_hour": [
+            -18.40404167834544,
+            128.58608968393943
+          ]
+        },
+        "paired_by_corridor": {
+          "delta_s_per_hour": 54.553491167560296,
+          "clusters": 8,
+          "interval_95_s_per_hour": [
+            -9.903041030881221,
+            149.57657104365964
+          ]
+        },
+        "route_margin_vs_distance_by_corridor": {
+          "delta_s_per_hour": -17.413971580883413,
+          "clusters": 8,
+          "interval_95_s_per_hour": [
+            -98.89513012161957,
+            51.71058645563289
+          ]
+        }
+      },
+      "0.8": {
+        "equal_observed_time": {
+          "distance": {
+            "observed_s": 23041.579183624803,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 4956.401350829017,
+            "wrong_s_per_observed_hour": 774.384634003956,
+            "trips": 607,
+            "events_touched": 607,
+            "whole_events": 606,
+            "coverage": {
+              "all": 0.6510278214005115,
+              "other": 0.8800295722865189,
+              "upper": 0.6955410301332456,
+              "surface": 0.6202902958962165,
+              "slow": 0.5184463970146032
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3195.2898751375224,
+              "surface": 1761.1114756914951
+            }
+          },
+          "endpoint_margin": {
+            "observed_s": 23041.57918362481,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 4129.267399174728,
+            "wrong_s_per_observed_hour": 645.1538116620729,
+            "trips": 551,
+            "events_touched": 551,
+            "whole_events": 550,
+            "coverage": {
+              "all": 0.6510278214005117,
+              "other": 0.7836963714769897,
+              "upper": 0.6693996862422227,
+              "surface": 0.6383415720778862,
+              "slow": 0.5742188656947188
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 2142.893505574671,
+              "surface": 1986.3738936000568
+            }
+          },
+          "whole_route_margin": {
+            "observed_s": 23041.579183624814,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 3747.8995105004897,
+            "wrong_s_per_observed_hour": 585.5691630454985,
+            "trips": 541,
+            "events_touched": 541,
+            "whole_events": 540,
+            "coverage": {
+              "all": 0.6510278214005117,
+              "other": 0.7665428849817405,
+              "upper": 0.6784347235752521,
+              "surface": 0.632102644389618,
+              "slow": 0.584149941173073
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 2008.55033028807,
+              "surface": 1739.3491802124195
+            }
+          },
+          "calibrated_risk": {
+            "observed_s": 23041.579183624806,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 4010.0885371815366,
+            "wrong_s_per_observed_hour": 626.5333907370871,
+            "trips": 510,
+            "events_touched": 510,
+            "whole_events": 509,
+            "coverage": {
+              "all": 0.6510278214005116,
+              "other": 0.6959288222632073,
+              "upper": 0.6396582986925115,
+              "surface": 0.6588787718073241,
+              "slow": 0.6250322181891965
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 1283.7918541854951,
+              "upper": 2726.2966829960415
+            }
+          },
+          "expected_wrong_seconds": {
+            "observed_s": 23041.579183624825,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 5069.984066550724,
+            "wrong_s_per_observed_hour": 792.130717001979,
+            "trips": 654,
+            "events_touched": 654,
+            "whole_events": 653,
+            "coverage": {
+              "all": 0.6510278214005121,
+              "other": 1.0000000000000002,
+              "upper": 0.7149995874124088,
+              "surface": 0.6068536572518053,
+              "slow": 0.44898906697716967
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 1869.00315477604,
+              "upper": 3200.9809117746836
+            }
+          },
+          "duration_only": {
+            "observed_s": 23041.57918362477,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 5639.871752688063,
+            "wrong_s_per_observed_hour": 881.1695651531724,
+            "trips": 667,
+            "events_touched": 667,
+            "whole_events": 666,
+            "coverage": {
+              "all": 0.6510278214005105,
+              "other": 1.0000000000000007,
+              "upper": 0.7298943138661527,
+              "surface": 0.5965684621987953,
+              "slow": 0.44898906697716795
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3587.9295218145007,
+              "surface": 2051.942230873562
+            }
+          }
+        },
+        "frozen_threshold": {
+          "distance": {
+            "observed_s": 22858.89962897695,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 4902.1055744845535,
+            "wrong_s_per_observed_hour": 772.0222912993389,
+            "trips": 603,
+            "events_touched": 603,
+            "whole_events": 603,
+            "coverage": {
+              "all": 0.6458663057105918,
+              "other": 0.8815766569044203,
+              "upper": 0.6963867024660259,
+              "surface": 0.6109806610229453,
+              "slow": 0.5094009119619816
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3203.4865024666474,
+              "surface": 1698.6190720179059
+            }
+          },
+          "endpoint_margin": {
+            "observed_s": 23445.0575285679,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 4198.951666928754,
+            "wrong_s_per_observed_hour": 644.7510731216731,
+            "trips": 556,
+            "events_touched": 556,
+            "whole_events": 556,
+            "coverage": {
+              "all": 0.6624278919337528,
+              "other": 0.7893368969295186,
+              "upper": 0.6777745635954059,
+              "surface": 0.6518306169891774,
+              "slow": 0.5889534464998739
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 2152.7069664938936,
+              "surface": 2046.2447004348603
+            }
+          },
+          "whole_route_margin": {
+            "observed_s": 23328.485518472953,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 3924.947437504705,
+            "wrong_s_per_observed_hour": 605.6891590252642,
+            "trips": 551,
+            "events_touched": 551,
+            "whole_events": 551,
+            "coverage": {
+              "all": 0.6591342104910188,
+              "other": 0.789331761371628,
+              "upper": 0.6824971919956121,
+              "surface": 0.6430014656204907,
+              "slow": 0.5837558490570044
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 1881.4159186745492,
+              "upper": 2043.5315188301554
+            }
+          },
+          "calibrated_risk": {
+            "observed_s": 22353.0962362543,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 3759.597355026049,
+            "wrong_s_per_observed_hour": 605.4888474976547,
+            "trips": 507,
+            "events_touched": 507,
+            "whole_events": 507,
+            "coverage": {
+              "all": 0.6315750942360225,
+              "other": 0.6957482708663202,
+              "upper": 0.6356275094155288,
+              "surface": 0.6287767964165609,
+              "slow": 0.5944217924289615
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 2109.4747182309484,
+              "surface": 1650.1226367951008
+            }
+          },
+          "expected_wrong_seconds": {
+            "observed_s": 22850.1632997721,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 5017.767877335316,
+            "wrong_s_per_observed_hour": 790.5398364740485,
+            "trips": 651,
+            "events_touched": 651,
+            "whole_events": 651,
+            "coverage": {
+              "all": 0.645619465278174,
+              "other": 1.0000000000000007,
+              "upper": 0.7028516001500358,
+              "surface": 0.6060991912882343,
+              "slow": 0.440449522750324
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3148.7647225592764,
+              "surface": 1869.0031547760404
+            }
+          },
+          "duration_only": {
+            "observed_s": 23018.27505885338,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 5639.871752688065,
+            "wrong_s_per_observed_hour": 882.061677417822,
+            "trips": 666,
+            "events_touched": 666,
+            "whole_events": 666,
+            "coverage": {
+              "all": 0.6503693754902431,
+              "other": 1.0000000000000007,
+              "upper": 0.7298943138661531,
+              "surface": 0.595455342304417,
+              "slow": 0.44794941133236016
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3587.929521814502,
+              "surface": 2051.942230873562
+            }
+          }
+        },
+        "paired_by_trip": {
+          "delta_s_per_hour": 17.746082998022704,
+          "clusters": 704,
+          "interval_95_s_per_hour": [
+            -80.52480973643316,
+            125.53903094659937
+          ]
+        },
+        "paired_by_corridor": {
+          "delta_s_per_hour": 17.746082998022704,
+          "clusters": 8,
+          "interval_95_s_per_hour": [
+            -77.90696618534422,
+            141.06478426773305
+          ]
+        },
+        "route_margin_vs_distance_by_corridor": {
+          "delta_s_per_hour": -188.8154709584573,
+          "clusters": 8,
+          "interval_95_s_per_hour": [
+            -387.49824409207537,
+            -62.311668676158035
+          ]
+        }
+      },
+      "0.5": {
+        "equal_observed_time": {
+          "distance": {
+            "observed_s": 14400.986989765486,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 3299.2893481813035,
+            "wrong_s_per_observed_hour": 824.7658068085035,
+            "trips": 425,
+            "events_touched": 425,
+            "whole_events": 424,
+            "coverage": {
+              "all": 0.4068923883753192,
+              "other": 0.66384231426058,
+              "upper": 0.4531823245397664,
+              "surface": 0.37492798648306624,
+              "slow": 0.25813026302947806
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 2134.223720055229,
+              "surface": 1165.0656281260747
+            }
+          },
+          "endpoint_margin": {
+            "observed_s": 14400.986989765475,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 1601.72422574279,
+            "wrong_s_per_observed_hour": 400.4036123893442,
+            "trips": 316,
+            "events_touched": 316,
+            "whole_events": 315,
+            "coverage": {
+              "all": 0.40689238837531894,
+              "other": 0.4470919823363226,
+              "upper": 0.4063125314519437,
+              "surface": 0.4072927946250261,
+              "slow": 0.38361868236012836
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 827.6260408625915,
+              "surface": 774.0981848801985
+            }
+          },
+          "whole_route_margin": {
+            "observed_s": 14400.986989765508,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 989.5131705713871,
+            "wrong_s_per_observed_hour": 247.3613382602603,
+            "trips": 278,
+            "events_touched": 278,
+            "whole_events": 277,
+            "coverage": {
+              "all": 0.4068923883753199,
+              "other": 0.34993855165319715,
+              "upper": 0.36461428158239145,
+              "surface": 0.43608651800150544,
+              "slow": 0.4398660262084216
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 352.3346156916166,
+              "surface": 637.1785548797706
+            }
+          },
+          "calibrated_risk": {
+            "observed_s": 14400.986989765484,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 1415.66450608772,
+            "wrong_s_per_observed_hour": 353.89187043483224,
+            "trips": 295,
+            "events_touched": 295,
+            "whole_events": 294,
+            "coverage": {
+              "all": 0.4068923883753192,
+              "other": 0.3968683447212882,
+              "upper": 0.3838861530518414,
+              "surface": 0.42277879075217556,
+              "slow": 0.41269584612451177
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 725.7538003886492,
+              "upper": 689.9107056990707
+            }
+          },
+          "expected_wrong_seconds": {
+            "observed_s": 14400.986989765483,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 2129.3181395973675,
+            "wrong_s_per_observed_hour": 532.2930510247863,
+            "trips": 427,
+            "events_touched": 427,
+            "whole_events": 426,
+            "coverage": {
+              "all": 0.40689238837531916,
+              "other": 0.6486044003782223,
+              "upper": 0.46693378420865916,
+              "surface": 0.3654322468065189,
+              "slow": 0.26695231054385987
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 592.6796210576551,
+              "upper": 1536.6385185397123
+            }
+          },
+          "duration_only": {
+            "observed_s": 14400.986989765499,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 4540.3408573932165,
+            "wrong_s_per_observed_hour": 1135.007419854751,
+            "trips": 559,
+            "events_touched": 559,
+            "whole_events": 558,
+            "coverage": {
+              "all": 0.4068923883753196,
+              "other": 1.0000000000000007,
+              "upper": 0.549921614709561,
+              "surface": 0.30812699676527255,
+              "slow": 0.06351050741115674
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3008.5649994526525,
+              "surface": 1531.775857940564
+            }
+          }
+        },
+        "frozen_threshold": {
+          "distance": {
+            "observed_s": 14092.988756130526,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 3313.394537949559,
+            "wrong_s_per_observed_hour": 846.393944040406,
+            "trips": 422,
+            "events_touched": 422,
+            "whole_events": 422,
+            "coverage": {
+              "all": 0.3981900586677671,
+              "other": 0.6648878014204054,
+              "upper": 0.4444209106611097,
+              "surface": 0.3662664559285722,
+              "slow": 0.24378439810907404
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 2148.3289098234845,
+              "surface": 1165.0656281260747
+            }
+          },
+          "endpoint_margin": {
+            "observed_s": 14582.64257269673,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 1657.0309076018011,
+            "wrong_s_per_observed_hour": 409.06929163411115,
+            "trips": 321,
+            "events_touched": 321,
+            "whole_events": 321,
+            "coverage": {
+              "all": 0.4120249722775986,
+              "other": 0.46066153952782535,
+              "upper": 0.41634349252714964,
+              "surface": 0.40904292200329845,
+              "slow": 0.38386664886597527
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 882.9327227216025,
+              "surface": 774.0981848801985
+            }
+          },
+          "whole_route_margin": {
+            "observed_s": 14793.295280638065,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 1137.4065623677016,
+            "wrong_s_per_observed_hour": 276.7918537989944,
+            "trips": 286,
+            "events_touched": 286,
+            "whole_events": 286,
+            "coverage": {
+              "all": 0.4179768548473761,
+              "other": 0.3656808140025951,
+              "upper": 0.3855283627340662,
+              "surface": 0.44038338051253845,
+              "slow": 0.4482538442508153
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 521.6935030314809,
+              "surface": 615.7130593362208
+            }
+          },
+          "calibrated_risk": {
+            "observed_s": 14481.171496191006,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 1166.2833710362138,
+            "wrong_s_per_observed_hour": 289.9364969771083,
+            "trips": 300,
+            "events_touched": 300,
+            "whole_events": 300,
+            "coverage": {
+              "all": 0.4091579598499246,
+              "other": 0.411170210144947,
+              "upper": 0.41305440671205446,
+              "surface": 0.40646736220013546,
+              "slow": 0.4079929599785138
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 699.505497235171,
+              "surface": 466.77787380104274
+            }
+          },
+          "expected_wrong_seconds": {
+            "observed_s": 13717.627288410167,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 1768.1491500110988,
+            "wrong_s_per_observed_hour": 464.02608892996676,
+            "trips": 388,
+            "events_touched": 388,
+            "whole_events": 388,
+            "coverage": {
+              "all": 0.38758441585916337,
+              "other": 0.5860484250263246,
+              "upper": 0.43719746395899,
+              "surface": 0.3533253189589484,
+              "slow": 0.2726829318184668
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 1210.3824108746458,
+              "surface": 557.7667391364531
+            }
+          },
+          "duration_only": {
+            "observed_s": 14297.22585238782,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 4540.340857393218,
+            "wrong_s_per_observed_hour": 1143.2446584653849,
+            "trips": 557,
+            "events_touched": 557,
+            "whole_events": 557,
+            "coverage": {
+              "all": 0.4039606714702111,
+              "other": 1.0000000000000007,
+              "upper": 0.5499216147095612,
+              "surface": 0.3031708532751651,
+              "slow": 0.05888146198488329
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 3008.564999452655,
+              "surface": 1531.7758579405638
+            }
+          }
+        },
+        "paired_by_trip": {
+          "delta_s_per_hour": -292.4727557837182,
+          "clusters": 587,
+          "interval_95_s_per_hour": [
+            -480.3427256683953,
+            -118.72877880732476
+          ]
+        },
+        "paired_by_corridor": {
+          "delta_s_per_hour": -292.4727557837179,
+          "clusters": 8,
+          "interval_95_s_per_hour": [
+            -432.8870454361956,
+            -112.6941939985416
+          ]
+        },
+        "route_margin_vs_distance_by_corridor": {
+          "delta_s_per_hour": -577.4044685482435,
+          "clusters": 8,
+          "interval_95_s_per_hour": [
+            -907.9415650712336,
+            -317.33452776773925
+          ]
+        }
+      },
+      "0.2": {
+        "equal_observed_time": {
+          "distance": {
+            "observed_s": 5760.394795906206,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 1824.7422245462803,
+            "wrong_s_per_observed_hour": 1140.3857272135433,
+            "trips": 200,
+            "events_touched": 200,
+            "whole_events": 199,
+            "coverage": {
+              "all": 0.16275695535012802,
+              "other": 0.3302977619710746,
+              "upper": 0.2045041663923839,
+              "surface": 0.13392942301362273,
+              "slow": 0.06575857564941516
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 1249.9816931562975,
+              "surface": 574.7605313899829
+            }
+          },
+          "endpoint_margin": {
+            "observed_s": 5760.394795906202,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 327.85688131128137,
+            "wrong_s_per_observed_hour": 204.89650701709158,
+            "trips": 126,
+            "events_touched": 126,
+            "whole_events": 125,
+            "coverage": {
+              "all": 0.1627569553501279,
+              "other": 0.17214627275146316,
+              "upper": 0.16925195271351534,
+              "surface": 0.15827199116104584,
+              "slow": 0.1573209747505732
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 225.49893410623585,
+              "surface": 102.3579472050455
+            }
+          },
+          "whole_route_margin": {
+            "observed_s": 5760.394795906202,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 124.19910611685789,
+            "wrong_s_per_observed_hour": 77.61912123426774,
+            "trips": 86,
+            "events_touched": 86,
+            "whole_events": 85,
+            "coverage": {
+              "all": 0.1627569553501279,
+              "other": 0.07325341732474337,
+              "upper": 0.16801631535539938,
+              "surface": 0.159125230814857,
+              "slow": 0.21457536509185365
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 124.19910611685789
+            }
+          },
+          "calibrated_risk": {
+            "observed_s": 5760.394795906198,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 226.5570533219034,
+            "wrong_s_per_observed_hour": 141.5884537182221,
+            "trips": 120,
+            "events_touched": 120,
+            "whole_events": 119,
+            "coverage": {
+              "all": 0.1627569553501278,
+              "other": 0.164149551808669,
+              "upper": 0.1592199570632583,
+              "surface": 0.16519934443297432,
+              "slow": 0.1619507063963369
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 102.3579472050455,
+              "upper": 124.19910611685789
+            }
+          },
+          "expected_wrong_seconds": {
+            "observed_s": 5760.394795906197,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 221.69290296761915,
+            "wrong_s_per_observed_hour": 138.54856810346044,
+            "trips": 156,
+            "events_touched": 156,
+            "whole_events": 155,
+            "coverage": {
+              "all": 0.16275695535012777,
+              "other": 0.24294511632976537,
+              "upper": 0.1873975484602317,
+              "surface": 0.14574198651895953,
+              "slow": 0.11633171816118193
+            },
+            "wrong_seconds_by_true_branch": {
+              "surface": 141.54769582908722,
+              "upper": 80.14520713853193
+            }
+          },
+          "duration_only": {
+            "observed_s": 5760.394795906193,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 2009.4432598925623,
+            "wrong_s_per_observed_hour": 1255.8159626062943,
+            "trips": 293,
+            "events_touched": 293,
+            "whole_events": 292,
+            "coverage": {
+              "all": 0.16275695535012766,
+              "other": 0.4438795026201558,
+              "upper": 0.24200117228106696,
+              "surface": 0.10803676760524011,
+              "slow": 0.0
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 1587.5510437996588,
+              "surface": 421.89221609290337
+            }
+          }
+        },
+        "frozen_threshold": {
+          "distance": {
+            "observed_s": 5790.0717348629105,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 1824.7422245462803,
+            "wrong_s_per_observed_hour": 1134.5406946883263,
+            "trips": 200,
+            "events_touched": 200,
+            "whole_events": 200,
+            "coverage": {
+              "all": 0.16359546180668852,
+              "other": 0.3299881756703115,
+              "upper": 0.20566785687518194,
+              "surface": 0.1345433814633193,
+              "slow": 0.06726177472297198
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 1249.9816931562975,
+              "surface": 574.7605313899829
+            }
+          },
+          "endpoint_margin": {
+            "observed_s": 5789.347625398403,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 225.49893410623582,
+            "wrong_s_per_observed_hour": 140.22239038143508,
+            "trips": 128,
+            "events_touched": 128,
+            "whole_events": 128,
+            "coverage": {
+              "all": 0.1635750024708341,
+              "other": 0.17973400674813408,
+              "upper": 0.17388070438148165,
+              "surface": 0.15645864792492511,
+              "slow": 0.15421968621035353
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 225.49893410623582
+            }
+          },
+          "whole_route_margin": {
+            "observed_s": 6595.883799595537,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 124.19910611685789,
+            "wrong_s_per_observed_hour": 67.78724362125752,
+            "trips": 106,
+            "events_touched": 106,
+            "whole_events": 106,
+            "coverage": {
+              "all": 0.18636326208549742,
+              "other": 0.10554031546714472,
+              "upper": 0.1802631972547378,
+              "surface": 0.19057551511446036,
+              "slow": 0.23315601080583992
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 124.19910611685789
+            }
+          },
+          "calibrated_risk": {
+            "observed_s": 6508.556340570902,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 226.5570533219034,
+            "wrong_s_per_observed_hour": 125.31279584610785,
+            "trips": 133,
+            "events_touched": 133,
+            "whole_events": 133,
+            "coverage": {
+              "all": 0.183895870204751,
+              "other": 0.17404149565866361,
+              "upper": 0.17839329379034158,
+              "surface": 0.18769554198066737,
+              "slow": 0.1896010973861926
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 124.19910611685789,
+              "surface": 102.3579472050455
+            }
+          },
+          "expected_wrong_seconds": {
+            "observed_s": 5686.635767275696,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 224.87487937402523,
+            "wrong_s_per_observed_hour": 142.36001721881385,
+            "trips": 158,
+            "events_touched": 158,
+            "whole_events": 158,
+            "coverage": {
+              "all": 0.16067293240468403,
+              "other": 0.24735951334834833,
+              "upper": 0.1864889466364495,
+              "surface": 0.14284630479325813,
+              "slow": 0.1104854105530442
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 101.59507172125431,
+              "surface": 123.27980765277091
+            }
+          },
+          "duration_only": {
+            "observed_s": 5714.473310537021,
+            "eligible_s": 35392.618297106004,
+            "wrong_s": 1984.4278344566962,
+            "wrong_s_per_observed_hour": 1250.1484941527797,
+            "trips": 290,
+            "events_touched": 290,
+            "whole_events": 290,
+            "coverage": {
+              "all": 0.16145946769369937,
+              "other": 0.4403409246567611,
+              "upper": 0.2355159944555469,
+              "surface": 0.11032151460276027,
+              "slow": 0.0
+            },
+            "wrong_seconds_by_true_branch": {
+              "upper": 1562.5356183637928,
+              "surface": 421.8922160929034
+            }
+          }
+        },
+        "paired_by_trip": {
+          "delta_s_per_hour": -1001.8371591100836,
+          "clusters": 319,
+          "interval_95_s_per_hour": [
+            -1301.8915060707,
+            -697.8699954244651
+          ]
+        },
+        "paired_by_corridor": {
+          "delta_s_per_hour": -1001.8371591100836,
+          "clusters": 8,
+          "interval_95_s_per_hour": [
+            -1350.9652600897493,
+            -606.6819095168984
+          ]
+        },
+        "route_margin_vs_distance_by_corridor": {
+          "delta_s_per_hour": -1062.7666059792764,
+          "clusters": 8,
+          "interval_95_s_per_hour": [
+            -1497.1489522952945,
+            -554.3446736937054
+          ]
+        }
+      }
+    }
+  },
+  "error_review": {
+    "largest_wrong_seconds": [
+      {
+        "trip": "skew-55",
+        "truth": "surface",
+        "predicted": "upper",
+        "observed_s": 129.169017912621,
+        "reference_s": 134.59624530915258,
+        "scores": {
+          "upper": -125.58151827117382,
+          "surface": null
+        },
+        "endpoint_margin": 1.17496684578596,
+        "distance_m": 37.03015586959161,
+        "breaks": [],
+        "inferred_edges": [
+          "before",
+          "upper",
+          "after"
+        ],
+        "slow": true
+      },
+      {
+        "trip": "parallel-70",
+        "truth": "upper",
+        "predicted": "surface",
+        "observed_s": 122.70131438294135,
+        "reference_s": 124.19910611685789,
+        "scores": {
+          "upper": -129.1269912891126,
+          "surface": -119.4988713422254
+        },
+        "endpoint_margin": 8.234920289957515,
+        "distance_m": 37.15438415130521,
+        "breaks": [],
+        "inferred_edges": [
+          "before",
+          "surface",
+          "after"
+        ],
+        "slow": true
+      },
+      {
+        "trip": "shared_curve-49",
+        "truth": "surface",
+        "predicted": "upper",
+        "observed_s": 123.52888087196384,
+        "reference_s": 120.39848032012429,
+        "scores": {
+          "upper": -74.62551965798919,
+          "surface": -76.65700985333024
+        },
+        "endpoint_margin": 2.0314901953410214,
+        "distance_m": 15.271575747750191,
+        "breaks": [],
+        "inferred_edges": [
+          "before",
+          "upper",
+          "after"
+        ],
+        "slow": true
+      },
+      {
+        "trip": "parallel-90",
+        "truth": "upper",
+        "predicted": "surface",
+        "observed_s": 113.42581919457609,
+        "reference_s": 113.45870163459624,
+        "scores": {
+          "upper": -73.90262870497008,
+          "surface": -72.31378545526654
+        },
+        "endpoint_margin": 1.5888432497035438,
+        "distance_m": 23.117878922358535,
+        "breaks": [],
+        "inferred_edges": [
+          "before",
+          "surface",
+          "after"
+        ],
+        "slow": true
+      },
+      {
+        "trip": "shared_curve-82",
+        "truth": "upper",
+        "predicted": "surface",
+        "observed_s": 104.69660880208156,
+        "reference_s": 107.08353835781506,
+        "scores": {
+          "upper": -62.778079615202216,
+          "surface": -62.20562088573938
+        },
+        "endpoint_margin": 0.5724587294628307,
+        "distance_m": 16.061934437429198,
+        "breaks": [],
+        "inferred_edges": [
+          "before",
+          "surface",
+          "after"
+        ],
+        "slow": true
+      },
+      {
+        "trip": "shared_curve-73",
+        "truth": "surface",
+        "predicted": "upper",
+        "observed_s": 101.92905720703547,
+        "reference_s": 104.97373382924681,
+        "scores": {
+          "upper": -84.93384002687662,
+          "surface": -86.19230907270031
+        },
+        "endpoint_margin": 1.2584690458236878,
+        "distance_m": 32.21520005303428,
+        "breaks": [],
+        "inferred_edges": [
+          "before",
+          "upper",
+          "after"
+        ],
+        "slow": true
+      },
+      {
+        "trip": "shared_curve-41",
+        "truth": "surface",
+        "predicted": "upper",
+        "observed_s": 96.59838607253187,
+        "reference_s": 102.3579472050455,
+        "scores": {
+          "upper": -74.09599248624303,
+          "surface": -77.40691720241387
+        },
+        "endpoint_margin": 3.310924716170831,
+        "distance_m": 36.15401886086943,
+        "breaks": [],
+        "inferred_edges": [
+          "before",
+          "upper",
+          "after"
+        ],
+        "slow": true
+      },
+      {
+        "trip": "skew-95",
+        "truth": "surface",
+        "predicted": "upper",
+        "observed_s": 94.79410719916594,
+        "reference_s": 98.90656131959575,
+        "scores": {
+          "upper": -90.43259341806498,
+          "surface": -91.51682838770319
+        },
+        "endpoint_margin": 1.0842349696382172,
+        "distance_m": 25.489932171796475,
+        "breaks": [],
+        "inferred_edges": [
+          "before",
+          "upper",
+          "after"
+        ],
+        "slow": true
+      }
+    ],
+    "unassigned_examples": [
+      {
+        "trip": "aligned-4",
+        "truth": "upper",
+        "predicted": null,
+        "observed_s": 139.67416952093635,
+        "reference_s": 137.27786586185414,
+        "scores": {
+          "upper": null,
+          "surface": null
+        },
+        "endpoint_margin": 0.0,
+        "distance_m": 34.75900936365591,
+        "breaks": [
+          "no_route_within_budget"
+        ],
+        "inferred_edges": [
+          "before",
+          "surface",
+          "after"
+        ],
+        "slow": true
+      },
+      {
+        "trip": "aligned-48",
+        "truth": "upper",
+        "predicted": null,
+        "observed_s": 127.14273801516185,
+        "reference_s": 126.76675348618178,
+        "scores": {
+          "upper": null,
+          "surface": null
+        },
+        "endpoint_margin": 0.0,
+        "distance_m": 32.70813191820242,
+        "breaks": [
+          "no_route_within_budget"
+        ],
+        "inferred_edges": [
+          "before",
+          "surface",
+          "after"
+        ],
+        "slow": true
+      },
+      {
+        "trip": "aligned-59",
+        "truth": "surface",
+        "predicted": null,
+        "observed_s": 125.21348034879492,
+        "reference_s": 124.31609111013955,
+        "scores": {
+          "upper": null,
+          "surface": null
+        },
+        "endpoint_margin": 0.0,
+        "distance_m": 42.969284386082464,
+        "breaks": [
+          "no_route_within_budget"
+        ],
+        "inferred_edges": [
+          "before",
+          "surface",
+          "after"
+        ],
+        "slow": true
+      },
+      {
+        "trip": "aligned-70",
+        "truth": "upper",
+        "predicted": null,
+        "observed_s": 87.37256231178526,
+        "reference_s": 89.12802573256695,
+        "scores": {
+          "upper": null,
+          "surface": null
+        },
+        "endpoint_margin": 0.0,
+        "distance_m": 15.450585525101992,
+        "breaks": [
+          "no_route_within_budget"
+        ],
+        "inferred_edges": [
+          "before",
+          "surface",
+          "after"
+        ],
+        "slow": true
+      },
+      {
+        "trip": "aligned-71",
+        "truth": "surface",
+        "predicted": null,
+        "observed_s": 106.39237202090575,
+        "reference_s": 103.2615078289765,
+        "scores": {
+          "upper": null,
+          "surface": null
+        },
+        "endpoint_margin": 0.0,
+        "distance_m": 40.52940210421476,
+        "breaks": [
+          "no_route_within_budget"
+        ],
+        "inferred_edges": [
+          "before",
+          "surface",
+          "after"
+        ],
+        "slow": true
+      },
+      {
+        "trip": "narrow-9",
+        "truth": "surface",
+        "predicted": null,
+        "observed_s": 118.66091441091567,
+        "reference_s": 118.65194157554862,
+        "scores": {
+          "upper": null,
+          "surface": null
+        },
+        "endpoint_margin": 0.02980049997966505,
+        "distance_m": 24.95737244724141,
+        "breaks": [
+          "no_route_within_budget",
+          "no_route_within_budget"
+        ],
+        "inferred_edges": [
+          "before",
+          "surface",
+          "after"
+        ],
+        "slow": true
+      },
+      {
+        "trip": "narrow-19",
+        "truth": "surface",
+        "predicted": null,
+        "observed_s": 88.02594810550622,
+        "reference_s": 87.06035341098337,
+        "scores": {
+          "upper": null,
+          "surface": null
+        },
+        "endpoint_margin": 0.6341104553301378,
+        "distance_m": 25.928112570789082,
+        "breaks": [
+          "no_route_within_budget"
+        ],
+        "inferred_edges": [
+          "before",
+          "upper",
+          "after"
+        ],
+        "slow": true
+      },
+      {
+        "trip": "narrow-23",
+        "truth": "surface",
+        "predicted": null,
+        "observed_s": 102.37893939140136,
+        "reference_s": 99.92983532248451,
+        "scores": {
+          "upper": null,
+          "surface": null
+        },
+        "endpoint_margin": 0.1457898443931791,
+        "distance_m": 31.627492406183237,
+        "breaks": [
+          "no_route_within_budget",
+          "no_route_within_budget"
+        ],
+        "inferred_edges": [
+          "before",
+          "surface",
+          "after"
+        ],
+        "slow": true
+      }
+    ],
+    "large_endpoint_margin_errors": [
+      {
+        "trip": "parallel-8",
+        "truth": "upper",
+        "predicted": "surface",
+        "observed_s": 22.08295309739612,
+        "reference_s": 22.0873286328086,
+        "scores": {
+          "upper": -16.11069249215997,
+          "surface": -16.11069249215997
+        },
+        "endpoint_margin": 22.38009742417804,
+        "distance_m": 6.465856700952162,
+        "breaks": [],
+        "inferred_edges": [
+          "before",
+          "surface",
+          "after"
+        ],
+        "slow": false
+      },
+      {
+        "trip": "broad-90",
+        "truth": "upper",
+        "predicted": "surface",
+        "observed_s": 21.519279345012613,
+        "reference_s": 21.37017561829442,
+        "scores": {
+          "upper": -17.13183189641837,
+          "surface": -17.13183189641837
+        },
+        "endpoint_margin": 13.428742198444695,
+        "distance_m": 15.737257781800551,
+        "breaks": [],
+        "inferred_edges": [
+          "before",
+          "surface",
+          "after"
+        ],
+        "slow": false
+      },
+      {
+        "trip": "narrow-36",
+        "truth": "upper",
+        "predicted": "surface",
+        "observed_s": 16.485755282314805,
+        "reference_s": 16.369073494780718,
+        "scores": {
+          "upper": -24.944154770106866,
+          "surface": -24.944154770106866
+        },
+        "endpoint_margin": 11.769643775584026,
+        "distance_m": 23.960742878462327,
+        "breaks": [],
+        "inferred_edges": [
+          "before",
+          "surface",
+          "after"
+        ],
+        "slow": false
+      },
+      {
+        "trip": "parallel-70",
+        "truth": "upper",
+        "predicted": "surface",
+        "observed_s": 122.70131438294135,
+        "reference_s": 124.19910611685789,
+        "scores": {
+          "upper": -129.1269912891126,
+          "surface": -119.4988713422254
+        },
+        "endpoint_margin": 8.234920289957515,
+        "distance_m": 37.15438415130521,
+        "breaks": [],
+        "inferred_edges": [
+          "before",
+          "surface",
+          "after"
+        ],
+        "slow": true
+      },
+      {
+        "trip": "shared_curve-2",
+        "truth": "upper",
+        "predicted": "surface",
+        "observed_s": 20.31551743562774,
+        "reference_s": 21.05073491040433,
+        "scores": {
+          "upper": -11.668610950485109,
+          "surface": -11.668610950485109
+        },
+        "endpoint_margin": 7.200287186550694,
+        "distance_m": 23.852991033898082,
+        "breaks": [],
+        "inferred_edges": [
+          "before",
+          "surface",
+          "after"
+        ],
+        "slow": false
+      },
+      {
+        "trip": "aligned-8",
+        "truth": "upper",
+        "predicted": "surface",
+        "observed_s": 20.39154825755714,
+        "reference_s": 20.422515333089866,
+        "scores": {
+          "upper": -18.32651860660017,
+          "surface": -18.32651860660017
+        },
+        "endpoint_margin": 5.341080946282467,
+        "distance_m": 26.407839645919562,
+        "breaks": [],
+        "inferred_edges": [
+          "before",
+          "surface",
+          "after"
+        ],
+        "slow": false
+      },
+      {
+        "trip": "shared_curve-41",
+        "truth": "surface",
+        "predicted": "upper",
+        "observed_s": 96.59838607253187,
+        "reference_s": 102.3579472050455,
+        "scores": {
+          "upper": -74.09599248624303,
+          "surface": -77.40691720241387
+        },
+        "endpoint_margin": 3.310924716170831,
+        "distance_m": 36.15401886086943,
+        "breaks": [],
+        "inferred_edges": [
+          "before",
+          "upper",
+          "after"
+        ],
+        "slow": true
+      },
+      {
+        "trip": "narrow-12",
+        "truth": "upper",
+        "predicted": "surface",
+        "observed_s": 15.059476102620415,
+        "reference_s": 15.127256626988027,
+        "scores": {
+          "upper": -16.521208834763584,
+          "surface": -16.521208834763584
+        },
+        "endpoint_margin": 2.8802426233673906,
+        "distance_m": 12.700588959423339,
+        "breaks": [],
+        "inferred_edges": [
+          "before",
+          "surface",
+          "after"
+        ],
+        "slow": false
+      }
+    ]
+  }
+}

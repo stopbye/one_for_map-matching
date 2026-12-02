@@ -67,6 +67,8 @@ class Fix:
     time: float
     x: float
     y: float
+    heading: float | None = None
+    speed_mps: float | None = None
 
     def distance(self, other):
         return math.hypot(self.x-other.x, self.y-other.y)

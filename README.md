@@ -84,6 +84,19 @@ python benchmarks/worldwide.py map-matching-dataset.zip --record 43 --map trip-4
 
 [All trip results and archive checksum](docs/assets/worldwide.json)
 
+## Travel-time attribution on parallel road levels
+
+The corridor benchmark compares an entire upper route with an entire surface route through the same two sections. It evaluates selection at equal observed time coverage and reports slow-passage retention. The Chengdu archive supports corridor screening and cadence estimation. The actual seconds put on the wrong level remain unmeasured. In controlled replay, the benefit of the whole-route score reverses with stronger noise. [Chengdu study and reproduction commands (Chinese)](docs/成都拥堵归因研究方案.md)
+
+Run the controlled replay with the included aggregate cadence and no taxi-level input.
+
+```sh
+python -m pip install -e .
+python benchmarks/corridor_replay.py --trips 100 --cadence-report docs/assets/chengdu-cadence.json
+```
+
+[Reference replay](docs/assets/corridor-replay.json) · [Higher-noise replay](docs/assets/corridor-replay-stress.json) · [Public-route comparison](docs/assets/public-route-confidence.json)
+
 ## Synthetic noise and sampling experiments
 
 | Noisy avenue turn | Parallel frontage entrance | Noise × sampling interval |
@@ -189,15 +202,19 @@ At 1 s, mean HMM RMF is 0.007, 0.056 and 0.668 at the three increasing noise lev
 | Network | Link GeoJSON FeatureCollection with LineString features, or CSV with WKT in `polyline` or `geometry`. Every row supplies `from_node` and `to_node`. |
 | Edge identity and scale | Optional `link_id` or `edge_id`. Missing IDs become `link_1`, `link_2`, etc. A supplied `length` must be positive and in metres. Omit it to use geometric length. |
 | Direction | Vertices run from start to end. Supply a separate edge for reverse travel. Legacy `start_point` and `end_point` fields may be present. |
-| GPS | A single track CSV with strictly increasing numeric `time` in seconds and `lon,lat` in degrees. Select `--network-crs` and `--gps-crs` independently. |
+| GPS | A single track CSV with strictly increasing numeric `time` in seconds and `lon,lat` in degrees. Optional `heading` is in degrees clockwise from north and `speed_mps` in metres per second. Select `--network-crs` and `--gps-crs` independently. |
 | JSON output | One row per retained fix with timestamp, segment ID, directed edge, offset, distance, snapped WGS84 lon/lat and directed route intervals since the previous fix. |
 
 Use `--dwell-m` to merge consecutive nearby fixes into their first representative and `--spike-mps` to remove isolated speed spikes with a plausible direct bypass. Both default to zero. `--method nn` selects nearest neighbor and `--naive` runs HMM with unbounded, uncached node searches. Both HMM modes enforce the same final transition limits. Use `--output-dir` on the benchmark to keep a separate measurement run.
 
 Each output row includes `break_reason`. A continuous leg has a null reason. The other values identify the first fix (`start`), an empty candidate layer (`no_candidate`), resumption (`after_gap`), or a failed connection. `speed_limit` means the selected projections can connect under the spatial budget when the travel-time cap is lifted. `no_route_within_budget` also covers disconnected roads.
 
+For the HMM, add `--confidence` to include `road_margin` for matched fixes. This is the complete-segment log-score gap to the best path that uses a different directed edge at the fix. A tie produces zero and a missing rival produces `null`. The score describes competition at the fix. The corridor benchmark also compares routes that share endpoint edges.
+
 ## 中文摘要
 
 输入 GPS 和有向路网，输出逐点匹配、实际推断的路段区间和断链原因。西雅图案例演示了两个相距 2.23 米的定位点如何产生 83.45 米的虚假折返，以及停留点处理怎样消除这段折返。真实路线对照与可控噪声实验分别衡量有序路段恢复和部分路段的距离误差。
 
 [交互回放](https://stopbye.github.io/one_for_map-matching/)可逐点查看慢弯、直线慢行和停车抖动。完整路网验证覆盖 100 条公开轨迹，逐行程有序路段误差中位数 1.09%，按里程汇总为 2.39%。页面提供典型行程、最大路线误差与未匹配点最多的整程对照地图。
+
+[算法说明](docs/有向路网地图匹配算法说明.md) · [桥上桥下案例](docs/车辆轨迹地图匹配.md) · [成都出租车匹配评估](docs/成都出租车匹配评估.md)

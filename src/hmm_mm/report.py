@@ -36,6 +36,8 @@ def write_report(path, graph, fixes, result, radius, credit=""):
                 ties=result.tied_edges.get(i, []),
             )
         )
+        if i in result.road_margins:
+            rows[-1]["road_margin"] = result.road_margins[i]
     for a, b in pairwise(rows):
         b["elapsed"] = b["time"] - a["time"]
     data = dict(credit=credit, roads=[xy(graph.edges[e].line.coords) for e in sorted(road_ids)], rows=rows)

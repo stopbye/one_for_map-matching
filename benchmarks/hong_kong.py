@@ -5,6 +5,7 @@ import hashlib
 import json
 import math
 from collections import Counter
+from itertools import pairwise
 from pathlib import Path
 from urllib.request import urlopen
 from zipfile import ZipFile
@@ -27,6 +28,8 @@ RECEIVERS = {
     "ublox.f9p": "e1babb76234c90ffddea6ab04dd9642e4dd644900aaae617f15902caebbffa23",
     "xiaomi.mi8": "18b88b5dade3fc6453a9acd2afd8656ec4d3f59981289728cfc1ed2999e39e6a",
 }
+SOUTHBOUND_TUNNEL = '958534957/0+'
+GATE_FRACTIONS = (.2, .8)
 
 
 def checked(data, digest):
@@ -175,9 +178,55 @@ def score_gap(graph, info, fixes, index, result, reference):
     )
 
 
+def gate_duration(edge, fixes, result, reference):
+    reference_times, brackets, inferred_times = [], [], []
+    for fraction in GATE_FRACTIONS:
+        offset = fraction * edge.length
+        centre = edge.line.interpolate(offset)
+        before, after = [edge.line.interpolate(offset + delta) for delta in (-2, 2)]
+        dx, dy = after.x - before.x, after.y - before.y
+        reference_sides = [(t, (p.x-centre.x)*dx + (p.y-centre.y)*dy, p)
+                           for t, p in sorted(reference.items())]
+        candidates = []
+        for (t0, s0, p0), (t1, s1, p1) in pairwise(reference_sides):
+            if s0 <= 0 < s1 and t1-t0 <= 2:
+                w = -s0 / (s1-s0)
+                crossing = Point(p0.x+w*(p1.x-p0.x), p0.y+w*(p1.y-p0.y))
+                if crossing.distance(centre) <= 35:
+                    candidates.append((t0+w*(t1-t0), (t0, t1)))
+        if len(candidates) != 1:
+            raise ValueError('Reference must cross each tunnel section once in the driving direction')
+        crossing, bracket = candidates[0]
+        reference_times.append(crossing)
+        brackets.append(bracket)
+
+        inferred_time = None
+        for i, spans in enumerate(result.legs[1:], 1):
+            traversed = 0.0
+            for span in spans:
+                if span.edge == edge.id and span.start <= offset <= span.end:
+                    # The deployment clock allocates the observed gap in proportion to routed metres.
+                    leg_length = sum(s.end-s.start for s in spans)
+                    weight = (traversed + offset - span.start) / leg_length
+                    inferred_time = fixes[i-1].time + weight * (fixes[i].time-fixes[i-1].time)
+                    break
+                traversed += span.end - span.start
+            if inferred_time is not None:
+                break
+        inferred_times.append(inferred_time)
+    actual = reference_times[1] - reference_times[0]
+    estimate = inferred_times[1] - inferred_times[0] if None not in inferred_times else None
+    return dict(edge=edge.id, fraction=GATE_FRACTIONS, reference_s=actual,
+                reference_time_bracket_s=[brackets[1][0]-brackets[0][1],
+                                          brackets[1][1]-brackets[0][0]],
+                inferred_s=estimate, estimated_minus_reference_s=estimate-actual
+                if estimate is not None else None)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path, default=ROOT / "data/output/urbannav-hk-tunnel")
+    parser.add_argument('--sections', action='store_true', help='Audit two fixed interior sections')
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
     paths = []
@@ -205,10 +254,13 @@ def main():
         for device, digest in RECEIVERS.items():
             fixes = gga(checked(z.read(f"20210518.tunnel.cht.{device}.nmea"), digest))
             index = max(range(1, len(fixes)), key=lambda i: fixes[i].time - fixes[i - 1].time)
-            report["receivers"][device] = {
-                name: score_gap(graph, info, fixes, index, decoder(graph, fixes), ref)
-                for name, decoder in [("nearest", nearest), ("hmm", match)]
-            }
+            outputs = report['receivers'][device] = {}
+            for name, decoder in [('nearest', nearest), ('hmm', match)]:
+                result = decoder(graph, fixes)
+                outputs[name] = score_gap(graph, info, fixes, index, result, ref)
+                if args.sections:
+                    outputs[name]['fixed_sections'] = gate_duration(graph.edges[SOUTHBOUND_TUNNEL],
+                                                                   fixes, result, ref)
     print(json.dumps(report, indent=2, allow_nan=False))
 
 
