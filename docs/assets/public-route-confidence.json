@@ -376,18 +376,18 @@
       "frozen_threshold": {
         "1": {
           "distance": {
-            "observed_s": 184185.203,
+            "observed_s": 184195.203,
             "eligible_s": 184195.203,
             "wrong_s": 58371.0,
-            "wrong_s_per_observed_hour": 1140.8929521879127,
+            "wrong_s_per_observed_hour": 1140.8310128467351,
             "trips": 48,
-            "events_touched": 11141,
-            "whole_events": 11141,
+            "events_touched": 11142,
+            "whole_events": 11142,
             "coverage": {
-              "all": 0.9999457097696512,
+              "all": 1.0,
               "other": 1.0,
-              "reference_present": 0.9999457097696512,
-              "slow": 0.9998949813707979
+              "reference_present": 1.0,
+              "slow": 1.0
             },
             "wrong_seconds_by_true_branch": {
               "reference_present": 58371.0
@@ -756,36 +756,36 @@
       "frozen_threshold": {
         "1": {
           "distance": {
-            "observed_s": 200821.203,
+            "observed_s": 200831.203,
             "eligible_s": 200831.203,
             "wrong_s": 58545.0,
-            "wrong_s_per_observed_hour": 1049.5007342426884,
+            "wrong_s_per_observed_hour": 1049.4484763903943,
             "trips": 48,
-            "events_touched": 12794,
-            "whole_events": 12794,
+            "events_touched": 12795,
+            "whole_events": 12795,
             "coverage": {
-              "all": 0.9999502069407014,
+              "all": 1.0,
               "other": 1.0,
-              "reference_present": 0.9999502069407014,
-              "slow": 0.999901720095865
+              "reference_present": 1.0,
+              "slow": 1.0
             },
             "wrong_seconds_by_true_branch": {
               "reference_present": 58545.0
             }
           },
           "endpoint_margin": {
-            "observed_s": 200659.203,
+            "observed_s": 200831.203,
             "eligible_s": 200831.203,
             "wrong_s": 58545.0,
-            "wrong_s_per_observed_hour": 1050.34803711445,
+            "wrong_s_per_observed_hour": 1049.4484763903943,
             "trips": 48,
-            "events_touched": 12778,
-            "whole_events": 12778,
+            "events_touched": 12795,
+            "whole_events": 12795,
             "coverage": {
-              "all": 0.999143559380063,
-              "other": 0.9986677567108173,
-              "reference_present": 0.999143559380063,
-              "slow": 0.9996068803834599
+              "all": 1.0,
+              "other": 1.0,
+              "reference_present": 1.0,
+              "slow": 1.0
             },
             "wrong_seconds_by_true_branch": {
               "reference_present": 58545.0
@@ -1129,18 +1129,18 @@
       "frozen_threshold": {
         "1": {
           "distance": {
-            "observed_s": 120185.20199999999,
+            "observed_s": 120195.20199999999,
             "eligible_s": 120195.20199999999,
             "wrong_s": 2892.0,
-            "wrong_s_per_observed_hour": 86.62630529172802,
+            "wrong_s_per_observed_hour": 86.61909815668017,
             "trips": 48,
-            "events_touched": 11115,
-            "whole_events": 11115,
+            "events_touched": 11116,
+            "whole_events": 11116,
             "coverage": {
-              "all": 0.999916802003461,
+              "all": 1.0,
               "other": 1.0,
-              "reference_present": 0.999916802003461,
-              "slow": 0.9996797048159584
+              "reference_present": 1.0,
+              "slow": 1.0
             },
             "wrong_seconds_by_true_branch": {
               "reference_present": 2892.0
@@ -1509,36 +1509,36 @@
       "frozen_threshold": {
         "1": {
           "distance": {
-            "observed_s": 136821.202,
+            "observed_s": 136831.202,
             "eligible_s": 136831.202,
             "wrong_s": 3066.0,
-            "wrong_s_per_observed_hour": 80.67170759105011,
+            "wrong_s_per_observed_hour": 80.66581188112343,
             "trips": 48,
-            "events_touched": 12768,
-            "whole_events": 12768,
+            "events_touched": 12769,
+            "whole_events": 12769,
             "coverage": {
-              "all": 0.9999269172538585,
+              "all": 1.0,
               "other": 1.0,
-              "reference_present": 0.9999269172538585,
-              "slow": 0.9997351007411881
+              "reference_present": 1.0,
+              "slow": 1.0
             },
             "wrong_seconds_by_true_branch": {
               "reference_present": 3066.0
             }
           },
           "endpoint_margin": {
-            "observed_s": 136659.202,
+            "observed_s": 136831.202,
             "eligible_s": 136831.202,
             "wrong_s": 3066.0,
-            "wrong_s_per_observed_hour": 80.76733830188765,
+            "wrong_s_per_observed_hour": 80.66581188112343,
             "trips": 48,
-            "events_touched": 12752,
-            "whole_events": 12752,
+            "events_touched": 12769,
+            "whole_events": 12769,
             "coverage": {
-              "all": 0.9987429767663665,
-              "other": 0.9986677567108173,
-              "reference_present": 0.9987429767663665,
-              "slow": 0.9989404029647525
+              "all": 1.0,
+              "other": 1.0,
+              "reference_present": 1.0,
+              "slow": 1.0
             },
             "wrong_seconds_by_true_branch": {
               "reference_present": 3066.0
