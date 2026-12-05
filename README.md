@@ -8,6 +8,12 @@ An offline Python map matcher that infers a vehicle's route from noisy GPS fixes
 
 **[Inspect a Shanghai flyover failure](https://stopbye.github.io/one_for_map-matching/shanghai-drive.html#fix=169)** · [中文实车验证报告](docs/urban-validation.md) · **[Open the motion replay](https://stopbye.github.io/one_for_map-matching/)** · [100 full trips](#100-full-trips-on-directed-road-networks) · [Seattle case study](#seattle-case-study)
 
+### Interactive route map · 上海实车轨迹
+
+[![Shanghai flyover at observation 170. Green follows the inferred road, orange shows GPS observations, and the two positions are 14.8 m apart.](docs/assets/shanghai-map.png)](https://stopbye.github.io/one_for_map-matching/shanghai-drive.html#fix=169)
+
+[Explore the full 18.19 km drive](https://stopbye.github.io/one_for_map-matching/shanghai-drive.html) or [jump to observation 170](https://stopbye.github.io/one_for_map-matching/shanghai-drive.html#fix=169). Toggle the road network, GPS observations and decoded route, then step through the fixes to see which road the algorithm chose.
+
 ### Try the bundled GPS track
 
 From the checkout in a Python 3.10+ virtual environment:

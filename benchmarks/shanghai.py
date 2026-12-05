@@ -120,7 +120,8 @@ def main():
                     if args.reports and method == "hmm":
                         write_report(args.reports / f"{name}.html", graph, fixes, result, 75,
                                      "Shanghai GPS from Huang Shengke, Figshare 21782267 (CC BY 4.0). "
-                                     "Local road geometry © OpenStreetMap contributors (ODbL).")
+                                     "Local road geometry © OpenStreetMap contributors (ODbL).",
+                                     title="上海 · 轨迹匹配地图")
                     state = result.states[mid]
                     row[method] = levels[state.edge] if state else "unmatched"
                     row[method + "_edge"] = state.edge if state else None

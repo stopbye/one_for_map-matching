@@ -1,60 +1,211 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Trajectory inspection · hmm-mm</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f4f2e9;color:#173537;font:16px/1.5 system-ui}main{max-width:1030px;margin:auto;padding:clamp(18px,4vw,50px)}h1{font:normal clamp(36px,6vw,64px)/1.05 Georgia,serif;margin:12px 0}a{color:#07655e}canvas{width:100%;height:48vh;background:#143339;display:block}button,select,input{font:inherit;accent-color:#086c60}nav label{min-width:0;max-width:100%}select{min-width:0}select,button{max-width:100%;padding:.35rem}label{display:inline-flex;align-items:center;gap:6px}nav,fieldset{margin:10px 0;padding:0;border:0;display:flex;flex-wrap:wrap;gap:12px}#time{width:100%}#details{overflow-wrap:anywhere}output{font-family:monospace}
-</style><main><a href="https://github.com/stopbye/one_for_map-matching">hmm-mm / GitHub</a>
-<h1>Trajectory inspection</h1><p id="summary"></p><canvas aria-label="Local road network with observed and inferred travel"></canvas>
-<fieldset aria-label="Visible map layers"><label><input type="checkbox" checked id="roads">Road network</label><label><input type="checkbox" checked id="path">Inferred travel · teal</label><label><input type="checkbox" checked id="points">GPS · amber</label></fieldset>
-<nav><label>Inspect <select id="event"></select></label><label><input id="zoom" type="checkbox">Focus on this interval</label></nav>
-<label for="time">Observation</label><input id="time" type="range" min="0" value="0"><output id="details"></output><p id="credit"></p></main>
-<script type="application/json" id="data">{{DATA}}</script><script>
-const {credit,roads,rows}=JSON.parse(document.querySelector('#data').textContent);
-const el=id=>document.getElementById(id), canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d');
-const events=el('event'), time=el('time');
-function delta(i){return i ? rows[i].distance-Math.hypot(rows[i].gps[0]-rows[i-1].gps[0],rows[i].gps[1]-rows[i-1].gps[1]) : 0}
-const indices=rows.map((_,i)=>i).slice(1);
-function choice(label,i){events.add(new Option(label,i))}
-if(rows.length){
- choice('First observation',0);
- if(indices.length){
-  const largest=(arr,fn)=>arr.reduce((best,i)=>fn(i)>fn(best)?i:best);
-  choice('Longest interval',largest(indices,i=>rows[i].elapsed));
-  const connected=indices.filter(i=>!rows[i].reason);
-  if(connected.length)choice('Largest travel minus GPS displacement',largest(connected,i=>delta(i)));
- }
- for(const [label,fn] of [['First unmatched fix',r=>r.edge===null],['First interrupted leg',r=>r.reason&&r.reason!=='start'],['First tied road choice',r=>r.ties.length]]){
-  const i=rows.findIndex(fn);if(i>=0)choice(label,i);
- }
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>轨迹匹配地图 · Trajectory inspection</title>
+<style>
+:root{color-scheme:light;--ink:#18332e;--muted:#52675f;--line:#cbd4c8;--green:#007455;--gold:#b65b16;--paper:#f8f8f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Source Sans 3","Microsoft YaHei",sans-serif}
+main{max-width:1450px;margin:auto;padding:20px clamp(14px,3.8vw,62px) 26px}
+header,.heading,.toolbar,.layer,.buttons,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--ink);padding-bottom:10px;font:600 13px "IBM Plex Mono",Consolas,monospace;letter-spacing:.08em}
+header a{color:inherit;text-decoration:none}.heading{flex-wrap:wrap;padding:22px 0 16px;align-items:baseline}
+h1{font:600 clamp(25px,3vw,43px)/1.16 "Source Sans 3","Microsoft YaHei",sans-serif;letter-spacing:-.055em;margin:0}
+h2{font-size:18px;margin:0 0 12px}p{margin:0;color:var(--muted)}
+.board{display:grid;grid-template-columns:minmax(0,1fr) 245px;border:1px solid var(--line)}
+.map{position:relative;min-width:0;background:#e8eee4;overflow:hidden}
+canvas{display:block;width:100%;height:clamp(340px,56vh,660px);touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.north,.scale,.tools{position:absolute}.north{left:15px;top:14px;font:bold 14px Consolas,monospace}
+.scale{left:15px;bottom:12px;font:12px Consolas,monospace;background:#f8f8f1de;padding:4px 7px}.scale i{display:block;height:5px;border:1px solid;border-top:0}
+.tools{right:12px;top:12px;display:flex;gap:3px}.tools button{background:#fcfcf6ed}
+button,select{border:1px solid #b6c2b8;border-radius:3px;background:var(--paper);color:var(--ink);padding:6px 9px;font:inherit;cursor:pointer}
+button:hover,select:hover{background:#e5ece2}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+aside{border-left:1px solid var(--line);padding:20px 18px}fieldset{padding:0;margin:0;border:0}legend{font-weight:700;font-size:18px;margin-bottom:10px}
+.layer{justify-content:flex-start;gap:8px;margin:8px 0;cursor:pointer}.layer input{margin-left:auto}.layer i{width:24px;display:inline-block;border-top:3px solid var(--green)}.layer .road{border-color:#819489;border-width:2px}.layer .gps{border-color:var(--gold);border-top-style:dashed}
+input{accent-color:var(--green)}aside section{border-top:1px solid var(--line);margin-top:18px;padding-top:17px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 8px}dt{color:var(--muted)}dd{margin:0;text-align:right;font:600 14px/1.5 Consolas,monospace;overflow-wrap:anywhere}
+#status{font-size:13px;color:var(--muted);margin-top:8px;overflow-wrap:anywhere}.timeline{border:1px solid var(--line);border-top:0;padding:14px 16px}
+.toolbar{flex-wrap:wrap}.buttons{gap:6px}.play{background:var(--ink);color:white}.play:hover{background:var(--green)}#time{width:100%;margin:14px 0 4px}.settings{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+output{font-family:Consolas,monospace}footer{font-size:12px;color:var(--muted);flex-wrap:wrap;margin-top:10px}
+@media(max-width:760px){.board{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid var(--line);padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px}aside section{border:0;margin:0;padding:0}canvas{height:44vh;min-height:310px}.heading{padding:16px 0 12px}.settings{font-size:13px}.toolbar{gap:10px}select{max-width:100%}}
+</style>
+<main>
+<header><span>HMM / MAP MATCHING</span><a href="https://github.com/stopbye/one_for_map-matching">GitHub ↗</a></header>
+<div class="heading"><h1 id="title">轨迹匹配地图</h1><p id="summary"></p></div>
+<div class="board">
+<div class="map"><canvas aria-label="路网、GPS 观测与匹配路径地图"></canvas>
+<span class="north" aria-label="上方为北">↑ N</span><div class="tools"><button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">＋</button><button id="fit">全程</button></div>
+<div class="scale"><span id="metres"></span><i id="bar"></i></div></div>
+<aside><fieldset><legend>地图图层</legend>
+<label class="layer"><i class="road"></i>周边路网<input type="checkbox" id="roads" checked></label>
+<label class="layer"><i></i>匹配路径<input type="checkbox" id="path" checked></label>
+<label class="layer"><i class="gps"></i>GPS 点与连线<input type="checkbox" id="points" checked></label>
+</fieldset><section><h2>当前定位点</h2><dl>
+<dt>观测时刻</dt><dd id="stamp">—</dd><dt>匹配路段</dt><dd id="edge">—</dd><dt>投影偏距</dt><dd id="offset">—</dd><dt>区间行驶</dt><dd id="distance">—</dd></dl><p id="status"></p></section></aside>
+</div>
+<div class="timeline"><div class="toolbar"><div class="buttons"><button id="play" class="play">播放</button><button id="prev" aria-label="上一个点">‹</button><button id="next" aria-label="下一个点">›</button><output id="counter" for="time"></output></div>
+<div class="settings"><label>跳至 <select id="event"></select></label><label><input id="zoom" type="checkbox">聚焦当前区间</label></div></div>
+<input id="time" type="range" min="0" value="0" aria-label="观测点序号"></div>
+<footer><span>GPS 虚线按采样顺序连接。点击观测点查看偏距，拖动地图平移。</span><span id="credit"></span></footer>
+</main>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>
+const data = JSON.parse(document.querySelector('#data').textContent);
+const {rows, roads} = data;
+const el = id => document.getElementById(id);
+const canvas = document.querySelector('canvas'), ctx = canvas.getContext('2d');
+const time = el('time'), events = el('event'), focus = el('zoom');
+const last = rows.length - 1, gps = rows.map(row => row.gps);
+const paths = rows.flatMap(row => row.paths);
+const distance = (a,b) => Math.hypot(a[0]-b[0], a[1]-b[1]);
+const metres = n => n >= 1000 ? (n/1000).toFixed(2)+' km' : n.toFixed(1)+' m';
+const total = rows.reduce((sum,row) => sum + row.distance, 0);
+el('summary').textContent = rows.length+' 个观测点 · '+rows.filter(r=>r.edge===null).length+' 个未匹配 · 匹配里程 '+metres(total);
+el('credit').textContent = data.credit;
+if (data.title) el('title').textContent = data.title;
+
+// Cache each road shape in local metres. Separate subpaths preserve breaks between decoded intervals.
+function geometry(lines) {
+  const shape = new Path2D();
+  for (const line of lines) {
+    if (!line.length) continue;
+    shape.moveTo(...line[0]);
+    for (let j=1;j<line.length;j++) shape.lineTo(...line[j]);
+  }
+  return shape;
 }
-time.max=Math.max(0,rows.length-1);time.disabled=!rows.length;
-el('summary').textContent=rows.length+' observations · '+rows.filter(r=>r.edge===null).length+' unmatched · '+rows.filter(r=>r.ties.length).length+' observations with equally scoring road choices';
-el('credit').textContent=credit;
-const indexParam=new URLSearchParams(location.hash.slice(1)).get('fix');
-if(indexParam!==null && /^\d+$/.test(indexParam) && Number(indexParam)<rows.length){
- time.value=indexParam;events.selectedIndex=-1;el('zoom').checked=true;
+const network = geometry(roads), route = geometry(paths), trace = geometry([gps]);
+function extent(lines) {
+  let left=Infinity, right=-Infinity, bottom=Infinity, top=-Infinity;
+  for (const line of lines) for (const [x,y] of line) {
+    left=Math.min(left,x); right=Math.max(right,x); bottom=Math.min(bottom,y); top=Math.max(top,y);
+  }
+  return {x:(left+right)/2,y:(bottom+top)/2,w:Math.max(50,right-left),h:Math.max(50,top-bottom)};
 }
-function bounds(lines){
- let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
- for(const line of lines)for(const [x,y] of line){minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y)}
- return [minX,minY,maxX,maxY];
+const whole = extent([gps,...paths,rows.flatMap(r=>r.snap?[r.snap]:[])]);
+let cx=0,cy=0,scale=1,timer=null,drag=null;
+function fit() {
+  if (!rows.length) return;
+  const i=Number(time.value), row=rows[i];
+  const area=focus.checked ? extent([[gps[Math.max(0,i-1)],row.gps],row.snap?[row.snap]:[],...row.paths]) : whole;
+  cx=area.x; cy=area.y;
+  scale=Math.min((canvas.clientWidth-72)/area.w,(canvas.clientHeight-72)/area.h);
 }
-const full=bounds([rows.map(r=>r.gps),...rows.flatMap(r=>r.paths)]);
-function draw(){
- const w=canvas.clientWidth,h=canvas.clientHeight,dpr=window.devicePixelRatio||1;
- canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
- if(!rows.length){el('details').textContent='No retained observations';return}
- const i=Number(time.value), r=rows[i];
- const [a,b,c,d]=el('zoom').checked?bounds([[rows[Math.max(i-1,0)].gps,r.gps],...(r.snap?[[r.snap]]:[]),...r.paths]):full;
- const scale=Math.min((w-32)/Math.max(c-a,40),(h-32)/Math.max(d-b,40));
- const px=([x,y])=>[w/2+(x-(a+c)/2)*scale,h/2-(y-(b+d)/2)*scale];
- function line(coords,color,width){ctx.beginPath();coords.forEach((p,j)=>{const [x,y]=px(p);if(j)ctx.lineTo(x,y);else ctx.moveTo(x,y)});ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
- function dot(p,color,size){const [x,y]=px(p);ctx.beginPath();ctx.arc(x,y,size,0,2*Math.PI);ctx.fillStyle=color;ctx.fill()}
- if(el('roads').checked)for(const rd of roads)line(rd,'#5c7679',1);
- if(el('path').checked){for(const row of rows)for(const p of row.paths)line(p,'#58bba7',2);for(const p of r.paths)line(p,'#f5fff9',4)}
- if(el('points').checked){for(const row of rows)dot(row.gps,row.edge===null?'#ff849c':'#e4af65',2);dot(r.gps,'#ffd17c',5)}
- if(r.snap&&el('path').checked)dot(r.snap,'#80f0cb',4);
- el('details').textContent='Fix '+(i+1)+' / '+rows.length+' · t='+r.time+' s · Δt '+(r.elapsed||0)+' s · inferred '+r.distance+' m · '+(r.edge??'unmatched')+(r.reason?' · '+r.reason:'')+(r.ties.length?' · equally scoring roads: '+r.ties.join(', '):'');
+function draw() {
+  const w=canvas.clientWidth,h=canvas.clientHeight,dpr=window.devicePixelRatio||1;
+  if (canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)) {
+    canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
+  }
+  ctx.resetTransform();ctx.clearRect(0,0,canvas.width,canvas.height);
+  if (!rows.length) return;
+  const row=rows[Number(time.value)];
+  ctx.setTransform(dpr*scale,0,0,-dpr*scale,dpr*(w/2-cx*scale),dpr*(h/2+cy*scale));
+  ctx.lineJoin='round';ctx.lineCap='round';
+  function stroke(shape,color,width,dash=[]) {
+    ctx.strokeStyle=color;ctx.lineWidth=width/scale;ctx.setLineDash(dash.map(n=>n/scale));ctx.stroke(shape);
+  }
+  function dot(point,color,size,ring) {
+    ctx.beginPath();ctx.arc(...point,size/scale,0,2*Math.PI);ctx.fillStyle=color;ctx.fill();
+    if (ring) {ctx.setLineDash([]);ctx.strokeStyle=ring;ctx.lineWidth=1.6/scale;ctx.stroke()}
+  }
+  if (el('roads').checked) {stroke(network,'#bac8b9',3.6);stroke(network,'#fffef5',2)}
+  if (el('path').checked) {stroke(route,'#fcfff5',6);stroke(route,'#007455',4);stroke(geometry(row.paths),'#123d35',5)}
+  if (el('points').checked) {
+    stroke(trace,'#b65b16',1.4,[4,5]);
+    for (const r of rows) dot(r.gps,r.edge===null?'#a62b53':'#ba601d',1.9);
+  }
+  if (row.snap && el('path').checked) {
+    if (el('points').checked) stroke(geometry([[row.gps,row.snap]]),'#343c37',1.5,[2,3]);
+    dot(row.snap,'#007455',6,'#fff');
+  }
+  if (el('points').checked) dot(row.gps,'#d97827',3.8,'#fff');
+  const desired=85/scale, unit=10**Math.floor(Math.log10(desired));
+  const length=([5,2,1].find(n=>n*unit<=desired)||1)*unit;
+  el('bar').style.width=length*scale+'px';el('metres').textContent=metres(length);
 }
-events.onchange=()=>{time.value=events.value;el('zoom').checked=true;draw()};
-time.oninput=()=>{events.selectedIndex=-1;draw()};for(const id of ['zoom','roads','path','points'])el(id).oninput=draw;
-new ResizeObserver(draw).observe(canvas);draw();
+function selectFix(i) {
+  time.value=i;
+  const row=rows[i];
+  el('counter').textContent=row?(i+1)+' / '+rows.length:'0 / 0';
+  el('prev').disabled=i<=0;el('next').disabled=i>=last;
+  if (!row) {el('status').textContent='没有可显示的定位点';return}
+  el('stamp').textContent=row.time+' s';
+  el('edge').textContent=row.edge??'未匹配';
+  el('offset').textContent=row.snap?metres(distance(row.gps,row.snap)):'—';
+  el('distance').textContent=row.reason?'—':metres(row.distance);
+  const notes=[];
+  if (row.reason) notes.push(row.reason==='start'?'行程起点':'区间中断 · '+row.reason);
+  if (row.elapsed!==undefined) notes.push('距上一点 '+Number(row.elapsed.toFixed(2))+' s');
+  if (row.ties.length) notes.push('等分候选 '+row.ties.join('、'));
+  el('status').textContent=notes.join(' · ');
+  events.value=String(i);
+  if (focus.checked) fit();
+  draw();
+}
+function addEvent(label,i) {if(i>=0) events.add(new Option(label,i))}
+if (rows.length) {
+  addEvent('行程起点',0);
+  const intervals=rows.map((_,i)=>i).slice(1);
+  function largest(label,indices,value) {
+    if(indices.length) addEvent(label,indices.reduce((best,i)=>value(i)>value(best)?i:best));
+  }
+  largest('最长采样间隔',intervals,i=>rows[i].elapsed);
+  largest('最大绕行差值',intervals.filter(i=>!rows[i].reason),i=>rows[i].distance-distance(gps[i],gps[i-1]));
+  addEvent('首个未匹配点',rows.findIndex(r=>r.edge===null));
+  addEvent('首个中断区间',rows.findIndex(r=>r.reason&&r.reason!=='start'));
+  addEvent('首个等分候选',rows.findIndex(r=>r.ties.length));
+}
+function stop() {clearInterval(timer);timer=null;el('play').textContent='播放'}
+function inspect(i) {stop();selectFix(i)}
+time.max=Math.max(last,0);time.disabled=last<1;
+el('play').disabled=last<1;
+el('play').onclick=()=>{
+  if(timer){stop();return}
+  if(Number(time.value)===last) selectFix(0);
+  el('play').textContent='暂停';
+  timer=setInterval(()=>{selectFix(Number(time.value)+1);if(Number(time.value)===last)stop()},350);
+};
+el('prev').onclick=()=>inspect(Number(time.value)-1);
+el('next').onclick=()=>inspect(Number(time.value)+1);
+time.oninput=()=>inspect(Number(time.value));
+events.onchange=()=>{focus.checked=true;inspect(Number(events.value))};
+focus.onchange=()=>{fit();draw()};
+for(const id of ['roads','path','points']) el(id).onchange=draw;
+// Keep the world point below the pointer fixed while changing map scale.
+function zoomBy(factor,x=canvas.clientWidth/2,y=canvas.clientHeight/2) {
+  const next=Math.min(200,Math.max(0.000001,scale*factor));
+  cx+=(x-canvas.clientWidth/2)*(1/scale-1/next);
+  cy-=(y-canvas.clientHeight/2)*(1/scale-1/next);
+  focus.checked=false;scale=next;draw();
+}
+el('plus').onclick=()=>zoomBy(1.6);el('minus').onclick=()=>zoomBy(1/1.6);
+el('fit').onclick=()=>{focus.checked=false;fit();draw()};
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoomBy(e.deltaY<0?1.25:0.8,e.offsetX,e.offsetY)},{passive:false});
+canvas.onpointerdown=e=>{
+  if(!e.isPrimary || e.button!==0)return;
+  canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,cx,cy,moved:false};
+};
+canvas.onpointermove=e=>{
+  if(!drag||!e.isPrimary)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!drag.moved && Math.hypot(dx,dy)<4)return;
+  drag.moved=true;focus.checked=false;cx=drag.cx-dx/scale;cy=drag.cy+dy/scale;draw();
+};
+canvas.onpointerup=e=>{
+  if(!drag||!e.isPrimary)return;
+  if(!drag.moved && el('points').checked) {
+    const point=[cx+(e.offsetX-canvas.clientWidth/2)/scale,cy-(e.offsetY-canvas.clientHeight/2)/scale];
+    let best=-1,threshold=12/scale;
+    gps.forEach((p,i)=>{const d=distance(p,point);if(d<threshold){threshold=d;best=i}});
+    if(best>=0)inspect(best);
+  }
+  drag=null;
+};
+canvas.onpointercancel=()=>{drag=null};
+const param=new URLSearchParams(location.hash.slice(1)).get('fix');
+const initial=param!==null && /^\d+$/.test(param) && Number(param)<=last ? Number(param) : 0;
+focus.checked=param!==null && String(initial)===param && last>=0;
+fit();selectFix(initial);
+new ResizeObserver(()=>{fit();draw()}).observe(canvas);
 </script></html>

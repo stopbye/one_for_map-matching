@@ -7,7 +7,7 @@ from itertools import pairwise
 from shapely.ops import substring
 
 
-def write_report(path, graph, fixes, result, radius, credit=""):
+def write_report(path, graph, fixes, result, radius, credit="", *, title="轨迹匹配地图"):
     def xy(points):
         return [[round(x, 3), round(y, 3)] for x, y in points]
 
@@ -40,7 +40,7 @@ def write_report(path, graph, fixes, result, radius, credit=""):
             rows[-1]["road_margin"] = result.road_margins[i]
     for a, b in pairwise(rows):
         b["elapsed"] = b["time"] - a["time"]
-    data = dict(credit=credit, roads=[xy(graph.edges[e].line.coords) for e in sorted(road_ids)], rows=rows)
+    data = dict(title=title, credit=credit, roads=[xy(graph.edges[e].line.coords) for e in sorted(road_ids)], rows=rows)
     template = files("hmm_mm").joinpath("report.html").read_text(encoding="utf-8")
     # Input edge IDs can contain HTML. Keep the embedded JSON inside its inert script tag.
     payload = json.dumps(data, separators=(",", ":"), allow_nan=False).replace("<", "\\u003c")
